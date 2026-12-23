@@ -9,7 +9,7 @@
     <!-- Google Fonts für luxuriöse & festliche Typografie -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -30,7 +30,7 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #050814;
             color: #ffffff;
             min-height: 100vh;
@@ -40,15 +40,19 @@
         .font-script { font-family: 'Great Vibes', cursive; }
         .font-cinzel { font-family: 'Cinzel', serif; }
         .font-cinzel-dec { font-family: 'Cinzel Decorative', serif; }
-        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-cormorant { font-family: 'Cormorant Garamond', serif; }
 
-        /* Hintergrund-Übergang von warmer Weihnachtsnacht zu arktischer Polarlicht-Nacht */
+        /* Hintergrund-Szenen */
         .bg-scene {
             position: fixed;
             inset: 0;
             z-index: 0;
-            background: radial-gradient(ellipse at 50% 35%, #17203d 0%, #0b1024 50%, #040610 100%);
-            transition: opacity 1.8s ease-in-out;
+            background: 
+                radial-gradient(ellipse at 50% 25%, rgba(180, 83, 9, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse at 18% 80%, rgba(20, 83, 45, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 82% 80%, rgba(20, 83, 45, 0.22) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 40%, #17203f 0%, #0a1024 55%, #040610 100%);
+            transition: opacity 1.6s ease-in-out;
         }
 
         .bg-arctic {
@@ -57,18 +61,18 @@
             z-index: 0;
             opacity: 0;
             background: 
-                radial-gradient(ellipse at 50% 0%, rgba(45, 212, 191, 0.22) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.22) 0%, transparent 50%),
-                radial-gradient(ellipse at 20% 25%, rgba(56, 189, 248, 0.25) 0%, transparent 55%),
-                linear-gradient(180deg, #030b1c 0%, #071936 45%, #081226 100%);
-            transition: opacity 1.8s ease-in-out;
+                radial-gradient(ellipse at 50% 0%, rgba(45, 212, 191, 0.25) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.24) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 25%, rgba(56, 189, 248, 0.26) 0%, transparent 55%),
+                linear-gradient(180deg, #030b1c 0%, #071936 45%, #061022 100%);
+            transition: opacity 1.6s ease-in-out;
         }
 
         body.theme-ice .bg-arctic {
             opacity: 1;
         }
 
-        /* Animierte Polarlichter (Aurora Borealis) im Hintergrund */
+        /* Polarlichter im Hintergrund */
         .aurora-layer {
             position: fixed;
             top: -20%;
@@ -78,18 +82,18 @@
             z-index: 1;
             opacity: 0;
             pointer-events: none;
-            filter: blur(48px);
+            filter: blur(50px);
             background: conic-gradient(
                 from 180deg at 50% 50%,
                 rgba(6, 182, 212, 0.0) 0deg,
-                rgba(45, 212, 191, 0.28) 55deg,
-                rgba(56, 189, 248, 0.35) 110deg,
-                rgba(168, 85, 247, 0.25) 165deg,
-                rgba(14, 165, 233, 0.22) 220deg,
+                rgba(45, 212, 191, 0.30) 55deg,
+                rgba(56, 189, 248, 0.38) 110deg,
+                rgba(168, 85, 247, 0.28) 165deg,
+                rgba(14, 165, 233, 0.24) 220deg,
                 rgba(6, 182, 212, 0.0) 360deg
             );
-            animation: auroraWave 16s ease-in-out infinite alternate;
-            transition: opacity 2s ease;
+            animation: auroraWave 15s ease-in-out infinite alternate;
+            transition: opacity 1.8s ease;
         }
 
         body.theme-ice .aurora-layer {
@@ -102,7 +106,6 @@
             100% { transform: translate3d(-2%, 1%, 0) scale(1.02, 0.95) rotate(-1deg); }
         }
 
-        /* Canvas für Schnee & Eiskristalle */
         #magicCanvas {
             position: fixed;
             inset: 0;
@@ -114,83 +117,116 @@
 
         /* Schwebende Geschenk-Animation */
         .gift-float {
-            animation: floatGentle 4s ease-in-out infinite;
+            animation: floatGentle 4.2s ease-in-out infinite;
         }
 
         @keyframes floatGentle {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-12px) rotate(0.8deg); }
+            50% { transform: translateY(-10px) rotate(0.6deg); }
+        }
+
+        /* Chippy lugt hinter dem Geschenk hervor (Phase 1) */
+        .chippy-peek-anim {
+            animation: chippyPeek 4.6s ease-in-out infinite;
+            transform-origin: 50% 90%;
+        }
+
+        @keyframes chippyPeek {
+            0%, 100% { transform: translateY(4px) rotate(-3deg); }
+            35% { transform: translateY(-7px) rotate(3deg); }
+            65% { transform: translateY(-4px) rotate(1deg); }
+        }
+
+        .ear-twitch-left {
+            animation: earTwitchL 3.4s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: 80% 90%;
+        }
+
+        @keyframes earTwitchL {
+            0%, 82%, 100% { transform: rotate(0deg); }
+            88% { transform: rotate(-12deg); }
+            94% { transform: rotate(5deg); }
+        }
+
+        .ear-twitch-right {
+            animation: earTwitchR 3.8s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: 20% 90%;
+        }
+
+        @keyframes earTwitchR {
+            0%, 76%, 100% { transform: rotate(0deg); }
+            84% { transform: rotate(13deg); }
+            91% { transform: rotate(-4deg); }
+        }
+
+        .floating-heart-1 {
+            animation: riseHeart 2.8s ease-in-out infinite;
+        }
+        .floating-heart-2 {
+            animation: riseHeart 3.3s ease-in-out 1.2s infinite;
+        }
+
+        @keyframes riseHeart {
+            0% { opacity: 0; transform: translateY(8px) scale(0.6); }
+            30% { opacity: 0.95; }
+            100% { opacity: 0; transform: translateY(-28px) translateX(6px) scale(1.15); }
         }
 
         /* Wackel-Animation beim Öffnen */
         .gift-shaking {
-            animation: intenseShake 1.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
+            animation: intenseShake 1.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
         }
 
         @keyframes intenseShake {
             0% { transform: scale(1) rotate(0deg); }
-            10% { transform: scale(1.02) rotate(-3deg); }
-            20% { transform: scale(1.03) rotate(3.5deg); }
-            30% { transform: scale(1.05) rotate(-5deg); }
-            40% { transform: scale(1.06) rotate(5.5deg); }
-            50% { transform: scale(1.08) rotate(-7deg); }
-            60% { transform: scale(1.1) rotate(7.5deg); }
-            70% { transform: scale(1.12) rotate(-9deg); }
-            80% { transform: scale(1.14) rotate(9deg); }
-            90% { transform: scale(1.17) rotate(-5deg); }
-            100% { transform: scale(1.2) rotate(0deg); }
+            15% { transform: scale(1.03) rotate(-3.5deg); }
+            30% { transform: scale(1.05) rotate(4deg); }
+            45% { transform: scale(1.08) rotate(-5.5deg); }
+            60% { transform: scale(1.1) rotate(6.5deg); }
+            75% { transform: scale(1.13) rotate(-8deg); }
+            90% { transform: scale(1.16) rotate(6deg); }
+            100% { transform: scale(1.19) rotate(0deg); }
         }
 
-        /* Geschenkdeckel fliegt weg */
         .lid-fly-off {
-            animation: lidLaunch 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: lidLaunch 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             transform-origin: center bottom;
         }
 
         @keyframes lidLaunch {
             0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
-            40% { transform: translateY(-120px) rotate(-14deg) scale(1.08); opacity: 1; }
-            100% { transform: translateY(-340px) rotate(-28deg) scale(0.85); opacity: 0; }
+            40% { transform: translateY(-110px) rotate(-14deg) scale(1.06); opacity: 1; }
+            100% { transform: translateY(-320px) rotate(-26deg) scale(0.85); opacity: 0; }
         }
 
-        /* Geschenk-Box Unterteil verblasst nach Öffnung */
         .box-fade-out {
-            animation: boxDisappear 0.85s ease-out forwards;
+            animation: boxDisappear 0.8s ease-out forwards;
         }
 
         @keyframes boxDisappear {
-            0% { transform: scale(1.15) translateY(0); opacity: 1; filter: brightness(1.5); }
-            100% { transform: scale(1.45) translateY(60px); opacity: 0; filter: brightness(3); }
+            0% { transform: scale(1.12) translateY(0); opacity: 1; filter: brightness(1.4); }
+            100% { transform: scale(1.4) translateY(50px); opacity: 0; filter: brightness(2.8); }
         }
 
-        /* Magischer Lichtkern aus dem Inneren der Box */
-        .inner-magic-glow {
-            opacity: 0;
-            transition: opacity 0.5s ease, transform 1.2s ease;
-        }
-
-        .gift-shaking .inner-magic-glow {
-            opacity: 1;
-            transform: scale(1.6);
-        }
-
-        /* Lichtblitz bei der Eiskristall-Explosion */
+        /* Lichtblitz */
         #flashOverlay {
             position: fixed;
             inset: 0;
-            z-index: 40;
+            z-index: 45;
             pointer-events: none;
             opacity: 0;
-            background: radial-gradient(circle at center, #ffffff 0%, #bae6fd 35%, rgba(14, 165, 233, 0) 75%);
+            background: radial-gradient(circle at center, #ffffff 0%, #fef08a 30%, #7dd3fc 60%, rgba(14, 165, 233, 0) 85%);
             transition: opacity 0.65s ease-out;
         }
 
         #flashOverlay.active {
             opacity: 0.95;
-            transition: opacity 0.15s ease-in;
+            transition: opacity 0.14s ease-in;
         }
 
-        /* Geschenk-Etikett Pendelbewegung */
+        /* Geschenk-Etikett */
         .gift-tag-swing {
             transform-origin: 18px 14px;
             animation: tagSwing 4.5s ease-in-out infinite;
@@ -201,16 +237,71 @@
             50% { transform: rotate(3.5deg); }
         }
 
-        /* Sanfter Gold-Schimmer auf dem Etikett */
         .gold-foil-tag {
             background: linear-gradient(135deg, #fef9c3 0%, #facc15 35%, #ca8a04 75%, #fde047 100%);
             box-shadow: 
                 0 12px 28px rgba(0, 0, 0, 0.55),
                 inset 0 1px 2px rgba(255, 255, 255, 0.9),
-                0 0 20px rgba(250, 204, 21, 0.25);
+                0 0 22px rgba(250, 204, 21, 0.28);
         }
 
-        /* 3D VIP-Ticket Styling & Holografischer Schimmer */
+        /* ========================================================= */
+        /* PHASE 2: KINO-RAHMEN FÜR DEN EICHHÖRNCHEN-WEIHNACHTSFILM  */
+        /* ========================================================= */
+        .cinema-frame {
+            position: relative;
+            background: linear-gradient(165deg, #0d162c 0%, #060a17 100%);
+            box-shadow:
+                0 30px 80px -15px rgba(0, 0, 0, 0.92),
+                0 0 50px -8px rgba(250, 204, 21, 0.25),
+                0 0 60px -12px rgba(56, 189, 248, 0.28),
+                inset 0 0 0 1px rgba(254, 240, 138, 0.35);
+        }
+
+        .movie-scene-layer {
+            transition: opacity 0.75s ease-in-out;
+        }
+
+        /* Blinzeln der Eichhörnchen */
+        .squirrel-blink {
+            animation: blinkEyes 4.4s infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .squirrel-blink-delayed {
+            animation: blinkEyes 4.8s 1.7s infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        @keyframes blinkEyes {
+            0%, 92%, 98%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.08); }
+        }
+
+        /* Kaminfeuer-Flackern */
+        .fire-flicker {
+            animation: flickerFire 1.6s ease-in-out infinite alternate;
+            transform-box: fill-box;
+            transform-origin: bottom center;
+        }
+        @keyframes flickerFire {
+            0% { transform: scaleY(0.94) scaleX(0.98) skewX(-2deg); opacity: 0.9; }
+            50% { transform: scaleY(1.06) scaleX(1.03) skewX(2deg); opacity: 1; }
+            100% { transform: scaleY(0.97) scaleX(0.96) skewX(-1deg); opacity: 0.92; }
+        }
+
+        /* Lichterketten-Funkeln am Baum */
+        .tree-twinkle-1 { animation: twinkleLight 1.9s ease-in-out infinite alternate; }
+        .tree-twinkle-2 { animation: twinkleLight 2.3s ease-in-out 0.8s infinite alternate; }
+        @keyframes twinkleLight {
+            0% { opacity: 0.45; }
+            100% { opacity: 1; }
+        }
+
+        /* ========================================================= */
+        /* PHASE 3: 3D VIP-TICKET & HOLOGRAMM                        */
+        /* ========================================================= */
         .ticket-perspective {
             perspective: 1400px;
         }
@@ -219,11 +310,11 @@
             position: relative;
             transform-style: preserve-3d;
             transition: transform 0.18s ease-out, box-shadow 0.3s ease;
-            background: linear-gradient(165deg, rgba(12, 29, 58, 0.95) 0%, rgba(7, 17, 38, 0.98) 55%, rgba(15, 23, 52, 0.96) 100%);
+            background: linear-gradient(165deg, rgba(12, 29, 58, 0.96) 0%, rgba(7, 17, 38, 0.99) 55%, rgba(15, 23, 52, 0.97) 100%);
             box-shadow:
-                0 25px 65px -12px rgba(0, 0, 0, 0.85),
-                0 0 45px -5px rgba(56, 189, 248, 0.35),
-                inset 0 0 0 1px rgba(186, 230, 253, 0.32);
+                0 25px 65px -12px rgba(0, 0, 0, 0.88),
+                0 0 48px -5px rgba(56, 189, 248, 0.38),
+                inset 0 0 0 1px rgba(186, 230, 253, 0.35);
         }
 
         @media (hover: none) {
@@ -234,10 +325,9 @@
 
         @keyframes mobileCardFloat {
             0%, 100% { transform: translateY(0px) rotateX(1deg) rotateY(-1.5deg); }
-            50% { transform: translateY(-7px) rotateX(-1deg) rotateY(1.5deg); }
+            50% { transform: translateY(-6px) rotateX(-1deg) rotateY(1.5deg); }
         }
 
-        /* Hologramm-Glanz-Layer über dem Ticket */
         .holo-glare {
             position: absolute;
             inset: 0;
@@ -246,9 +336,9 @@
             z-index: 25;
             background: radial-gradient(
                 circle at var(--glare-x, 50%) var(--glare-y, 30%),
-                rgba(255, 255, 255, 0.24) 0%,
-                rgba(125, 211, 252, 0.14) 25%,
-                rgba(192, 132, 252, 0.08) 45%,
+                rgba(255, 255, 255, 0.25) 0%,
+                rgba(125, 211, 252, 0.15) 25%,
+                rgba(192, 132, 252, 0.09) 45%,
                 transparent 70%
             );
             mix-blend-mode: screen;
@@ -288,7 +378,6 @@
             65%, 100% { left: 220%; }
         }
 
-        /* Eiskristall-Text-Verlauf für "DIE EISKÖNIGIN" */
         .frozen-title-text {
             background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 35%, #7dd3fc 70%, #bae6fd 100%);
             -webkit-background-clip: text;
@@ -296,13 +385,6 @@
             filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.55));
         }
 
-        .silver-foil-text {
-            background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 45%, #ffffff 60%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Ticket-Einkerbungen links & rechts an der Perforationslinie */
         .ticket-notch-left,
         .ticket-notch-right {
             position: absolute;
@@ -314,32 +396,30 @@
             transform: translateY(-50%);
             z-index: 20;
         }
-
         .ticket-notch-left {
             left: -14px;
             box-shadow: inset -2px 0 3px rgba(186, 230, 253, 0.35);
         }
-
         .ticket-notch-right {
             right: -14px;
             box-shadow: inset 2px 0 3px rgba(186, 230, 253, 0.35);
         }
 
-        /* Einblende-Animation für die Enthüllung */
+        /* Staggered Reveal für Phase 3 */
         .reveal-stagger-1 {
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-stagger-2 {
             opacity: 0;
-            transform: translateY(32px) scale(0.94);
-            transition: opacity 1.1s ease 0.22s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+            transform: translateY(30px) scale(0.95);
+            transition: opacity 1s ease 0.18s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
         }
         .reveal-stagger-3 {
             opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.9s ease 0.6s, transform 0.9s ease 0.6s;
+            transform: translateY(18px);
+            transition: opacity 0.9s ease 0.42s, transform 0.9s ease 0.42s;
         }
 
         .revealed .reveal-stagger-1,
@@ -349,7 +429,6 @@
             transform: translateY(0) scale(1);
         }
 
-        /* Funkelnde Sterne im SVG-Artwork */
         .svg-star-pulse {
             animation: starTwinkle 3.2s ease-in-out infinite alternate;
         }
@@ -361,10 +440,9 @@
             100% { opacity: 1; transform: scale(1.18); transform-box: fill-box; transform-origin: center; }
         }
 
-        /* Umhang-Schimmer im SVG */
         .cape-flow {
             animation: capeWave 5s ease-in-out infinite alternate;
-            transform-origin: 200px 215px;
+            transform-origin: 300px 215px;
         }
         @keyframes capeWave {
             0% { transform: skewX(0deg) scaleX(1); }
@@ -381,40 +459,107 @@
     <canvas id="magicCanvas"></canvas>
     <div id="flashOverlay"></div>
 
+    <!-- ===================================================== -->
+    <!-- DEZENTER MUSIK-BUTTON OBEN RECHTS (SPIELUHR / HARFE)  -->
+    <!-- ===================================================== -->
+    <button id="musicToggleBtn" type="button" aria-label="Weihnachtsmusik ein- oder ausschalten"
+            class="fixed top-3.5 right-3.5 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/65 hover:bg-slate-800/80 border border-amber-200/25 text-amber-100/90 text-xs backdrop-blur-md shadow-lg transition-all duration-300">
+        <span id="musicIcon" class="text-sm">🔇</span>
+        <span id="musicLabel" class="hidden sm:inline font-medium tracking-wide">Spieluhr</span>
+    </button>
+
+    <!-- ===================================================== -->
+    <!-- GLOBALE SVG-DEFINITIONEN FÜR CHIPPY & CHIPPETTE       -->
+    <!-- ===================================================== -->
+    <svg width="0" height="0" class="absolute pointer-events-none opacity-0" aria-hidden="true">
+        <defs>
+            <!-- CHIPPY (Männchen): Leuchtend warmes Ginger-Orange -->
+            <radialGradient id="chippyFur" cx="42%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fb923c" />
+                <stop offset="58%" stop-color="#ea580c" />
+                <stop offset="100%" stop-color="#c2410c" />
+            </radialGradient>
+            <linearGradient id="chippyTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdba74" />
+                <stop offset="40%" stop-color="#f97316" />
+                <stop offset="100%" stop-color="#9a3412" />
+            </linearGradient>
+
+            <!-- CHIPPETTE (Weibchen): Warmes Hellbraun / Goldbeige (Tan) -->
+            <radialGradient id="chippetteFur" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#e7c496" />
+                <stop offset="58%" stop-color="#c6935b" />
+                <stop offset="100%" stop-color="#966533" />
+            </radialGradient>
+            <linearGradient id="chippetteTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3dec0" />
+                <stop offset="45%" stop-color="#c6935b" />
+                <stop offset="100%" stop-color="#7c4f23" />
+            </linearGradient>
+
+            <!-- Pausbäckige Creme-Wangen & Bauch -->
+            <radialGradient id="creamCheek" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#fffbeb" />
+                <stop offset="75%" stop-color="#fef3c7" />
+                <stop offset="100%" stop-color="#fde68a" />
+            </radialGradient>
+
+            <!-- Rosige Bäckchen -->
+            <radialGradient id="rosyBlush" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Chippettes markante Lavendel-Schleife (Lavender Bow) -->
+            <linearGradient id="lavenderBow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3e8ff" />
+                <stop offset="40%" stop-color="#c084fc" />
+                <stop offset="85%" stop-color="#9333ea" />
+                <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+
+            <!-- Herz-Farbverlauf -->
+            <linearGradient id="loveHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fda4af" />
+                <stop offset="50%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#be123c" />
+            </linearGradient>
+        </defs>
+    </svg>
+
     <!-- HAUPTCONTAINER -->
-    <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 sm:py-12 overflow-hidden">
+    <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-3.5 sm:px-6 py-8 sm:py-10 overflow-hidden">
 
         <!-- ===================================================== -->
-        <!-- PHASE 1: STARTBILDSCHIRM (GESCHLOSSENES GESCHENK)     -->
+        <!-- PHASE 1: STARTBILDSCHIRM (GESCHENK + LUGENDER CHIPPY) -->
         <!-- ===================================================== -->
         <section id="stageClosed" class="w-full max-w-lg flex flex-col items-center justify-center text-center transition-opacity duration-500">
-            
-            <!-- Dezenter weihnachtlicher Ober-Akzent -->
-            <div class="mb-4 sm:mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-amber-200/20 backdrop-blur-md">
+
+            <!-- Festlicher Header-Badge -->
+            <div class="mb-3 sm:mb-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-amber-200/25 backdrop-blur-md shadow-inner">
                 <span class="text-amber-300 text-xs">✦</span>
-                <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.25em] uppercase text-amber-100/90">Weihnachtsüberraschung</span>
+                <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.25em] uppercase text-amber-100/95">Weihnachtsüberraschung</span>
                 <span class="text-amber-300 text-xs">✦</span>
             </div>
 
-            <!-- Interaktive Geschenkbox -->
-            <div id="giftTrigger" role="button" tabindex="0" aria-label="Weihnachtsgeschenk öffnen"
-                 class="relative cursor-pointer group focus:outline-none py-4 px-2 select-none">
+            <!-- Interaktive Geschenkbox mit lugendem Chippy -->
+            <div id="giftTrigger" role="button" tabindex="0" aria-label="Weihnachtsgeschenk auspacken"
+                 class="relative cursor-pointer group focus:outline-none pt-10 pb-3 px-2 select-none">
 
-                <!-- Warmer & magischer Hintergrund-Schein hinter dem Geschenk -->
-                <div id="giftAmbientGlow" class="absolute inset-4 rounded-full bg-gradient-to-tr from-amber-500/25 via-rose-500/20 to-sky-400/20 blur-3xl group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
+                <!-- Warmer Hintergrundschein -->
+                <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-amber-500/30 via-rose-500/20 to-sky-400/20 blur-3xl group-hover:scale-110 transition-transform duration-700 pointer-events-none"></div>
 
-                <!-- Magische Lichtstrahlen beim Wackeln -->
-                <div id="cracksLight" class="inner-magic-glow absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div class="w-56 h-56 rounded-full bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-200 blur-2xl opacity-80"></div>
+                <!-- Magisches Leuchten beim Wackeln -->
+                <div id="cracksLight" class="opacity-0 transition-opacity duration-500 absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-60 h-60 rounded-full bg-gradient-to-r from-amber-200 via-sky-200 to-cyan-300 blur-2xl opacity-90"></div>
                 </div>
 
                 <!-- Schwebe-Wrapper -->
-                <div id="giftBoxWrapper" class="gift-float relative w-64 h-64 sm:w-80 sm:h-80 flex flex-col items-center justify-center">
-                    
-                    <!-- Detailreiche Luxus-Geschenkbox (SVG, getrennt in Deckel+Schleife und Box-Körper für echte Öffnungsanimation) -->
-                    <svg viewBox="0 0 320 320" class="w-full h-full overflow-visible drop-shadow-[0_25px_35px_rgba(0,0,0,0.75)]">
+                <div id="giftBoxWrapper" class="gift-float relative w-72 h-72 sm:w-84 sm:h-84 flex flex-col items-center justify-center">
+
+                    <!-- SVG: CHIPPY LUGT SCHÜCHTERN & VERLIEBT HINTER DEM GESCHENK HERVOR + SAMT-GESCHENKBOX -->
+                    <svg viewBox="0 0 340 340" class="w-full h-full overflow-visible drop-shadow-[0_25px_35px_rgba(0,0,0,0.78)]">
                         <defs>
-                            <!-- Samtrot für die Geschenkbox -->
                             <linearGradient id="velvetRed" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#991b1b" />
                                 <stop offset="45%" stop-color="#7f1d1d" />
@@ -425,7 +570,6 @@
                                 <stop offset="50%" stop-color="#991b1b" />
                                 <stop offset="100%" stop-color="#5c0f0f" />
                             </linearGradient>
-                            <!-- Edles Goldband -->
                             <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
                                 <stop offset="0%" stop-color="#ca8a04" />
                                 <stop offset="30%" stop-color="#fde047" />
@@ -439,97 +583,128 @@
                                 <stop offset="85%" stop-color="#a16207" />
                                 <stop offset="100%" stop-color="#fde047" />
                             </linearGradient>
-                            <!-- Eisblaues Licht aus dem Inneren beim Öffnen -->
-                            <radialGradient id="iceInnerGlow" cx="50%" cy="40%" r="60%">
+                            <radialGradient id="boxMagicGlow" cx="50%" cy="40%" r="60%">
                                 <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                                <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.85" />
-                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+                                <stop offset="45%" stop-color="#fde047" stop-opacity="0.9" />
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
                             </radialGradient>
                         </defs>
 
                         <!-- Bodenschatten -->
-                        <ellipse cx="160" cy="286" rx="102" ry="16" fill="rgba(0,0,0,0.55)" />
+                        <ellipse cx="170" cy="304" rx="108" ry="16" fill="rgba(0,0,0,0.58)" />
+
+                        <!-- NIEDLICHES DETAIL: CHIPPY (MÄNNLICHES ORANGENES EICHHÖRNCHEN) LUGT HINTER DEM GESCHENK HERVOR -->
+                        <g id="peekingChippy" class="chippy-peek-anim">
+                            <!-- Aufsteigende kleine Liebesherzchen über Chippy -->
+                            <path class="floating-heart-1" d="M 78 36 C 78 31, 71 29, 71 35 C 71 39, 78 43, 78 46 C 78 43, 85 39, 85 35 C 85 29, 78 31, 78 36 Z" fill="url(#loveHeartGrad)" />
+                            <path class="floating-heart-2" d="M 55 52 C 55 48, 50 47, 50 51 C 50 54, 55 57, 55 59 C 55 57, 60 54, 60 51 C 60 47, 55 48, 55 52 Z" fill="url(#loveHeartGrad)" />
+
+                            <!-- Dicker eingerollter orangener Puschelschwanz links -->
+                            <path d="M 68 150 C 32 142, 24 98, 48 82 C 66 70, 84 84, 76 104 C 72 114, 62 112, 65 103" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.2" />
+                            <circle cx="55" cy="94" r="10" fill="#fdba74" opacity="0.45" />
+
+                            <!-- Linkes & Rechtes Öhrchen (wackelnd) -->
+                            <g class="ear-twitch-left">
+                                <ellipse cx="78" cy="70" rx="11" ry="15" transform="rotate(-18 78 70)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <ellipse cx="79" cy="71" rx="6" ry="9" transform="rotate(-18 79 71)" fill="#fde68a" opacity="0.85" />
+                            </g>
+                            <g class="ear-twitch-right">
+                                <ellipse cx="132" cy="72" rx="11" ry="15" transform="rotate(20 132 72)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <ellipse cx="131" cy="73" rx="6" ry="9" transform="rotate(20 131 73)" fill="#fde68a" opacity="0.85" />
+                            </g>
+
+                            <!-- Großer runder Chibi-Kopf (über 50% der Körpergröße!) -->
+                            <ellipse cx="105" cy="96" rx="38" ry="34" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                            <!-- Pausbäckige cremefarbene Wangen & Schnauze -->
+                            <ellipse cx="87" cy="106" rx="19" ry="15" fill="url(#creamCheek)" />
+                            <ellipse cx="123" cy="106" rx="19" ry="15" fill="url(#creamCheek)" />
+                            <ellipse cx="105" cy="107" rx="22" ry="15" fill="url(#creamCheek)" />
+
+                            <!-- Kleiner flauschiger Fellschopf oben auf dem Kopf -->
+                            <path d="M 98 63 Q 103 52, 108 61 Q 114 53, 115 64 Z" fill="#fb923c" />
+
+                            <!-- Rosige verliebte Bäckchen -->
+                            <circle cx="81" cy="107" r="8" fill="url(#rosyBlush)" />
+                            <circle cx="129" cy="107" r="8" fill="url(#rosyBlush)" />
+
+                            <!-- Riesige treuherzig-verliebte Kulleraugen mit Sternchen-Glanz -->
+                            <g class="squirrel-blink">
+                                <!-- Linkes Auge -->
+                                <ellipse cx="91" cy="94" rx="8.5" ry="9.5" fill="#1e1b18" />
+                                <circle cx="88.5" cy="90.5" r="3.2" fill="#ffffff" />
+                                <circle cx="94" cy="97" r="1.5" fill="#ffffff" opacity="0.85" />
+                                <path d="M92 88 L93 90.5 L95.5 91.5 L93 92.5 L92 95 L91 92.5 L88.5 91.5 L91 90.5 Z" fill="#fef08a" />
+
+                                <!-- Rechtes Auge -->
+                                <ellipse cx="119" cy="94" rx="8.5" ry="9.5" fill="#1e1b18" />
+                                <circle cx="116.5" cy="90.5" r="3.2" fill="#ffffff" />
+                                <circle cx="122" cy="97" r="1.5" fill="#ffffff" opacity="0.85" />
+                                <path d="M120 88 L121 90.5 L123.5 91.5 L121 92.5 L120 95 L119 92.5 L116.5 91.5 L119 90.5 Z" fill="#fef08a" />
+                            </g>
+
+                            <!-- Kleines Stupsnäschen & süßes Lächeln -->
+                            <ellipse cx="105" cy="102" rx="4" ry="2.8" fill="#451a03" />
+                            <path d="M 99 107 Q 105 113, 111 107" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round" />
+                        </g>
 
                         <!-- UNTERTEIL DER GESCHENKBOX -->
                         <g id="svgGiftBase">
-                            <!-- Box Körper -->
-                            <rect x="64" y="136" width="192" height="142" rx="10" fill="url(#velvetRed)" stroke="#fca5a5" stroke-opacity="0.18" stroke-width="1" />
-                            
-                            <!-- Dezentes Schneeflocken-/Damast-Muster auf der Box -->
-                            <g opacity="0.12" stroke="#fef08a" stroke-width="1">
-                                <circle cx="98" cy="182" r="2" fill="#fef08a" />
-                                <circle cx="222" cy="195" r="2.2" fill="#fef08a" />
-                                <circle cx="105" cy="242" r="1.8" fill="#fef08a" />
-                                <circle cx="215" cy="248" r="2" fill="#fef08a" />
-                                <path d="M92 210 L104 210 M98 204 L98 216" />
-                                <path d="M218 164 L228 164 M223 159 L223 169" />
+                            <rect x="74" y="152" width="192" height="144" rx="11" fill="url(#velvetRed)" stroke="#fca5a5" stroke-opacity="0.2" stroke-width="1" />
+
+                            <!-- Dezentes Gold-Sternchen-Muster auf dem Samt -->
+                            <g opacity="0.15" stroke="#fef08a" stroke-width="1">
+                                <circle cx="108" cy="198" r="2" fill="#fef08a" />
+                                <circle cx="232" cy="210" r="2.2" fill="#fef08a" />
+                                <circle cx="115" cy="258" r="1.8" fill="#fef08a" />
+                                <circle cx="225" cy="264" r="2" fill="#fef08a" />
+                                <path d="M102 226 L114 226 M108 220 L108 232" />
+                                <path d="M228 180 L238 180 M233 175 L233 185" />
                             </g>
 
-                            <!-- Lichtkante links -->
-                            <rect x="68" y="140" width="10" height="134" rx="4" fill="#ffffff" opacity="0.08" />
+                            <rect x="78" y="156" width="10" height="136" rx="4" fill="#ffffff" opacity="0.08" />
+                            <rect x="74" y="152" width="192" height="16" fill="#000000" opacity="0.38" />
 
-                            <!-- Schatten unter dem Deckel -->
-                            <rect x="64" y="136" width="192" height="16" fill="#000000" opacity="0.38" />
+                            <!-- Vertikales & Horizontales Goldband -->
+                            <rect x="151" y="152" width="38" height="144" fill="url(#goldRibbon)" />
+                            <rect x="74" y="208" width="192" height="28" fill="url(#goldRibbon)" opacity="0.95" />
 
-                            <!-- Vertikales Gold-Schleifenband -->
-                            <rect x="141" y="136" width="38" height="142" fill="url(#goldRibbon)" />
-                            <line x1="145" y1="136" x2="145" y2="278" stroke="#fef9c3" stroke-opacity="0.5" stroke-width="1" />
-                            <line x1="175" y1="136" x2="175" y2="278" stroke="#854d0e" stroke-opacity="0.45" stroke-width="1" />
-
-                            <!-- Horizontales Gold-Schleifenband -->
-                            <rect x="64" y="192" width="192" height="28" fill="url(#goldRibbon)" opacity="0.95" />
-
-                            <!-- Inneres magisches Leuchten (strahlt beim Wackeln aus dem Schlitz) -->
-                            <ellipse id="seamGlow" cx="160" cy="136" rx="95" ry="14" fill="url(#iceInnerGlow)" opacity="0" class="transition-opacity duration-500" />
+                            <!-- Inneres Leuchten beim Aufbrechen -->
+                            <ellipse id="seamGlow" cx="170" cy="152" rx="95" ry="15" fill="url(#boxMagicGlow)" opacity="0" class="transition-opacity duration-500" />
                         </g>
 
-                        <!-- DECKEL & ÜPPIGE SCHLEIFE (fliegt beim Öffnen nach oben weg) -->
+                        <!-- DECKEL & GOLDENE SCHLEIFE + CHIPPYS KLEINE PFÖTCHEN AUF DER KANTE -->
                         <g id="svgGiftLid">
-                            <!-- Linkes & Rechtes herabhängendes Schleifenband -->
-                            <path d="M150 96 C130 112, 112 125, 98 148 L118 153 C130 132, 144 116, 156 102 Z" fill="url(#goldBow)" />
-                            <path d="M170 96 C190 112, 208 125, 222 148 L202 153 C190 132, 176 116, 164 102 Z" fill="url(#goldBow)" />
+                            <!-- Schleifenbänder -->
+                            <path d="M160 112 C140 128, 122 141, 108 164 L128 169 C140 148, 154 132, 166 118 Z" fill="url(#goldBow)" />
+                            <path d="M180 112 C200 128, 218 141, 232 164 L212 169 C200 148, 186 132, 174 118 Z" fill="url(#goldBow)" />
 
-                            <!-- Üppige Schleifen-Schlaufen hinten -->
-                            <path d="M158 96 C125 54, 78 62, 90 94 C98 112, 134 106, 158 98 Z" fill="#ca8a04" />
-                            <path d="M162 96 C195 54, 242 62, 230 94 C222 112, 186 106, 162 98 Z" fill="#ca8a04" />
-
-                            <!-- Üppige Haupt-Schleifen-Schlaufen vorne -->
-                            <path d="M158 98 C118 46, 68 68, 86 100 C98 120, 138 106, 158 100 Z" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="0.8" />
-                            <path d="M162 98 C202 46, 252 68, 234 100 C222 120, 182 106, 162 100 Z" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="0.8" />
-
-                            <!-- Innere Schatten der Schleife für Tiefe -->
-                            <path d="M148 94 C122 72, 98 80, 104 95 C110 104, 134 99, 148 96 Z" fill="#854d0e" opacity="0.45" />
-                            <path d="M172 94 C198 72, 222 80, 216 95 C210 104, 186 99, 172 96 Z" fill="#854d0e" opacity="0.45" />
+                            <!-- Üppige Schleifen-Schlaufen -->
+                            <path d="M168 112 C135 70, 88 78, 100 110 C108 128, 144 122, 168 114 Z" fill="#ca8a04" />
+                            <path d="M172 112 C205 70, 252 78, 240 110 C232 128, 196 122, 172 114 Z" fill="#ca8a04" />
+                            <path d="M168 114 C128 62, 78 84, 96 116 C108 136, 148 122, 168 116 Z" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="0.8" />
+                            <path d="M172 114 C212 62, 262 84, 244 116 C232 136, 192 122, 172 116 Z" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="0.8" />
 
                             <!-- Geschenkdeckel -->
-                            <rect x="54" y="100" width="212" height="42" rx="8" fill="url(#velvetLid)" stroke="#fecaca" stroke-opacity="0.25" stroke-width="1" />
-                            <!-- Glanzstreifen auf dem Deckel -->
-                            <rect x="60" y="104" width="200" height="6" rx="3" fill="#ffffff" opacity="0.16" />
+                            <rect x="64" y="116" width="212" height="42" rx="8" fill="url(#velvetLid)" stroke="#fecaca" stroke-opacity="0.25" stroke-width="1" />
+                            <rect x="70" y="120" width="200" height="6" rx="3" fill="#ffffff" opacity="0.16" />
+                            <rect x="149" y="116" width="42" height="42" fill="url(#goldRibbon)" />
+                            <rect x="155" y="100" width="30" height="22" rx="8" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="1" />
 
-                            <!-- Goldband über den Deckel -->
-                            <rect x="139" y="100" width="42" height="42" fill="url(#goldRibbon)" />
-
-                            <!-- Schleifen-Knoten in der Mitte -->
-                            <rect x="145" y="84" width="30" height="22" rx="8" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="1" />
-                            
-                            <!-- Funkelnder Stern-Glanz auf der Schleife -->
-                            <g class="svg-star-pulse">
-                                <path d="M112 72 L115 80 L123 83 L115 86 L112 94 L109 86 L101 83 L109 80 Z" fill="#ffffff" opacity="0.9" />
+                            <!-- Chippys kleine Pfötchen, die sich neugierig auf dem Deckelrand festhalten -->
+                            <g id="chippyPeekPaws">
+                                <ellipse cx="85" cy="118" rx="9" ry="6.5" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <ellipse cx="122" cy="118" rx="9" ry="6.5" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
                             </g>
                         </g>
                     </svg>
 
-                    <!-- Edles Goldenes Geschenketikett (Gift Tag), das am Geschenk hängt -->
-                    <div id="giftTagContainer" class="gift-tag-swing absolute -right-3 sm:-right-8 top-[44%] z-20 pointer-events-none">
-                        <!-- Goldene Kordel -->
-                        <svg width="46" height="32" viewBox="0 0 46 32" class=" -mb-3 ml-1 overflow-visible">
+                    <!-- Schimmernder Geschenkanhänger -->
+                    <div id="giftTagContainer" class="gift-tag-swing absolute -right-2 sm:-right-7 top-[48%] z-20 pointer-events-none">
+                        <svg width="46" height="32" viewBox="0 0 46 32" class="-mb-3 ml-1 overflow-visible">
                             <path d="M -28 -18 Q -2 6, 18 18" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" />
                         </svg>
-                        <!-- Etikett-Karte -->
-                        <div class="gold-foil-tag relative px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border border-yellow-100/80 text-amber-950 max-w-[195px] sm:max-w-[225px] transform rotate-3">
-                            <!-- Öse oben links -->
+                        <div class="gold-foil-tag relative px-4 py-3 sm:px-5 sm:py-3.5 rounded-xl border border-yellow-100/85 text-amber-950 max-w-[195px] sm:max-w-[225px] transform rotate-3">
                             <div class="w-3 h-3 rounded-full bg-slate-900 border-2 border-amber-700 mb-1 shadow-inner"></div>
-                            <!-- Geschwungene Typografie -->
                             <p id="tagLabelText" class="font-script text-2xl sm:text-[27px] leading-tight text-amber-950 drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]">
                                 Für die tollste Frau der Welt ❤️
                             </p>
@@ -539,88 +714,735 @@
                 </div>
             </div>
 
-            <!-- Sanft pulsierender Hinweis zum Antippen -->
-            <div id="tapPrompt" class="mt-4 sm:mt-6 flex flex-col items-center gap-2">
-                <p class="text-sm sm:text-base font-light tracking-wide text-amber-100/90 animate-pulse px-5 py-2.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm shadow-lg">
-                    Tippe auf das Geschenk, um es zu öffnen ✨
+            <!-- Sanfter Hinweis -->
+            <div id="tapPrompt" class="mt-3 sm:mt-5 flex flex-col items-center gap-2">
+                <p class="text-sm sm:text-base font-light tracking-wide text-amber-100/95 animate-pulse px-5 py-2.5 rounded-full bg-white/10 border border-amber-200/25 backdrop-blur-sm shadow-lg">
+                    Tippe auf dein Geschenk, um es auszupacken ✨
                 </p>
             </div>
         </section>
 
 
         <!-- ===================================================== -->
-        <!-- PHASE 2: ENTHÜLLUNG (DIE EISKÖNIGIN VIP-TICKET)       -->
+        <!-- PHASE 2: DER ANIMIERTE EICHHÖRNCHEN-WEIHNACHTSFILM    -->
+        <!-- ===================================================== -->
+        <section id="stageMovie" class="hidden w-full max-w-4xl flex-col items-center justify-center opacity-0 transition-opacity duration-700">
+            
+            <!-- Oberer kleiner Kino-Titel -->
+            <div class="mb-3 flex items-center gap-2.5 text-amber-200/90 text-xs sm:text-sm font-cinzel tracking-[0.22em] uppercase">
+                <span>✨</span>
+                <span id="movieSceneChapter">Szene 1 • Ein ganz besonderer Weihnachtsabend</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Leuchtender Kino-Rahmen -->
+            <div class="cinema-frame w-full rounded-2xl sm:rounded-3xl overflow-hidden p-1.5 sm:p-2.5">
+                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#080d1d]">
+
+                    <!-- DER 3-SZENEN ANIMATIONSFILM (100% skalierbares 60fps-SVG-Kino) -->
+                    <svg id="squirrelMovieSvg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+                        <defs>
+                            <!-- Szene 1 & 2: Gemütliches Weihnachtszimmer -->
+                            <radialGradient id="roomWarmWall" cx="50%" cy="55%" r="70%">
+                                <stop offset="0%" stop-color="#3b1d14" />
+                                <stop offset="55%" stop-color="#1f1118" />
+                                <stop offset="100%" stop-color="#0c0814" />
+                            </radialGradient>
+                            <linearGradient id="woodFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#3e2013" />
+                                <stop offset="100%" stop-color="#1b0d08" />
+                            </linearGradient>
+                            <radialGradient id="fireplaceGlow" cx="50%" cy="70%" r="60%">
+                                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.7" />
+                                <stop offset="50%" stop-color="#ea580c" stop-opacity="0.25" />
+                                <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
+                            </radialGradient>
+                            <linearGradient id="pineTreeGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                                <stop offset="0%" stop-color="#15803d" />
+                                <stop offset="55%" stop-color="#166534" />
+                                <stop offset="100%" stop-color="#052e16" />
+                            </linearGradient>
+                            <radialGradient id="magicTicketAura" cx="50%" cy="50%" r="55%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                                <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.75" />
+                                <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.28" />
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+                            </radialGradient>
+
+                            <!-- Szene 3: Stage Apollo Theater Stuttgart -->
+                            <linearGradient id="theaterBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#020818" />
+                                <stop offset="55%" stop-color="#082046" />
+                                <stop offset="100%" stop-color="#091124" />
+                            </linearGradient>
+                            <linearGradient id="velvetCurtain" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#450a0a" />
+                                <stop offset="30%" stop-color="#991b1b" />
+                                <stop offset="55%" stop-color="#7f1d1d" />
+                                <stop offset="80%" stop-color="#b91c1c" />
+                                <stop offset="100%" stop-color="#450a0a" />
+                            </linearGradient>
+                            <linearGradient id="velvetSeat" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#b91c1c" />
+                                <stop offset="50%" stop-color="#7f1d1d" />
+                                <stop offset="100%" stop-color="#3b0707" />
+                            </linearGradient>
+                            <linearGradient id="stageAurora1" x1="0%" y1="60%" x2="100%" y2="20%">
+                                <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0" />
+                                <stop offset="28%" stop-color="#2dd4bf" stop-opacity="0.65" />
+                                <stop offset="58%" stop-color="#38bdf8" stop-opacity="0.75" />
+                                <stop offset="85%" stop-color="#a855f7" stop-opacity="0.55" />
+                                <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                            </linearGradient>
+                            <linearGradient id="iceCrystalTower" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                                <stop offset="45%" stop-color="#bae6fd" stop-opacity="0.8" />
+                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.5" />
+                            </linearGradient>
+                            <filter id="cinemaBlurAurora" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="12" />
+                            </filter>
+                        </defs>
+
+                        <!-- =============================================================== -->
+                        <!-- KULISSE SZENE 1 & 2: GEMÜTLICHES WEIHNACHTSZIMMER               -->
+                        <!-- =============================================================== -->
+                        <g id="movieCozyRoomGroup">
+                            <!-- Warme Wand & Holzboden -->
+                            <rect width="800" height="365" fill="url(#roomWarmWall)" />
+                            <rect y="365" width="800" height="115" fill="url(#woodFloor)" />
+                            <!-- Fußleiste -->
+                            <rect y="357" width="800" height="10" fill="#2a140c" />
+                            <!-- Kuscheliger runder Teppich -->
+                            <ellipse cx="410" cy="422" rx="265" ry="42" fill="#7f1d1d" stroke="#fde047" stroke-opacity="0.35" stroke-width="2" />
+                            <ellipse cx="410" cy="422" rx="235" ry="33" fill="none" stroke="#fca5a5" stroke-opacity="0.2" stroke-dasharray="6 6" />
+
+                            <!-- Winterfenster in der Mitte hinten mit Schneefall -->
+                            <g transform="translate(335, 48)">
+                                <rect x="0" y="0" width="130" height="165" rx="65" fill="#081836" stroke="#5c341d" stroke-width="8" />
+                                <!-- Mond & Sterne draußen -->
+                                <circle cx="92" cy="44" r="14" fill="#fef9c3" opacity="0.9" />
+                                <circle cx="86" cy="40" r="12" fill="#081836" />
+                                <circle cx="38" cy="52" r="1.8" fill="#ffffff" opacity="0.8" />
+                                <circle cx="62" cy="84" r="2.2" fill="#ffffff" opacity="0.9" />
+                                <circle cx="98" cy="96" r="1.8" fill="#ffffff" opacity="0.7" />
+                                <circle cx="44" cy="118" r="2.1" fill="#ffffff" opacity="0.85" />
+                                <!-- Verschneite Fensterbank & Fensterkreuz -->
+                                <path d="M 8 145 Q 38 134, 65 144 T 122 142 L 122 160 L 8 160 Z" fill="#e0f2fe" opacity="0.85" />
+                                <line x1="65" y1="4" x2="65" y2="161" stroke="#5c341d" stroke-width="6" />
+                                <line x1="4" y1="88" x2="126" y2="88" stroke="#5c341d" stroke-width="6" />
+                                <rect x="-10" y="158" width="150" height="12" rx="4" fill="#6b3d22" />
+                            </g>
+
+                            <!-- Warmer Kamin rechts hinten -->
+                            <g transform="translate(585, 165)">
+                                <ellipse cx="85" cy="180" rx="140" ry="95" fill="url(#fireplaceGlow)" />
+                                <rect x="10" y="30" width="150" height="170" rx="6" fill="#44271d" stroke="#29150e" stroke-width="3" />
+                                <rect x="0" y="20" width="170" height="18" rx="4" fill="#5c341d" />
+                                <!-- Kaminöffnung -->
+                                <path d="M 38 200 L 38 98 A 47 42 0 0 1 132 98 L 132 200 Z" fill="#140907" />
+                                <!-- Holzscheite & flackerndes Kaminfeuer -->
+                                <rect x="52" y="182" width="66" height="11" rx="5" fill="#451a03" />
+                                <g class="fire-flicker">
+                                    <path d="M 55 185 C 52 145, 76 135, 85 108 C 96 135, 118 148, 114 185 Z" fill="#ea580c" />
+                                    <path d="M 66 185 C 65 156, 79 146, 85 126 C 92 146, 105 156, 103 185 Z" fill="#facc15" />
+                                    <path d="M 76 185 C 76 168, 82 160, 85 148 C 88 160, 94 168, 94 185 Z" fill="#fef9c3" />
+                                </g>
+                                <!-- Weihnachtsstrümpfe am Kaminsims -->
+                                <path d="M 34 38 L 48 38 L 48 64 Q 48 74, 38 74 L 30 74 Q 24 74, 24 67 Q 24 60, 34 60 Z" fill="#b91c1c" />
+                                <rect x="32" y="35" width="18" height="7" rx="3" fill="#fffbeb" />
+                                <path d="M 124 38 L 138 38 L 138 64 Q 138 74, 128 74 L 120 74 Q 114 74, 114 67 Q 114 60, 124 60 Z" fill="#b91c1c" />
+                                <rect x="122" y="35" width="18" height="7" rx="3" fill="#fffbeb" />
+                            </g>
+
+                            <!-- Prächtig geschmückter Weihnachtsbaum links -->
+                            <g transform="translate(38, 52)">
+                                <!-- Baumstamm -->
+                                <rect x="92" y="285" width="32" height="42" rx="4" fill="#451a03" />
+                                <!-- Tannenschichten -->
+                                <polygon points="108,22 22,145 194,145" fill="url(#pineTreeGrad)" />
+                                <polygon points="108,78 10,215 206,215" fill="url(#pineTreeGrad)" />
+                                <polygon points="108,138 -4,295 220,295" fill="url(#pineTreeGrad)" />
+                                <!-- Goldene Lichtergirlanden -->
+                                <path d="M 68 95 Q 108 118, 150 92" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <path d="M 46 168 Q 108 198, 172 162" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <path d="M 25 245 Q 108 280, 192 238" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <!-- Christbaumkugeln & funkelnde Lichter -->
+                                <circle cx="88" cy="118" r="6.5" fill="#ef4444" />
+                                <circle cx="134" cy="135" r="6.5" fill="#eab308" />
+                                <circle cx="64" cy="192" r="7.5" fill="#c084fc" />
+                                <circle cx="146" cy="202" r="7" fill="#ef4444" />
+                                <circle cx="48" cy="264" r="8" fill="#eab308" />
+                                <circle cx="116" cy="252" r="7.5" fill="#38bdf8" />
+                                <circle cx="168" cy="268" r="8" fill="#ef4444" />
+                                <g class="tree-twinkle-1" fill="#fef9c3">
+                                    <circle cx="105" cy="75" r="3.5" />
+                                    <circle cx="75" cy="155" r="3.5" />
+                                    <circle cx="142" cy="168" r="3.5" />
+                                    <circle cx="88" cy="235" r="4" />
+                                </g>
+                                <g class="tree-twinkle-2" fill="#fde047">
+                                    <circle cx="122" cy="108" r="3.5" />
+                                    <circle cx="52" cy="222" r="3.5" />
+                                    <circle cx="158" cy="235" r="4" />
+                                    <circle cx="128" cy="278" r="3.5" />
+                                </g>
+                                <!-- Leuchtender Weihnachtsstern auf der Baumspitze -->
+                                <polygon points="108,2 114,17 130,18 117,28 121,43 108,34 95,43 99,28 86,18 102,17" fill="#fef08a" stroke="#eab308" stroke-width="1.5" />
+                            </g>
+
+                            <!-- Warm leuchtende Lichterkette oben an der Decke -->
+                            <path d="M 0 18 Q 200 62, 400 22 Q 600 62, 800 18" fill="none" stroke="#78350f" stroke-width="2" />
+                            <g fill="#fef08a" class="tree-twinkle-1">
+                                <circle cx="95" cy="37" r="4.5" />
+                                <circle cx="205" cy="42" r="4.5" />
+                                <circle cx="310" cy="33" r="4.5" />
+                                <circle cx="495" cy="34" r="4.5" />
+                                <circle cx="605" cy="42" r="4.5" />
+                                <circle cx="715" cy="34" r="4.5" />
+                            </g>
+
+                            <!-- ======================================================= -->
+                            <!-- HAUPTDARSTELLER IN SZENE 1 & 2: CHIPPY & CHIPPETTE      -->
+                            <!-- ======================================================= -->
+
+                            <!-- 1. CHIPPY (MÄNNLICHES ORANGENES EICHHÖRNCHEN - LINKS) -->
+                            <g id="actorChippy" transform="translate(210, 325)">
+                                <!-- Bodenschatten -->
+                                <ellipse cx="0" cy="96" rx="46" ry="11" fill="rgba(0,0,0,0.42)" />
+
+                                <!-- Flauschiger eingerollter orangener Eichhörnchenschwanz (wedelt aufgeregt) -->
+                                <g id="actorChippyTail">
+                                    <path d="M -22 68 C -88 64, -104 -8, -64 -32 C -36 -48, -8 -24, -22 8 C -28 22, -44 18, -38 4" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.5" />
+                                    <circle cx="-56" cy="-10" r="15" fill="#fdba74" opacity="0.4" />
+                                </g>
+
+                                <!-- Kleiner kuscheliger Chibi-Körper (kleiner als der große runde Kopf!) -->
+                                <ellipse cx="0" cy="60" rx="33" ry="35" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
+                                <!-- Cremefarbener Kuschelbauch -->
+                                <ellipse cx="4" cy="63" rx="21" ry="25" fill="url(#creamCheek)" />
+                                <!-- Kleine Füßchen -->
+                                <ellipse cx="-16" cy="93" rx="13" ry="7" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <ellipse cx="16" cy="93" rx="13" ry="7" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+
+                                <!-- GROSSER RUNDER NIEDLICHER KOPF (> 50% der gesamten Figur!) -->
+                                <g id="actorChippyHead">
+                                    <!-- Öhrchen -->
+                                    <ellipse cx="-34" cy="-54" rx="14" ry="20" transform="rotate(-20 -34 -54)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
+                                    <ellipse cx="-33" cy="-53" rx="7.5" ry="12" transform="rotate(-20 -33 -53)" fill="#fde68a" />
+                                    <ellipse cx="34" cy="-54" rx="14" ry="20" transform="rotate(20 34 -54)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
+                                    <ellipse cx="33" cy="-53" rx="7.5" ry="12" transform="rotate(20 33 -53)" fill="#fde68a" />
+
+                                    <!-- Kopfform -->
+                                    <ellipse cx="0" cy="-14" rx="54" ry="48" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
+                                    <!-- Pausbäckige Creme-Wangen -->
+                                    <ellipse cx="-24" cy="2" rx="27" ry="21" fill="url(#creamCheek)" />
+                                    <ellipse cx="24" cy="2" rx="27" ry="21" fill="url(#creamCheek)" />
+                                    <ellipse cx="0" cy="4" rx="30" ry="20" fill="url(#creamCheek)" />
+
+                                    <!-- Kleiner flauschiger Fellschopf oben -->
+                                    <path d="M -8 -61 Q -1 -76, 6 -63 Q 15 -74, 16 -60 Z" fill="#fb923c" />
+
+                                    <!-- Verliebte rosige Bäckchen -->
+                                    <circle cx="-33" cy="4" r="11" fill="url(#rosyBlush)" />
+                                    <circle cx="33" cy="4" r="11" fill="url(#rosyBlush)" />
+
+                                    <!-- Riesige treuherzig-verliebte Kulleraugen (schauen liebevoll nach rechts zu Chippette) -->
+                                    <g class="squirrel-blink">
+                                        <ellipse cx="-18" cy="-16" rx="11.5" ry="13" fill="#1c1917" />
+                                        <circle cx="-14" cy="-21" r="4.4" fill="#ffffff" />
+                                        <circle cx="-21" cy="-11" r="2" fill="#ffffff" opacity="0.85" />
+                                        <!-- Kleines Sternchen im Auge -->
+                                        <path d="M-15 -15 L-13.8 -12.5 L-11.3 -11.5 L-13.8 -10.5 L-15 -8 L-16.2 -10.5 L-18.7 -11.5 L-16.2 -12.5 Z" fill="#fef08a" />
+
+                                        <ellipse cx="20" cy="-16" rx="11.5" ry="13" fill="#1c1917" />
+                                        <circle cx="24" cy="-21" r="4.4" fill="#ffffff" />
+                                        <circle cx="17" cy="-11" r="2" fill="#ffffff" opacity="0.85" />
+                                        <path d="M23 -15 L24.2 -12.5 L26.7 -11.5 L24.2 -10.5 L23 -8 L21.8 -10.5 L19.3 -11.5 L21.8 -12.5 Z" fill="#fef08a" />
+                                    </g>
+
+                                    <!-- Kleines Stupsnäschen & seliges Lächeln -->
+                                    <ellipse cx="2" cy="-3" rx="5.5" ry="3.8" fill="#451a03" />
+                                    <path id="chippySmileNormal" d="M -7 5 Q 2 14, 11 5" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round" />
+                                    <path id="chippySmileBliss" d="M -9 4 Q 2 18, 13 4 Z" fill="#fb7185" stroke="#7c2d12" stroke-width="2" opacity="0" />
+                                </g>
+
+                                <!-- Kleine Pfötchen (schieben das Geschenk / umarmen Chippette) -->
+                                <g id="actorChippyArms">
+                                    <ellipse cx="24" cy="52" rx="13" ry="8.5" transform="rotate(15 24 52)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                    <ellipse cx="-14" cy="55" rx="12" ry="8" transform="rotate(-15 -14 55)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                </g>
+                            </g>
+
+                            <!-- 2. CHIPPETTE (WEIBLICHES HELLBRAUNES EICHHÖRNCHEN MIT LAVENDEL-SCHLEIFE - RECHTS) -->
+                            <g id="actorChippette" transform="translate(545, 328)">
+                                <!-- Bodenschatten -->
+                                <ellipse cx="0" cy="94" rx="45" ry="11" fill="rgba(0,0,0,0.42)" />
+
+                                <!-- Flauschiger eingerollter goldbeiger Puschelschwanz rechts -->
+                                <g id="actorChippetteTail">
+                                    <path d="M 22 66 C 86 62, 102 -8, 64 -32 C 36 -48, 10 -24, 22 8 C 28 22, 44 18, 38 4" fill="url(#chippetteTailGrad)" stroke="#7c4f23" stroke-width="1.5" />
+                                    <circle cx="56" cy="-10" r="14" fill="#f3dec0" opacity="0.45" />
+                                </g>
+
+                                <!-- Kleiner kuscheliger Chibi-Körper -->
+                                <ellipse cx="0" cy="58" rx="31" ry="34" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
+                                <!-- Cremefarbener Bauch -->
+                                <ellipse cx="-3" cy="61" rx="20" ry="24" fill="url(#creamCheek)" />
+                                <!-- Kleine Füßchen -->
+                                <ellipse cx="-15" cy="91" rx="12.5" ry="6.8" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                <ellipse cx="15" cy="91" rx="12.5" ry="6.8" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+
+                                <!-- GROSSER RUNDER NIEDLICHER KOPF MIT LANGEN WIMPERN & LAVENDEL-SCHLEIFE -->
+                                <g id="actorChippetteHead">
+                                    <!-- Öhrchen -->
+                                    <ellipse cx="-33" cy="-53" rx="13.5" ry="19" transform="rotate(-18 -33 -53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
+                                    <ellipse cx="-32" cy="-52" rx="7" ry="11.5" transform="rotate(-18 -32 -52)" fill="#fef3c7" />
+                                    <ellipse cx="33" cy="-53" rx="13.5" ry="19" transform="rotate(18 33 -53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
+                                    <ellipse cx="32" cy="-52" rx="7" ry="11.5" transform="rotate(18 32 -52)" fill="#fef3c7" />
+
+                                    <!-- Kopfform -->
+                                    <ellipse cx="0" cy="-14" rx="52" ry="47" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
+                                    <!-- Pausbäckige Creme-Wangen -->
+                                    <ellipse cx="-23" cy="2" rx="26" ry="20" fill="url(#creamCheek)" />
+                                    <ellipse cx="23" cy="2" rx="26" ry="20" fill="url(#creamCheek)" />
+                                    <ellipse cx="0" cy="4" rx="29" ry="19" fill="url(#creamCheek)" />
+
+                                    <!-- MARKANTE LAVENDEL-SCHLEIFE (Lavender Bow) oben auf Chippettes Kopf -->
+                                    <g transform="translate(14, -58) rotate(10)">
+                                        <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
+                                        <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
+                                        <ellipse cx="0" cy="1" rx="6.5" ry="5.5" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1" />
+                                    </g>
+
+                                    <!-- Rosige Bäckchen -->
+                                    <circle cx="-32" cy="4" r="11" fill="url(#rosyBlush)" />
+                                    <circle cx="32" cy="4" r="11" fill="url(#rosyBlush)" />
+
+                                    <!-- Geschwungene lange Wimpern & glänzende dunkle Kulleraugen -->
+                                    <g class="squirrel-blink-delayed">
+                                        <!-- Lange Wimpern links -->
+                                        <path d="M -29 -23 Q -36 -28, -38 -25" fill="none" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round" />
+                                        <path d="M -27 -18 Q -35 -21, -37 -18" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+                                        <!-- Lange Wimpern rechts -->
+                                        <path d="M 27 -23 Q 34 -28, 36 -25" fill="none" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round" />
+                                        <path d="M 25 -18 Q 33 -21, 35 -18" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+
+                                        <!-- Große Kulleraugen -->
+                                        <ellipse cx="-19" cy="-15" rx="11" ry="12.8" fill="#1c1917" />
+                                        <circle cx="-22" cy="-20" r="4.3" fill="#ffffff" />
+                                        <circle cx="-15" cy="-10" r="1.9" fill="#ffffff" opacity="0.85" />
+
+                                        <ellipse cx="17" cy="-15" rx="11" ry="12.8" fill="#1c1917" />
+                                        <circle cx="14" cy="-20" r="4.3" fill="#ffffff" />
+                                        <circle cx="21" cy="-10" r="1.9" fill="#ffffff" opacity="0.85" />
+
+                                        <!-- Funkelnde Sternchen & Freudentränchen (erscheinen in Szene 2 bei den Tickets!) -->
+                                        <g id="chippetteJoySparkles" opacity="0">
+                                            <path d="M-18 -15 L-16.5 -11.5 L-13 -10 L-16.5 -8.5 L-18 -5 L-19.5 -8.5 L-23 -10 L-19.5 -11.5 Z" fill="#fef08a" />
+                                            <path d="M18 -15 L19.5 -11.5 L23 -10 L19.5 -8.5 L18 -5 L16.5 -8.5 L13 -10 L16.5 -11.5 Z" fill="#fef08a" />
+                                            <!-- Glitzernde Freudentränchen am unteren Augenrand -->
+                                            <ellipse cx="-25" cy="-3" rx="3.5" ry="2.4" fill="#7dd3fc" opacity="0.95" />
+                                            <ellipse cx="23" cy="-3" rx="3.5" ry="2.4" fill="#7dd3fc" opacity="0.95" />
+                                        </g>
+                                    </g>
+
+                                    <!-- Kleines Näschen & strahlender Mund -->
+                                    <ellipse cx="-2" cy="-3" rx="5" ry="3.4" fill="#451a03" />
+                                    <path id="chippetteMouthNormal" d="M -10 5 Q -2 13, 6 5" fill="none" stroke="#5c2d16" stroke-width="2.2" stroke-linecap="round" />
+                                    <path id="chippetteMouthWow" d="M -10 3 Q -2 19, 7 3 Z" fill="#fb7185" stroke="#5c2d16" stroke-width="2" opacity="0" />
+                                </g>
+
+                                <!-- Kleine Pfötchen (normal vs. begeistert vor den rosigen Wangen!) -->
+                                <g id="chippettePawsNormal">
+                                    <ellipse cx="-23" cy="50" rx="12" ry="8" transform="rotate(-18 -23 50)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                    <ellipse cx="14" cy="53" rx="11.5" ry="7.8" transform="rotate(15 14 53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                </g>
+                                <g id="chippettePawsCheeks" opacity="0">
+                                    <ellipse cx="-26" cy="12" rx="11" ry="8" transform="rotate(-35 -26 12)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                    <ellipse cx="23" cy="12" rx="11" ry="8" transform="rotate(35 23 12)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                </g>
+                            </g>
+
+                            <!-- 3. DAS GOLD-VERSCHNÜRTE GESCHENK IN DER MITTE -->
+                            <g id="movieGiftProp" transform="translate(340, 365)">
+                                <ellipse cx="0" cy="54" rx="44" ry="8" fill="rgba(0,0,0,0.45)" />
+                                <!-- Geschenk-Unterteil -->
+                                <g id="movieGiftBase">
+                                    <rect x="-34" y="4" width="68" height="50" rx="5" fill="#991b1b" stroke="#fde047" stroke-opacity="0.3" />
+                                    <rect x="-8" y="4" width="16" height="50" fill="url(#goldRibbon)" />
+                                    <rect x="-34" y="23" width="68" height="11" fill="url(#goldRibbon)" />
+                                </g>
+                                <!-- Geschenk-Deckel -->
+                                <g id="movieGiftLid">
+                                    <path d="M 0 -4 C -14 -20, -28 -12, -21 0 C -16 7, -5 2, 0 -1 Z" fill="url(#goldBow)" />
+                                    <path d="M 0 -4 C 14 -20, 28 -12, 21 0 C 16 7, 5 2, 0 -1 Z" fill="url(#goldBow)" />
+                                    <rect x="-38" y="-5" width="76" height="14" rx="4" fill="#b91c1c" />
+                                    <rect x="-9" y="-5" width="18" height="14" fill="url(#goldRibbon)" />
+                                </g>
+                            </g>
+
+                            <!-- 4. SCHWEBENDE MAGISCHE EISKÖNIGIN-TICKETS (SZENE 2) -->
+                            <g id="movieFloatingTickets" transform="translate(415, 250) scale(0)" opacity="0">
+                                <!-- Leuchtende eisblaue Aura -->
+                                <circle cx="0" cy="0" r="105" fill="url(#magicTicketAura)" />
+
+                                <!-- Ticket 1 (leicht links geneigt) -->
+                                <g transform="translate(-26, -6) rotate(-11)">
+                                    <rect x="-56" y="-28" width="112" height="56" rx="8" fill="#071936" stroke="#fde047" stroke-width="2.2" />
+                                    <rect x="-50" y="-22" width="100" height="44" rx="5" fill="#0c2d5e" stroke="#7dd3fc" stroke-width="1" />
+                                    <text x="0" y="-3" text-anchor="middle" fill="#e0f2fe" font-family="Cinzel, serif" font-weight="700" font-size="11" letter-spacing="1">DIE EISKÖNIGIN</text>
+                                    <text x="0" y="12" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="8.5">STUTTGART • VIP</text>
+                                </g>
+
+                                <!-- Ticket 2 (leicht rechts geneigt) -->
+                                <g transform="translate(28, 6) rotate(9)">
+                                    <rect x="-56" y="-28" width="112" height="56" rx="8" fill="#071936" stroke="#7dd3fc" stroke-width="2.2" />
+                                    <rect x="-50" y="-22" width="100" height="44" rx="5" fill="#0f366e" stroke="#fde047" stroke-width="1" />
+                                    <text x="0" y="-3" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-weight="700" font-size="11" letter-spacing="1">DIE EISKÖNIGIN</text>
+                                    <text x="0" y="12" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="8.5">06.01.2027 • 18:30</text>
+                                </g>
+
+                                <!-- Tanzende Schneekristalle rund um die beiden Tickets -->
+                                <g stroke="#ffffff" stroke-width="1.8">
+                                    <path d="M -82 -35 L -70 -35 M -76 -41 L -76 -29" />
+                                    <path d="M 76 -40 L 90 -40 M 83 -47 L 83 -33" />
+                                    <path d="M -72 38 L -60 38 M -66 32 L -66 44" />
+                                    <path d="M 74 36 L 86 36 M 80 30 L 80 42" />
+                                </g>
+                            </g>
+
+                            <!-- 5. HERZCHEN- & STERNCHEN-REGEN BEIM KUSCHELN & UMARMEN -->
+                            <g id="movieLoveBurst" opacity="0">
+                                <path d="M 420 185 C 420 175, 405 172, 405 183 C 405 192, 420 200, 420 206 C 420 200, 435 192, 435 183 C 435 172, 420 175, 420 185 Z" fill="url(#loveHeartGrad)" />
+                                <path d="M 365 205 C 365 198, 354 195, 354 203 C 354 210, 365 216, 365 220 C 365 216, 376 210, 376 203 C 376 195, 365 198, 365 205 Z" fill="url(#loveHeartGrad)" />
+                                <path d="M 478 202 C 478 195, 467 192, 467 200 C 467 207, 478 213, 478 217 C 478 213, 489 207, 489 200 C 489 192, 478 195, 478 202 Z" fill="url(#loveHeartGrad)" />
+                                <polygon points="392,158 395,166 403,167 397,173 398,181 392,176 386,181 387,173 381,167 389,166" fill="#fef08a" />
+                                <polygon points="455,162 458,170 466,171 460,177 461,185 455,180 449,185 450,177 444,171 452,170" fill="#fef08a" />
+                            </g>
+                        </g>
+
+
+                        <!-- =============================================================== -->
+                        <!-- KULISSE SZENE 3: STAGE APOLLO THEATER STUTTGART (MUSICAL-SHOW)  -->
+                        <!-- =============================================================== -->
+                        <g id="movieTheaterGroup" opacity="0">
+                            <!-- Dunkelblauer Theatersaal & leuchtende Musical-Bühne -->
+                            <rect width="800" height="480" fill="url(#theaterBg)" />
+
+                            <!-- GROSSE MUSICAL-BÜHNE IM HINTERGRUND/MITTE -->
+                            <g id="musicalStageArea">
+                                <!-- Wogende Nordlichter (Aurora Borealis) auf der Bühne -->
+                                <g id="stageAuroraGroup" filter="url(#cinemaBlurAurora)">
+                                    <path d="M 60 175 Q 240 55, 410 120 T 740 85 L 740 155 Q 540 185, 395 150 T 60 210 Z" fill="url(#stageAurora1)" />
+                                </g>
+
+                                <!-- Bühnen-Sternenhimmel -->
+                                <g fill="#ffffff" opacity="0.8">
+                                    <circle cx="170" cy="70" r="1.5" />
+                                    <circle cx="255" cy="52" r="1.8" />
+                                    <circle cx="340" cy="64" r="1.3" />
+                                    <circle cx="475" cy="48" r="1.7" />
+                                    <circle cx="575" cy="68" r="1.5" />
+                                    <circle cx="635" cy="95" r="1.4" />
+                                </g>
+
+                                <!-- Glitzernder Bühnenboden -->
+                                <ellipse cx="400" cy="308" rx="330" ry="38" fill="#0c4a6e" opacity="0.55" />
+                                <ellipse cx="400" cy="308" rx="220" ry="22" fill="#38bdf8" opacity="0.35" />
+
+                                <!-- Emporwachsender Kristall-Eispalast & Eiskönigin auf der Bühne -->
+                                <g id="stageIcePalace" transform="translate(400, 305) scale(1)">
+                                    <!-- Schein hinter dem Palast -->
+                                    <circle cx="0" cy="-105" r="115" fill="url(#magicTicketAura)" opacity="0.7" />
+                                    <!-- Facettierte Eistürme -->
+                                    <polygon points="-85,0 -62,-125 -38,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="38,0 62,-125 85,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="-55,0 -28,-178 0,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="0,0 28,-178 55,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="-32,0 0,-232 32,0" fill="#ffffff" opacity="0.9" />
+                                    <!-- Großer Schneekristall an der Palastspitze -->
+                                    <g transform="translate(0, -165)" stroke="#ffffff" stroke-width="2">
+                                        <line x1="0" y1="-16" x2="0" y2="16" />
+                                        <line x1="-14" y1="-8" x2="14" y2="8" />
+                                        <line x1="-14" y1="8" x2="14" y2="-8" />
+                                    </g>
+
+                                    <!-- Silhouette der Eiskönigin auf der Bühne -->
+                                    <g transform="translate(0, -48)">
+                                        <!-- Wehender Eis-Umhang -->
+                                        <path d="M -4 -22 C -32 -12, -64 12, -92 42 C -55 45, -24 46, 0 46 Z" fill="#bae6fd" opacity="0.75" />
+                                        <path d="M 4 -22 C 32 -12, 64 12, 92 42 C 55 45, 24 46, 0 46 Z" fill="#bae6fd" opacity="0.65" />
+                                        <!-- Figur -->
+                                        <circle cx="0" cy="-32" r="6" fill="#ffffff" />
+                                        <polygon points="-4,-38 0,-45 4,-38" fill="#fef08a" />
+                                        <path d="M -5 -25 L 5 -25 L 16 46 L -16 46 Z" fill="#e0f2fe" />
+                                        <!-- Ausgestreckte Zauber-Arme -->
+                                        <path d="M -4 -22 Q -22 -30, -36 -38" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                                        <path d="M 4 -22 Q 22 -30, 36 -38" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                                    </g>
+                                </g>
+
+                                <!-- Glitzernder Eiskristall-Wirbel von der Bühne bis über die Köpfe der Eichhörnchen! -->
+                                <g id="stageMagicSwirl">
+                                    <path d="M 365 220 C 260 175, 165 235, 265 295 C 365 355, 585 265, 645 335" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="6 6" opacity="0.85" />
+                                    <path d="M 435 220 C 540 165, 640 225, 515 285 C 390 345, 205 275, 155 345" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-dasharray="4 7" opacity="0.8" />
+                                    <g fill="#ffffff">
+                                        <circle cx="245" cy="245" r="3.5" />
+                                        <circle cx="315" cy="275" r="4" />
+                                        <circle cx="495" cy="262" r="3.8" />
+                                        <circle cx="575" cy="295" r="3.5" />
+                                        <circle cx="205" cy="312" r="3.2" />
+                                    </g>
+                                </g>
+                            </g>
+
+                            <!-- Goldener Proszenium-Bühnenbogen & schwere rote Samtvorhänge (öffnen sich) -->
+                            <g id="stageCurtainLeft">
+                                <path d="M 0 0 L 165 0 Q 145 165, 110 325 L 0 325 Z" fill="url(#velvetCurtain)" />
+                                <path d="M 110 210 Q 65 225, 0 205" fill="none" stroke="#fde047" stroke-width="3" />
+                            </g>
+                            <g id="stageCurtainRight">
+                                <path d="M 800 0 L 635 0 Q 655 165, 690 325 L 800 325 Z" fill="url(#velvetCurtain)" />
+                                <path d="M 690 210 Q 735 225, 800 205" fill="none" stroke="#fde047" stroke-width="3" />
+                            </g>
+                            <!-- Oberer Samt-Volant & goldenes Theater-Emblem -->
+                            <path d="M 0 0 L 800 0 L 800 36 Q 600 62, 400 34 Q 200 62, 0 36 Z" fill="#7f1d1d" stroke="#fde047" stroke-width="2" />
+                            <rect x="305" y="6" width="190" height="24" rx="12" fill="#450a0a" stroke="#fde047" stroke-width="1.5" />
+                            <text x="400" y="22" text-anchor="middle" fill="#fef08a" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="2">APOLLO THEATER</text>
+
+                            <!-- HINTERE SITZREIHE (Andeutung für Kino-/Theater-Tiefe) -->
+                            <g opacity="0.45" fill="#450a0a">
+                                <rect x="35" y="345" width="95" height="70" rx="18" />
+                                <rect x="145" y="345" width="95" height="70" rx="18" />
+                                <rect x="560" y="345" width="95" height="70" rx="18" />
+                                <rect x="670" y="345" width="95" height="70" rx="18" />
+                            </g>
+
+                            <!-- =================================================================== -->
+                            <!-- VORDERGRUND LOGE: ROTE SAMTSESSEL MIT CHIPPY & CHIPPETTE KUSCHELND   -->
+                            <!-- (Traumhafte 3/4-Kino-Perspektive: man sieht ihre glücklichen         -->
+                            <!--  Gesichter mit blauem Bühnenlicht-Reflex UND die große Bühne!)       -->
+                            <!-- =================================================================== -->
+                            <g id="theaterVIPSeats" transform="translate(400, 412)">
+                                <!-- Linker roter Samt-Logensessel (Chippy) -->
+                                <rect x="-152" y="-56" width="142" height="128" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2" />
+                                <!-- Rechter roter Samt-Logensessel (Chippette) -->
+                                <rect x="10" y="-56" width="142" height="128" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2" />
+                                <!-- Samt-Armlehnen -->
+                                <rect x="-164" y="18" width="22" height="55" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1" />
+                                <rect x="142" y="18" width="22" height="55" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1" />
+
+                                <!-- CHIPPY & CHIPPETTE ENG ANEINANDERGEKUSCHELT IM THEATERSESSEL -->
+                                <g id="theaterCuddleCouple">
+                                    <!-- Chippys Schwanz links außen am Sessel -->
+                                    <path d="M -95 42 C -142 36, -152 -15, -122 -32 C -102 -42, -85 -22, -96 2" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.2" />
+                                    <!-- Chippettes Schwanz rechts außen am Sessel -->
+                                    <path d="M 95 42 C 142 36, 152 -15, 122 -32 C 102 -42, 85 -22, 96 2" fill="url(#chippetteTailGrad)" stroke="#7c4f23" stroke-width="1.2" />
+
+                                    <!-- Kleine Körper nebeneinander -->
+                                    <ellipse cx="-48" cy="36" rx="30" ry="30" fill="url(#chippyFur)" />
+                                    <ellipse cx="-44" cy="38" rx="19" ry="22" fill="url(#creamCheek)" />
+
+                                    <ellipse cx="48" cy="36" rx="29" ry="29" fill="url(#chippetteFur)" />
+                                    <ellipse cx="44" cy="38" rx="18" ry="21" fill="url(#creamCheek)" />
+
+                                    <!-- CHIPPYS GROSSER KOPF (leicht nach rechts an Chippette gelehnt) -->
+                                    <g transform="translate(-44, -22) rotate(8)">
+                                        <ellipse cx="-30" cy="-46" rx="12" ry="17" transform="rotate(-18 -30 -46)" fill="url(#chippyFur)" />
+                                        <ellipse cx="-29" cy="-45" rx="6.5" ry="10" transform="rotate(-18 -29 -45)" fill="#fde68a" />
+                                        <ellipse cx="30" cy="-46" rx="12" ry="17" transform="rotate(18 30 -46)" fill="url(#chippyFur)" />
+                                        <ellipse cx="29" cy="-45" rx="6.5" ry="10" transform="rotate(18 29 -45)" fill="#fde68a" />
+
+                                        <ellipse cx="0" cy="-10" rx="46" ry="41" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                        <!-- Eisblauer Bühnenlicht-Schimmer auf dem Oberkopf -->
+                                        <path d="M -36 -30 Q 0 -54, 36 -30" fill="none" stroke="#7dd3fc" stroke-width="3" opacity="0.7" stroke-linecap="round" />
+
+                                        <ellipse cx="-20" cy="4" rx="23" ry="17" fill="url(#creamCheek)" />
+                                        <ellipse cx="20" cy="4" rx="23" ry="17" fill="url(#creamCheek)" />
+                                        <ellipse cx="0" cy="5" rx="25" ry="16" fill="url(#creamCheek)" />
+                                        <path d="M -6 -50 Q 0 -62, 6 -51 Q 13 -60, 14 -49 Z" fill="#fb923c" />
+
+                                        <circle cx="-28" cy="5" r="9" fill="url(#rosyBlush)" />
+                                        <circle cx="28" cy="5" r="9" fill="url(#rosyBlush)" />
+
+                                        <!-- Kulleraugen reflektieren staunend das eisblaue Bühnenlicht! -->
+                                        <g class="squirrel-blink">
+                                            <ellipse cx="-15" cy="-13" rx="10" ry="11.5" fill="#0f172a" />
+                                            <circle cx="-12" cy="-18" r="4" fill="#7dd3fc" />
+                                            <circle cx="-18" cy="-9" r="2" fill="#ffffff" />
+                                            <path d="M-14 -14 L-12.8 -11.5 L-10.3 -10.5 L-12.8 -9.5 L-14 -7 L-15.2 -9.5 L-17.7 -10.5 L-15.2 -11.5 Z" fill="#e0f2fe" />
+
+                                            <ellipse cx="17" cy="-13" rx="10" ry="11.5" fill="#0f172a" />
+                                            <circle cx="20" cy="-18" r="4" fill="#7dd3fc" />
+                                            <circle cx="14" cy="-9" r="2" fill="#ffffff" />
+                                            <path d="M18 -14 L19.2 -11.5 L21.7 -10.5 L19.2 -9.5 L18 -7 L16.8 -9.5 L14.3 -10.5 L16.8 -11.5 Z" fill="#e0f2fe" />
+                                        </g>
+
+                                        <ellipse cx="1" cy="-1" rx="4.6" ry="3.2" fill="#451a03" />
+                                        <path d="M -7 6 Q 1 14, 9 6" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" />
+                                    </g>
+
+                                    <!-- CHIPPETTES GROSSER KOPF MIT LAVENDEL-SCHLEIFE (lehnt liebevoll an Chippys Kopf) -->
+                                    <g transform="translate(42, -20) rotate(-9)">
+                                        <ellipse cx="-29" cy="-45" rx="11.5" ry="16.5" transform="rotate(-18 -29 -45)" fill="url(#chippetteFur)" />
+                                        <ellipse cx="-28" cy="-44" rx="6" ry="9.5" transform="rotate(-18 -28 -44)" fill="#fef3c7" />
+                                        <ellipse cx="29" cy="-45" rx="11.5" ry="16.5" transform="rotate(18 29 -45)" fill="url(#chippetteFur)" />
+                                        <ellipse cx="28" cy="-44" rx="6" ry="9.5" transform="rotate(18 28 -44)" fill="#fef3c7" />
+
+                                        <ellipse cx="0" cy="-10" rx="45" ry="40" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                        <!-- Eisblauer Bühnenlicht-Schimmer -->
+                                        <path d="M -34 -29 Q 0 -52, 34 -29" fill="none" stroke="#7dd3fc" stroke-width="3" opacity="0.7" stroke-linecap="round" />
+
+                                        <ellipse cx="-19" cy="4" rx="22" ry="16" fill="url(#creamCheek)" />
+                                        <ellipse cx="19" cy="4" rx="22" ry="16" fill="url(#creamCheek)" />
+                                        <ellipse cx="0" cy="5" rx="24" ry="15" fill="url(#creamCheek)" />
+
+                                        <!-- Lavendel-Schleife -->
+                                        <g transform="translate(12, -49) rotate(10) scale(0.92)">
+                                            <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
+                                            <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
+                                            <ellipse cx="0" cy="1" rx="6" ry="5" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1" />
+                                        </g>
+
+                                        <circle cx="-27" cy="5" r="9" fill="url(#rosyBlush)" />
+                                        <circle cx="27" cy="5" r="9" fill="url(#rosyBlush)" />
+
+                                        <!-- Lange Wimpern & eisblau leuchtende Kulleraugen -->
+                                        <g class="squirrel-blink-delayed">
+                                            <path d="M -25 -20 Q -32 -25, -34 -22" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+                                            <path d="M 24 -20 Q 31 -25, 33 -22" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+
+                                            <ellipse cx="-16" cy="-13" rx="9.8" ry="11.2" fill="#0f172a" />
+                                            <circle cx="-18" cy="-18" r="3.8" fill="#7dd3fc" />
+                                            <circle cx="-13" cy="-9" r="1.9" fill="#ffffff" />
+                                            <path d="M-15 -14 L-13.8 -11.5 L-11.3 -10.5 L-13.8 -9.5 L-15 -7 L-16.2 -9.5 L-18.7 -10.5 L-16.2 -11.5 Z" fill="#e0f2fe" />
+
+                                            <ellipse cx="15" cy="-13" rx="9.8" ry="11.2" fill="#0f172a" />
+                                            <circle cx="13" cy="-18" r="3.8" fill="#7dd3fc" />
+                                            <circle cx="18" cy="-9" r="1.9" fill="#ffffff" />
+                                            <path d="M16 -14 L17.2 -11.5 L19.7 -10.5 L17.2 -9.5 L16 -7 L14.8 -9.5 L12.3 -10.5 L14.8 -11.5 Z" fill="#e0f2fe" />
+                                        </g>
+
+                                        <ellipse cx="-1" cy="-1" rx="4.4" ry="3" fill="#451a03" />
+                                        <path d="M -8 6 Q 0 14, 7 6" fill="none" stroke="#5c2d16" stroke-width="2.2" stroke-linecap="round" />
+                                    </g>
+
+                                    <!-- PFÖTCHEN HALTEN IN DER MITTE ZWISCHEN DEN SESSELN + HERZCHEN -->
+                                    <ellipse cx="-8" cy="34" rx="11" ry="7.5" transform="rotate(20 -8 34)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                    <ellipse cx="8" cy="34" rx="11" ry="7.5" transform="rotate(-20 8 34)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+
+                                    <!-- Aufsteigendes leuchtendes Herz genau über ihren zusammengelehnten Köpfen -->
+                                    <path class="floating-heart-1" d="M 0 -86 C 0 -94, -12 -97, -12 -88 C -12 -80, 0 -74, 0 -68 C 0 -74, 12 -80, 12 -88 C 12 -97, 0 -94, 0 -86 Z" fill="url(#loveHeartGrad)" />
+                                </g>
+                            </g>
+                        </g>
+
+                        <!-- SANFTER EISKRISTALL-ÜBERGANGS-VORHANG ZWISCHEN SZENE 2 & 3 -->
+                        <rect id="sceneTransitionFlash" width="800" height="480" fill="#bae6fd" opacity="0" pointer-events="none" />
+                    </svg>
+
+                    <!-- KINO-UNTERTITEL UNTEN IM BILD -->
+                    <div class="absolute bottom-2.5 sm:bottom-4 inset-x-3 sm:inset-x-8 z-20 flex justify-center pointer-events-none">
+                        <div class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl bg-slate-950/80 border border-white/15 backdrop-blur-md shadow-xl text-center max-w-xl">
+                            <p id="movieSubtitleText" class="font-cormorant italic text-base sm:text-xl text-amber-100 tracking-wide leading-snug">
+                                Ein ganz besonderer Weihnachtsabend... ✨
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- STEUERLEISTE UNTER DEM FILM: FORTSCHRITTSBALKEN, PAUSE/WEITER & ÜBERSPRINGEN -->
+                <div class="mt-2.5 px-2 pb-1 flex flex-col gap-2">
+                    <!-- Fortschrittsbalken -->
+                    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <div id="movieProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 via-sky-300 to-cyan-400 transition-none rounded-full"></div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex items-center justify-between text-xs sm:text-sm text-sky-100/90">
+                        <div class="flex items-center gap-2">
+                            <button id="moviePlayPauseBtn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                                <span id="moviePlayPauseIcon">⏸</span>
+                                <span id="moviePlayPauseLabel">Pause</span>
+                            </button>
+                            <span id="movieTimerText" class="text-[11px] sm:text-xs font-mono text-sky-200/70 ml-1">00:00 / 00:22</span>
+                        </div>
+
+                        <button id="movieSkipBtn" type="button"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/35 text-sky-100 font-medium transition">
+                            <span>Direkt zum Ticket</span>
+                            <span>⏭</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===================================================== -->
+        <!-- PHASE 3: GROSSES FINALE (3D-HOLOGRAMM VIP-TICKET)     -->
         <!-- ===================================================== -->
         <section id="stageRevealed" class="hidden w-full max-w-2xl flex-col items-center justify-center">
 
-            <!-- Festliche Überschrift über dem Geschenk -->
-            <div class="reveal-stagger-1 text-center mb-5 sm:mb-7 px-2">
-                <div class="inline-flex items-center gap-2 text-sky-300 text-xs sm:text-sm tracking-[0.25em] uppercase font-cinzel mb-1.5">
+            <!-- Liebevolle Überschrift -->
+            <div class="reveal-stagger-1 text-center mb-4 sm:mb-6 px-2">
+                <div class="inline-flex items-center gap-2 text-sky-300 text-xs sm:text-sm tracking-[0.25em] uppercase font-cinzel mb-1">
                     <span>❄</span>
-                    <span>Weihnachtszauber</span>
+                    <span>Weihnachtszauber wird wahr</span>
                     <span>❄</span>
                 </div>
-                <h1 id="revealGreeting" class="font-script text-4xl sm:text-6xl text-white drop-shadow-[0_4px_20px_rgba(125,211,252,0.5)] leading-tight">
-                    Frohe Weihnachten, mein Schatz!
+                <h1 id="revealGreeting" class="font-script text-4xl sm:text-6xl text-white drop-shadow-[0_4px_20px_rgba(125,211,252,0.55)] leading-tight">
+                    Frohe Weihnachten, mein Schatz! ❤️
                 </h1>
-                <p class="font-playfair italic text-sky-100/90 text-base sm:text-lg mt-1">
-                    Dein Geschenk für einen magischen Abend:
-                </p>
             </div>
 
-            <!-- INTERAKTIVES VIP-GESCHENKTICKET & ARTWORK-POSTER -->
-            <div class="reveal-stagger-2 ticket-perspective w-full max-w-[540px] mx-auto">
+            <!-- INTERAKTIVES 3D-HOLOGRAMM VIP-MUSICAL-TICKET -->
+            <div class="reveal-stagger-2 ticket-perspective w-full max-w-[550px] mx-auto">
                 <div id="vipTicketCard" class="vip-ticket-card rounded-3xl overflow-hidden border border-sky-200/35">
-                    
-                    <!-- Holografische Lichtreflexe -->
+
                     <div id="holoGlare" class="holo-glare"></div>
                     <div class="holo-shimmer-line"></div>
 
-                    <!-- Äußerer Art-Déco-Kristallrahmen (feine Eckornamente) -->
                     <div class="p-2.5 sm:p-3.5">
-                        <div class="relative rounded-2xl border border-sky-300/30 overflow-hidden bg-slate-950/70">
+                        <div class="relative rounded-2xl border border-sky-300/30 overflow-hidden bg-slate-950/75">
 
-                            <!-- OBERER TEIL: DETAILREICHES MEHRSCHICHTIGES CUSTOM-SVG-KUNSTWERK -->
+                            <!-- OBERER TEIL: KUNSTVOLLES EISKÖNIGIN-ARTWORK -->
                             <div class="relative w-full aspect-[16/11] sm:aspect-[16/10] overflow-hidden">
-                                
-                                <!-- Badge oben über dem Artwork -->
+
                                 <div class="absolute top-3 inset-x-3 z-20 flex items-center justify-between">
-                                    <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-cinzel tracking-[0.18em] uppercase bg-slate-950/70 text-sky-200 border border-sky-300/35 backdrop-blur-md">
-                                        ✦ VIP Erlebnis ✦
+                                    <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-cinzel tracking-[0.18em] uppercase bg-slate-950/70 text-amber-200 border border-amber-300/35 backdrop-blur-md">
+                                        ✦ VIP Gutschein ✦
                                     </span>
                                     <span class="px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-cinzel tracking-[0.15em] uppercase bg-sky-400/15 text-sky-100 border border-sky-200/35 backdrop-blur-md">
-                                        Live Musical
+                                        Stage Apollo Theater
                                     </span>
                                 </div>
 
-                                <!-- MEHRSCHICHTIGES EISKÖNIGIN-KUNSTWERK (SVG) -->
+                                <!-- MEHRSCHICHTIGES EISKÖNIGIN-SVG-KUNSTWERK -->
                                 <svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
                                     <defs>
-                                        <!-- Arktischer Nachthimmel -->
                                         <linearGradient id="artSky" x1="0%" y1="0%" x2="0%" y2="100%">
                                             <stop offset="0%" stop-color="#020817" />
                                             <stop offset="45%" stop-color="#081e45" />
                                             <stop offset="85%" stop-color="#0c3666" />
                                             <stop offset="100%" stop-color="#155e75" />
                                         </linearGradient>
-
-                                        <!-- Aurora Borealis Bänder -->
                                         <linearGradient id="auroraBand1" x1="0%" y1="50%" x2="100%" y2="30%">
                                             <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0" />
-                                            <stop offset="30%" stop-color="#2dd4bf" stop-opacity="0.55" />
-                                            <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.65" />
-                                            <stop offset="85%" stop-color="#a855f7" stop-opacity="0.45" />
+                                            <stop offset="30%" stop-color="#2dd4bf" stop-opacity="0.58" />
+                                            <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.68" />
+                                            <stop offset="85%" stop-color="#a855f7" stop-opacity="0.48" />
                                             <stop offset="100%" stop-color="#c084fc" stop-opacity="0" />
                                         </linearGradient>
-
                                         <linearGradient id="auroraBand2" x1="10%" y1="0%" x2="90%" y2="100%">
                                             <stop offset="0%" stop-color="#818cf8" stop-opacity="0" />
-                                            <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.45" />
-                                            <stop offset="75%" stop-color="#34d399" stop-opacity="0.38" />
+                                            <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.48" />
+                                            <stop offset="75%" stop-color="#34d399" stop-opacity="0.4" />
                                             <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
                                         </linearGradient>
-
-                                        <!-- Gletscherberge Schattierungen -->
                                         <linearGradient id="mtnDark" x1="0%" y1="0%" x2="0%" y2="100%">
                                             <stop offset="0%" stop-color="#1e3a5f" />
                                             <stop offset="100%" stop-color="#071226" />
@@ -630,8 +1452,6 @@
                                             <stop offset="55%" stop-color="#7dd3fc" />
                                             <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.4" />
                                         </linearGradient>
-
-                                        <!-- Eispalast Kristall-Facetten -->
                                         <linearGradient id="crystalBright" x1="0%" y1="0%" x2="100%" y2="100%">
                                             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
                                             <stop offset="45%" stop-color="#bae6fd" stop-opacity="0.78" />
@@ -646,29 +1466,23 @@
                                             <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6" />
                                             <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0.85" />
                                         </linearGradient>
-
-                                        <!-- Magischer Schein hinter dem Eispalast -->
                                         <radialGradient id="palaceHalo" cx="50%" cy="48%" r="48%">
                                             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
                                             <stop offset="28%" stop-color="#7dd3fc" stop-opacity="0.65" />
                                             <stop offset="65%" stop-color="#0284c7" stop-opacity="0.22" />
                                             <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
                                         </radialGradient>
-
-                                        <!-- Wehender Eis-Umhang der Eiskönigin -->
                                         <linearGradient id="queenCape" x1="0%" y1="0%" x2="100%" y2="80%">
                                             <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
                                             <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.82" />
                                             <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.45" />
                                             <stop offset="100%" stop-color="#818cf8" stop-opacity="0.05" />
                                         </linearGradient>
-
                                         <linearGradient id="queenSilhouette" x1="0%" y1="0%" x2="0%" y2="100%">
                                             <stop offset="0%" stop-color="#f0f9ff" />
                                             <stop offset="50%" stop-color="#7dd3fc" />
                                             <stop offset="100%" stop-color="#0c4a6e" />
                                         </linearGradient>
-
                                         <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
                                             <feGaussianBlur stdDeviation="7" result="blur" />
                                             <feMerge>
@@ -676,16 +1490,13 @@
                                                 <feMergeNode in="SourceGraphic" />
                                             </feMerge>
                                         </filter>
-
                                         <filter id="auroraBlur" x="-20%" y="-20%" width="140%" height="140%">
                                             <feGaussianBlur stdDeviation="14" />
                                         </filter>
                                     </defs>
 
-                                    <!-- 1. Himmel -->
+                                    <!-- Himmel & Sterne -->
                                     <rect width="600" height="390" fill="url(#artSky)" />
-
-                                    <!-- 2. Funkelnder Sternenhimmel -->
                                     <g fill="#ffffff">
                                         <circle cx="48" cy="44" r="1.3" opacity="0.8" />
                                         <circle cx="96" cy="28" r="0.9" opacity="0.6" />
@@ -696,9 +1507,6 @@
                                         <circle cx="422" cy="26" r="1.4" opacity="0.85" />
                                         <circle cx="488" cy="54" r="1.2" opacity="0.7" />
                                         <circle cx="546" cy="38" r="1.6" opacity="0.9" />
-                                        <circle cx="568" cy="95" r="1.0" opacity="0.6" />
-                                        <circle cx="32" cy="112" r="1.1" opacity="0.7" />
-                                        <!-- Kreuz-Leuchtsterne -->
                                         <g class="svg-star-pulse">
                                             <path d="M122 38 L124 44 L130 46 L124 48 L122 54 L120 48 L114 46 L120 44 Z" fill="#e0f2fe" />
                                         </g>
@@ -707,51 +1515,41 @@
                                         </g>
                                     </g>
 
-                                    <!-- 3. Geschwungene Polarlichter (Aurora Borealis) -->
+                                    <!-- Wogende Polarlichter -->
                                     <g filter="url(#auroraBlur)">
                                         <path d="M -30 145 Q 130 45, 290 105 T 630 75 L 630 135 Q 450 165, 285 140 T -30 185 Z" fill="url(#auroraBand1)" />
                                         <path d="M -10 90 Q 190 15, 360 70 T 620 40 L 620 88 Q 410 115, 240 75 T -10 125 Z" fill="url(#auroraBand2)" />
                                     </g>
 
-                                    <!-- 4. Magischer Lichtkranz hinter dem Eispalast -->
                                     <circle cx="300" cy="185" r="155" fill="url(#palaceHalo)" />
 
-                                    <!-- 5. Schroffe, schneebedeckte Gletscherberge im Hintergrund -->
-                                    <!-- Linkes Bergmassiv -->
+                                    <!-- Schneebedeckte Gletscherberge -->
                                     <polygon points="-20,360 75,168 175,360" fill="url(#mtnDark)" />
                                     <polygon points="75,168 175,360 118,360 72,225" fill="url(#mtnSnow)" opacity="0.72" />
                                     <polygon points="-10,360 138,195 245,360" fill="#0b1d3a" />
                                     <polygon points="138,195 245,360 185,360 135,238" fill="url(#mtnSnow)" opacity="0.65" />
 
-                                    <!-- Rechtes Bergmassiv -->
                                     <polygon points="415,360 522,158 630,360" fill="url(#mtnDark)" />
                                     <polygon points="522,158 468,360 422,360" fill="url(#mtnSnow)" opacity="0.55" />
                                     <polygon points="355,360 462,192 585,360" fill="#0a1933" />
                                     <polygon points="462,192 585,360 512,360 458,242" fill="url(#mtnSnow)" opacity="0.7" />
 
-                                    <!-- 6. MAJESTÄTISCHER, KRISTALLINER EISPALAST (Geometrisch facettierte Eistürme) -->
-                                    <g id="icePalace" transform="translate(0, -6)">
-                                        <!-- Äußere Flankentürme -->
+                                    <!-- Facettierter Kristall-Eispalast & Eiskönigin -->
+                                    <g transform="translate(0, -6)">
                                         <polygon points="198,320 214,175 232,320" fill="url(#crystalMid)" />
                                         <polygon points="214,175 232,320 220,320" fill="url(#crystalShadow)" />
-
                                         <polygon points="368,320 386,175 402,320" fill="url(#crystalMid)" />
                                         <polygon points="386,175 402,320 390,320" fill="url(#crystalShadow)" />
 
-                                        <!-- Mittlere Kristallspitzen -->
                                         <polygon points="228,320 254,118 280,320" fill="url(#crystalBright)" />
                                         <polygon points="254,118 280,320 262,320" fill="url(#crystalShadow)" opacity="0.7" />
-
                                         <polygon points="320,320 346,118 372,320" fill="url(#crystalBright)" />
                                         <polygon points="346,118 372,320 354,320" fill="url(#crystalShadow)" opacity="0.7" />
 
-                                        <!-- Zentraler Hauptturm des Eispalastes -->
                                         <polygon points="264,320 300,52 336,320" fill="url(#crystalBright)" />
                                         <polygon points="300,52 336,320 303,320" fill="url(#crystalMid)" />
-                                        <!-- Feine Kristall-Lichtkante in der Mitte -->
                                         <line x1="300" y1="52" x2="300" y2="250" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.9" />
 
-                                        <!-- Großes Schneekristall-Emblem an der Palastspitze -->
                                         <g transform="translate(300, 128)" stroke="#ffffff" stroke-width="1.5" opacity="0.92" filter="url(#softGlow)">
                                             <line x1="0" y1="-16" x2="0" y2="16" />
                                             <line x1="-14" y1="-8" x2="14" y2="8" />
@@ -759,10 +1557,9 @@
                                             <polygon points="0,-7 6,0 0,7 -6,0" fill="#e0f2fe" stroke="none" />
                                         </g>
 
-                                        <!-- Kristall-Balkon im Vordergrund -->
+                                        <!-- Kristallbalkon -->
                                         <polygon points="236,258 364,258 344,282 256,282" fill="url(#crystalBright)" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1" />
                                         <polygon points="256,282 344,282 300,332" fill="url(#crystalShadow)" opacity="0.85" />
-                                        <!-- Balkon-Brüstung (Eiszapfen-Gitter) -->
                                         <g stroke="#e0f2fe" stroke-width="1.2" stroke-opacity="0.8">
                                             <line x1="244" y1="248" x2="356" y2="248" />
                                             <line x1="254" y1="248" x2="254" y2="258" />
@@ -773,46 +1570,20 @@
                                             <line x1="346" y1="248" x2="346" y2="258" />
                                         </g>
 
-                                        <!-- 7. ELEGANTE SILHOUETTE DER EISKÖNIGIN AUF DEM BALKON -->
-                                        <g id="iceQueenFigure">
-                                            <!-- Magischer Schimmer direkt hinter der Eiskönigin -->
+                                        <!-- Silhouette der Eiskönigin mit Eismagie-Spirale -->
+                                        <g>
                                             <circle cx="300" cy="215" r="36" fill="url(#palaceHalo)" />
-
-                                            <!-- Wehender, glitzernder Eiskristall-Umhang -->
                                             <path class="cape-flow" d="M296 202 C272 214, 238 232, 206 254 C236 256, 268 256, 296 256 Z" fill="url(#queenCape)" />
                                             <path class="cape-flow" d="M304 202 C332 212, 366 228, 396 248 C365 255, 332 256, 304 256 Z" fill="url(#queenCape)" opacity="0.85" />
-
-                                            <!-- Kleid & Silhouette -->
                                             <path d="M300 186 C304 186, 306 189, 306 193 C306 197, 303 199, 303 201 L307 216 L318 257 L282 257 L293 216 L297 201 C297 199, 294 197, 294 193 C294 189, 296 186, 300 186 Z" fill="url(#queenSilhouette)" />
-                                            <!-- Eiskrone & geflochtener Zopf-Akzent -->
                                             <polygon points="296,187 300,179 304,187" fill="#ffffff" />
-                                            <!-- Ausgestreckte Arme, die Eismagie wirken -->
                                             <path d="M295 204 Q280 198, 268 190" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" />
                                             <path d="M305 204 Q320 198, 332 190" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" />
-
-                                            <!-- Magische Eiswirbel aus ihren Händen -->
                                             <path d="M266 189 C240 172, 205 182, 185 156" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="3 3" filter="url(#softGlow)" />
                                             <path d="M334 189 C360 172, 395 182, 415 156" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="3 3" filter="url(#softGlow)" />
                                         </g>
                                     </g>
 
-                                    <!-- 8. Schwebende filigrane Schneekristalle im Vordergrund -->
-                                    <g stroke="#ffffff" stroke-width="1.2" opacity="0.85" class="svg-star-pulse">
-                                        <g transform="translate(158, 138) scale(0.85)">
-                                            <line x1="-10" y1="0" x2="10" y2="0" />
-                                            <line x1="-5" y1="-8.6" x2="5" y2="8.6" />
-                                            <line x1="-5" y1="8.6" x2="5" y2="-8.6" />
-                                            <circle cx="0" cy="0" r="2.5" fill="#bae6fd" />
-                                        </g>
-                                        <g transform="translate(442, 132) scale(0.95)">
-                                            <line x1="-10" y1="0" x2="10" y2="0" />
-                                            <line x1="-5" y1="-8.6" x2="5" y2="8.6" />
-                                            <line x1="-5" y1="8.6" x2="5" y2="-8.6" />
-                                            <circle cx="0" cy="0" r="2.5" fill="#bae6fd" />
-                                        </g>
-                                    </g>
-
-                                    <!-- 9. Kristalltreppe & eisiger Nebelboden unten als Übergang zum Ticket-Text -->
                                     <polygon points="274,316 326,316 356,390 244,390" fill="url(#crystalBright)" opacity="0.45" />
                                     <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
                                         <stop offset="0%" stop-color="#020617" stop-opacity="0" />
@@ -822,9 +1593,9 @@
                                     <rect x="0" y="255" width="600" height="135" fill="url(#bottomFade)" />
                                 </svg>
 
-                                <!-- MUSICAL-TITEL IM UNTEREN BEREICH DES ARTWORKS -->
+                                <!-- MUSICAL-TITEL -->
                                 <div class="absolute bottom-2 inset-x-4 text-center z-20 pointer-events-none">
-                                    <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.38em] uppercase text-sky-200/90 mb-0.5">
+                                    <p class="font-cinzel text-[10px] sm:text-xs tracking-[0.36em] uppercase text-sky-200/90 mb-0.5">
                                         Disneys Musical-Welterfolg
                                     </p>
                                     <h2 class="font-cinzel-dec font-black text-3xl sm:text-[42px] tracking-wider frozen-title-text leading-none">
@@ -840,7 +1611,7 @@
                                 </div>
                             </div>
 
-                            <!-- TICKET-TRENNLINIE (Perforation mit seitlichen Einkerbungen) -->
+                            <!-- PERFORATIONSLINIE -->
                             <div class="relative py-3 flex items-center justify-center bg-[#050e24]">
                                 <div class="ticket-notch-left"></div>
                                 <div class="w-full mx-5 border-t border-dashed border-sky-300/35"></div>
@@ -848,12 +1619,10 @@
                                 <div class="ticket-notch-right"></div>
                             </div>
 
-                            <!-- UNTERER TICKET-BEREICH: VERANSTALTUNGSDATEN & WIDMUNG -->
+                            <!-- VERANSTALTUNGSDATEN -->
                             <div class="px-5 pb-6 pt-2 sm:px-7 sm:pb-7 bg-gradient-to-b from-[#050e24] to-[#071430]">
-                                
-                                <!-- Orts-, Datums- und Uhrzeit-Karten in Gold & Eisblau -->
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-center">
-                                    <!-- Ort -->
+                                    <!-- Spielort -->
                                     <div class="rounded-xl bg-sky-950/45 border border-sky-300/25 px-3 py-2.5 backdrop-blur-sm">
                                         <p class="font-cinzel text-[10px] tracking-[0.22em] uppercase text-sky-300/80 mb-0.5">
                                             Spielort
@@ -861,25 +1630,25 @@
                                         <p id="ticketCityDisplay" class="font-cinzel font-bold text-sm sm:text-base text-amber-200 tracking-wide">
                                             Stuttgart
                                         </p>
-                                        <p id="ticketVenueSub" class="text-[11px] text-sky-200/70 truncate">
+                                        <p id="ticketVenueSub" class="text-[11px] text-sky-200/75 truncate">
                                             Stage Apollo Theater
                                         </p>
                                     </div>
 
                                     <!-- Datum -->
-                                    <div class="rounded-xl bg-sky-950/45 border border-amber-300/30 px-3 py-2.5 backdrop-blur-sm shadow-[inset_0_0_15px_rgba(250,204,21,0.06)]">
+                                    <div class="rounded-xl bg-sky-950/45 border border-amber-300/30 px-3 py-2.5 backdrop-blur-sm shadow-[inset_0_0_15px_rgba(250,204,21,0.07)]">
                                         <p class="font-cinzel text-[10px] tracking-[0.22em] uppercase text-sky-300/80 mb-0.5">
                                             Datum
                                         </p>
                                         <p id="ticketDateDisplay" class="font-cinzel font-bold text-sm sm:text-base text-white tracking-wide">
                                             Mi., 06.01.2027
                                         </p>
-                                        <p id="ticketDayFull" class="text-[11px] text-amber-200/85">
+                                        <p id="ticketDayFull" class="text-[11px] text-amber-200/90">
                                             Mittwoch
                                         </p>
                                     </div>
 
-                                    <!-- Uhrzeit -->
+                                    <!-- Uhrzeit & Sitzplätze -->
                                     <div class="rounded-xl bg-sky-950/45 border border-sky-300/25 px-3 py-2.5 backdrop-blur-sm">
                                         <p class="font-cinzel text-[10px] tracking-[0.22em] uppercase text-sky-300/80 mb-0.5">
                                             Beginn
@@ -887,24 +1656,23 @@
                                         <p id="ticketTimeDisplay" class="font-cinzel font-bold text-sm sm:text-base text-amber-200 tracking-wide">
                                             18:30 Uhr
                                         </p>
-                                        <p id="ticketSeatDisplay" class="text-[11px] text-sky-200/70 truncate">
-                                            Exklusiver Gutschein
+                                        <p id="ticketSeatDisplay" class="text-[11px] text-sky-200/75 truncate">
+                                            VIP-Erlebnis für 2 Personen
                                         </p>
                                     </div>
                                 </div>
 
-                                <!-- Persönliche Widmung & Edler Ticket-Barcode-Streifen -->
+                                <!-- Widmung & Barcode -->
                                 <div class="mt-4 pt-4 border-t border-sky-200/15 flex flex-col sm:flex-row items-center justify-between gap-3">
                                     <div class="text-center sm:text-left">
                                         <p class="text-[10px] font-cinzel uppercase tracking-[0.22em] text-sky-300/75">
-                                            Persönliche Widmung
+                                            Für unseren magischen Abend
                                         </p>
-                                        <p id="ticketDedicationDisplay" class="font-script text-2xl sm:text-[28px] text-amber-200 leading-snug">
+                                        <p id="ticketDedicationDisplay" class="font-script text-2xl sm:text-[29px] text-amber-200 leading-snug">
                                             Frohe Weihnachten, mein Schatz! ❤️
                                         </p>
                                     </div>
 
-                                    <!-- Dekorativer VIP-Kristall-Stempel / Barcode -->
                                     <div class="flex flex-col items-center sm:items-end shrink-0">
                                         <div class="flex items-center gap-[2px] h-7 px-2.5 py-1 rounded bg-white/5 border border-sky-200/20" aria-hidden="true">
                                             <span class="w-[2px] h-full bg-sky-200/80"></span>
@@ -926,27 +1694,98 @@
                                         </span>
                                     </div>
                                 </div>
-
                             </div>
+
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- UNTERER AKTION-BEREICH: NOCHMAL AUSPACKEN -->
-            <div class="reveal-stagger-3 mt-6 sm:mt-7 flex flex-col items-center gap-2">
-                <button id="replayBtn" type="button"
-                        class="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/10 hover:bg-sky-400/20 active:scale-95 border border-sky-200/30 text-sky-100 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md transition-all duration-300 shadow-lg">
-                    <span class="group-hover:-rotate-45 transition-transform duration-300">🎁</span>
-                    <span>Geschenk nochmal auspacken</span>
-                </button>
+            <!-- CHIPPY & CHIPPETTE KUSCHELN UNTER DEM TICKET + PERSÖNLICHE LIEBESBOTSCHAFT -->
+            <div class="reveal-stagger-3 mt-5 w-full max-w-[550px]">
+                <div class="rounded-2xl bg-slate-900/65 border border-sky-200/25 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-center gap-3.5 shadow-xl">
+                    <!-- Mini-Illustration: Chippy & Chippette kuschelnd mit Herzchen -->
+                    <svg viewBox="0 0 180 120" class="w-28 h-20 shrink-0 overflow-visible">
+                        <!-- Aufsteigendes Herz -->
+                        <path class="floating-heart-1" d="M 90 16 C 90 10, 81 8, 81 15 C 81 21, 90 26, 90 30 C 90 26, 99 21, 99 15 C 99 8, 90 10, 90 16 Z" fill="url(#loveHeartGrad)" />
+                        <!-- Schwänzchen außen -->
+                        <path d="M 38 98 C 10 92, 6 58, 25 46 C 38 38, 48 52, 40 68" fill="url(#chippyTailGrad)" />
+                        <path d="M 142 98 C 170 92, 174 58, 155 46 C 142 38, 132 52, 140 68" fill="url(#chippetteTailGrad)" />
+                        <!-- Kleine Körper -->
+                        <ellipse cx="64" cy="94" rx="20" ry="18" fill="url(#chippyFur)" />
+                        <ellipse cx="66" cy="95" rx="12" ry="13" fill="url(#creamCheek)" />
+                        <ellipse cx="116" cy="94" rx="19" ry="18" fill="url(#chippetteFur)" />
+                        <ellipse cx="114" cy="95" rx="12" ry="13" fill="url(#creamCheek)" />
+                        <!-- Chippys großer Kopf -->
+                        <g transform="translate(65, 58) rotate(8)">
+                            <ellipse cx="-18" cy="-26" rx="7" ry="10" transform="rotate(-18 -18 -26)" fill="url(#chippyFur)" />
+                            <ellipse cx="18" cy="-26" rx="7" ry="10" transform="rotate(18 18 -26)" fill="url(#chippyFur)" />
+                            <ellipse cx="0" cy="-4" rx="28" ry="25" fill="url(#chippyFur)" />
+                            <ellipse cx="-12" cy="4" rx="14" ry="11" fill="url(#creamCheek)" />
+                            <ellipse cx="12" cy="4" rx="14" ry="11" fill="url(#creamCheek)" />
+                            <ellipse cx="0" cy="5" rx="16" ry="10" fill="url(#creamCheek)" />
+                            <circle cx="-17" cy="5" r="5.5" fill="url(#rosyBlush)" />
+                            <circle cx="17" cy="5" r="5.5" fill="url(#rosyBlush)" />
+                            <ellipse cx="-9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
+                            <circle cx="-7" cy="-9" r="2.2" fill="#ffffff" />
+                            <ellipse cx="10" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
+                            <circle cx="12" cy="-9" r="2.2" fill="#ffffff" />
+                            <ellipse cx="1" cy="1" rx="3" ry="2" fill="#451a03" />
+                            <path d="M -4 6 Q 1 11, 6 6" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round" />
+                        </g>
+                        <!-- Chippettes großer Kopf mit Lavendel-Schleife -->
+                        <g transform="translate(115, 59) rotate(-9)">
+                            <ellipse cx="-17" cy="-25" rx="7" ry="10" transform="rotate(-18 -17 -25)" fill="url(#chippetteFur)" />
+                            <ellipse cx="17" cy="-25" rx="7" ry="10" transform="rotate(18 17 -25)" fill="url(#chippetteFur)" />
+                            <ellipse cx="0" cy="-4" rx="27" ry="24" fill="url(#chippetteFur)" />
+                            <ellipse cx="-11" cy="4" rx="13.5" ry="10.5" fill="url(#creamCheek)" />
+                            <ellipse cx="11" cy="4" rx="13.5" ry="10.5" fill="url(#creamCheek)" />
+                            <ellipse cx="0" cy="5" rx="15" ry="9.5" fill="url(#creamCheek)" />
+                            <!-- Lavendel-Schleife -->
+                            <g transform="translate(7, -28) rotate(10) scale(0.6)">
+                                <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" />
+                                <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" />
+                                <ellipse cx="0" cy="1" rx="6" ry="5" fill="#e9d5ff" />
+                            </g>
+                            <circle cx="-16" cy="5" r="5.5" fill="url(#rosyBlush)" />
+                            <circle cx="16" cy="5" r="5.5" fill="url(#rosyBlush)" />
+                            <ellipse cx="-9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
+                            <circle cx="-11" cy="-9" r="2.2" fill="#ffffff" />
+                            <ellipse cx="9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
+                            <circle cx="7" cy="-9" r="2.2" fill="#ffffff" />
+                            <ellipse cx="-1" cy="1" rx="2.8" ry="1.9" fill="#451a03" />
+                            <path d="M -5 6 Q 0 11, 5 6" fill="none" stroke="#5c2d16" stroke-width="1.6" stroke-linecap="round" />
+                        </g>
+                    </svg>
+
+                    <!-- Liebevolle Weihnachtsbotschaft -->
+                    <p id="loveNoteDisplay" class="font-cormorant italic text-base sm:text-lg text-sky-100/95 text-center sm:text-left leading-snug">
+                        „Ich freue mich riesig darauf, mit dir Hand in Hand in Stuttgart im Musical zu sitzen und diesen magischen Abend gemeinsam zu genießen. Ich liebe dich!“
+                    </p>
+                </div>
+
+                <!-- ZWEI ELEGANTE AKTIONS-BUTTONS -->
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="replayMovieBtn" type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500/25 to-indigo-500/25 hover:from-sky-400/35 hover:to-indigo-400/35 active:scale-95 border border-sky-200/40 text-sky-100 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md transition-all duration-300 shadow-lg">
+                        <span>🎬</span>
+                        <span>Eichhörnchen-Weihnachtsfilm nochmal ansehen</span>
+                    </button>
+
+                    <button id="replayAllBtn" type="button"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-amber-200/30 text-amber-100 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md transition-all duration-300 shadow-lg">
+                        <span>🎁</span>
+                        <span>Geschenk von Anfang an auspacken</span>
+                    </button>
+                </div>
             </div>
+
         </section>
 
     </main>
 
     <!-- ===================================================== -->
-    <!-- WINZIGES, FAST UNSICHTBARES STIFT-ICON UNTEN RECHTS   -->
+    <!-- GEHEIMER PERSONALISIERUNGS-BUTTON UNTEN RECHTS        -->
     <!-- ===================================================== -->
     <button id="secretEditBtn" type="button" title="Details anpassen" aria-label="Ticket-Details anpassen"
             class="fixed bottom-3 right-3 z-30 w-8 h-8 rounded-full flex items-center justify-center text-white/15 hover:text-white/80 hover:bg-white/10 transition-all duration-300 focus:outline-none">
@@ -956,11 +1795,11 @@
         </svg>
     </button>
 
-    <!-- MODAL FÜR OPTIONALE ANPASSUNGEN (NAME, SITZPLATZ, PERSONALISIERTER LINK) -->
-    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-sky-300/30 p-5 sm:p-6 shadow-2xl text-slate-100">
+    <!-- MODAL FÜR OPTIONALE PERSONALISIERUNG -->
+    <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-sky-300/30 p-5 sm:p-6 shadow-2xl text-slate-100 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-cinzel text-base sm:text-lg font-bold text-amber-200">Geschenk anpassen</h3>
+                <h3 class="font-cinzel text-base sm:text-lg font-bold text-amber-200">Geschenk personalisieren</h3>
                 <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300">
                     ✕
                 </button>
@@ -968,20 +1807,20 @@
 
             <div class="space-y-3 text-xs sm:text-sm">
                 <div>
+                    <label class="block text-sky-200/80 mb-1">Vorname deiner Frau (optional)</label>
+                    <input id="inputWifeName" type="text" placeholder="z. B. Julia" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
+                </div>
+                <div>
                     <label class="block text-sky-200/80 mb-1">Text auf dem Geschenkanhänger</label>
                     <input id="inputTag" type="text" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
                 </div>
-                <div>
-                    <label class="block text-sky-200/80 mb-1">Persönliche Widmung</label>
-                    <input id="inputDedication" type="text" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
-                </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sky-200/80 mb-1">Ort</label>
+                        <label class="block text-sky-200/80 mb-1">Spielort</label>
                         <input id="inputCity" type="text" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
                     </div>
                     <div>
-                        <label class="block text-sky-200/80 mb-1">Sitzplatz / Zusatz</label>
+                        <label class="block text-sky-200/80 mb-1">Sitzplätze / Kategorie</label>
                         <input id="inputSeat" type="text" placeholder="z. B. Parkett Reihe 5" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
                     </div>
                 </div>
@@ -995,10 +1834,14 @@
                         <input id="inputTime" type="text" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none" />
                     </div>
                 </div>
+                <div>
+                    <label class="block text-sky-200/80 mb-1">Persönliche Liebesbotschaft unter dem Ticket</label>
+                    <textarea id="inputLoveNote" rows="2" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:border-sky-400 focus:outline-none"></textarea>
+                </div>
             </div>
 
             <div id="copyFeedback" class="hidden mt-3 rounded-lg bg-emerald-500/20 border border-emerald-400/40 px-3 py-2 text-xs text-emerald-200 text-center">
-                Gespeichert & Link in die Zwischenablage kopiert! ✨
+                Gespeichert & persönlicher Link kopiert! ✨
             </div>
 
             <div class="mt-5 flex flex-wrap items-center justify-end gap-2.5">
@@ -1013,42 +1856,42 @@
     </div>
 
     <!-- ===================================================== -->
-    <!-- JAVASCRIPT: PARTIKEL-ENGINE, ÖFFNUNGS-MAGIE & 3D-TILT -->
+    <!-- JAVASCRIPT: AUDIO-SPIELUHR, 60FPS-FILM & PARTIKEL     -->
     <!-- ===================================================== -->
     <script>
         (function () {
-            // Fest voreingestellte Veranstaltungsdaten für Stuttgart am Mittwoch, 06.01.2027 um 18:30 Uhr
             const DEFAULT_CONFIG = {
+                name: '',
                 tag: 'Für die tollste Frau der Welt ❤️',
-                dedication: 'Frohe Weihnachten, mein Schatz! ❤️',
                 city: 'Stuttgart',
                 date: 'Mittwoch, 06.01.2027',
                 time: '18:30 Uhr',
-                seat: 'Exklusiver Gutschein'
+                seat: 'VIP-Erlebnis für 2 Personen',
+                note: '„Ich freue mich riesig darauf, mit dir Hand in Hand in Stuttgart im Musical zu sitzen und diesen magischen Abend gemeinsam zu genießen. Ich liebe dich!“'
             };
 
             const state = {
-                mode: 'christmas', // 'christmas' | 'opening' | 'ice'
-                isAnimating: false,
+                phase: 'closed', // 'closed' | 'opening' | 'movie' | 'revealed'
+                isTransitioning: false,
                 config: { ...DEFAULT_CONFIG }
             };
 
-            // DOM-Elemente
+            // DOM-Referenzen
             const stageClosed = document.getElementById('stageClosed');
+            const stageMovie = document.getElementById('stageMovie');
             const stageRevealed = document.getElementById('stageRevealed');
             const giftTrigger = document.getElementById('giftTrigger');
             const giftBoxWrapper = document.getElementById('giftBoxWrapper');
             const svgGiftLid = document.getElementById('svgGiftLid');
             const svgGiftBase = document.getElementById('svgGiftBase');
-            const giftTagContainer = document.getElementById('giftTagContainer');
+            const peekingChippy = document.getElementById('peekingChippy');
+            const cracksLight = document.getElementById('cracksLight');
             const seamGlow = document.getElementById('seamGlow');
+            const giftTagContainer = document.getElementById('giftTagContainer');
             const tapPrompt = document.getElementById('tapPrompt');
             const flashOverlay = document.getElementById('flashOverlay');
-            const vipTicketCard = document.getElementById('vipTicketCard');
-            const holoGlare = document.getElementById('holoGlare');
-            const replayBtn = document.getElementById('replayBtn');
 
-            // Anzeige-Elemente
+            // Ticket & Personalisierung
             const tagLabelText = document.getElementById('tagLabelText');
             const revealGreeting = document.getElementById('revealGreeting');
             const ticketCityDisplay = document.getElementById('ticketCityDisplay');
@@ -1058,26 +1901,163 @@
             const ticketTimeDisplay = document.getElementById('ticketTimeDisplay');
             const ticketSeatDisplay = document.getElementById('ticketSeatDisplay');
             const ticketDedicationDisplay = document.getElementById('ticketDedicationDisplay');
+            const loveNoteDisplay = document.getElementById('loveNoteDisplay');
 
-            // URL-Parameter auslesen (falls über das Stift-Icon angepasst)
+            // =========================================================================
+            // 1. SANFTE WEIHNACHTS-SPIELUHR / HARFE (WEB AUDIO API SYNTHESIZER)
+            // =========================================================================
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            let audioCtx = null;
+            let musicEnabled = false;
+            let musicTimer = null;
+            let noteIdx = 0;
+
+            // Verträumte, sanfte Weihnachtsmelodie-Sequenz (Spieluhr-Akkorde in F-Dur / D-Moll)
+            const MELODY_NOTES = [
+                { f: 523.25, b: 261.63, d: 650 }, // C5
+                { f: 587.33, b: 0,      d: 450 }, // D5
+                { f: 523.25, b: 0,      d: 450 }, // C5
+                { f: 440.00, b: 220.00, d: 900 }, // A4
+                { f: 523.25, b: 261.63, d: 650 }, // C5
+                { f: 587.33, b: 0,      d: 450 }, // D5
+                { f: 523.25, b: 0,      d: 450 }, // C5
+                { f: 440.00, b: 174.61, d: 950 }, // A4
+                { f: 783.99, b: 349.23, d: 750 }, // G5
+                { f: 783.99, b: 0,      d: 450 }, // G5
+                { f: 659.25, b: 261.63, d: 900 }, // E5
+                { f: 698.46, b: 293.66, d: 750 }, // F5
+                { f: 698.46, b: 0,      d: 450 }, // F5
+                { f: 523.25, b: 220.00, d: 950 }, // C5
+                { f: 587.33, b: 233.08, d: 650 }, // D5
+                { f: 698.46, b: 0,      d: 550 }, // F5
+                { f: 659.25, b: 0,      d: 500 }, // E5
+                { f: 587.33, b: 0,      d: 500 }, // D5
+                { f: 523.25, b: 261.63, d: 700 }, // C5
+                { f: 587.33, b: 0,      d: 450 }, // D5
+                { f: 523.25, b: 0,      d: 500 }, // C5
+                { f: 440.00, b: 174.61, d: 1200 } // A4
+            ];
+
+            function ensureAudioContext() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playBellTone(freq, durationSec, volume) {
+                if (!audioCtx || !freq) return;
+                const now = audioCtx.currentTime;
+
+                const osc = audioCtx.createOscillator();
+                const overtone = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const overtoneGain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // Sanfter Spieluhr-Oberton
+                overtone.type = 'triangle';
+                overtone.frequency.setValueAtTime(freq * 2, now);
+                overtoneGain.gain.setValueAtTime(volume * 0.14, now);
+                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.6);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+                osc.connect(gain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                overtone.start(now);
+                osc.stop(now + durationSec + 0.05);
+                overtone.stop(now + durationSec + 0.05);
+            }
+
+            function playSparkleChime() {
+                if (!musicEnabled || !audioCtx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+                notes.forEach((n, idx) => {
+                    setTimeout(() => playBellTone(n, 1.1, 0.05), idx * 70);
+                });
+            }
+
+            function scheduleNextMelodyNote() {
+                if (!musicEnabled) return;
+                const step = MELODY_NOTES[noteIdx % MELODY_NOTES.length];
+                noteIdx++;
+
+                playBellTone(step.f, 1.8, 0.055);
+                if (step.b > 0) {
+                    playBellTone(step.b, 2.2, 0.032);
+                }
+
+                musicTimer = setTimeout(scheduleNextMelodyNote, step.d);
+            }
+
+            function startMusic() {
+                ensureAudioContext();
+                if (!audioCtx || musicEnabled) return;
+                musicEnabled = true;
+                musicIcon.textContent = '🎵';
+                scheduleNextMelodyNote();
+            }
+
+            function stopMusic() {
+                musicEnabled = false;
+                musicIcon.textContent = '🔇';
+                if (musicTimer) {
+                    clearTimeout(musicTimer);
+                    musicTimer = null;
+                }
+            }
+
+            musicToggleBtn.addEventListener('click', () => {
+                if (musicEnabled) {
+                    stopMusic();
+                } else {
+                    startMusic();
+                }
+            });
+
+            // =========================================================================
+            // 2. URL-PARAMETER & PERSONALISIERUNG
+            // =========================================================================
             function loadConfigFromURL() {
                 const params = new URLSearchParams(window.location.search);
+                if (params.get('name')) state.config.name = params.get('name');
                 if (params.get('tag')) state.config.tag = params.get('tag');
-                if (params.get('dedication')) state.config.dedication = params.get('dedication');
                 if (params.get('city')) state.config.city = params.get('city');
                 if (params.get('date')) state.config.date = params.get('date');
                 if (params.get('time')) state.config.time = params.get('time');
                 if (params.get('seat')) state.config.seat = params.get('seat');
+                if (params.get('note')) state.config.note = params.get('note');
                 renderConfig();
             }
 
             function renderConfig() {
-                tagLabelText.textContent = state.config.tag;
-                ticketDedicationDisplay.textContent = state.config.dedication;
-                revealGreeting.textContent = state.config.dedication.replace(/\s*❤️\s*$/, '');
-                ticketCityDisplay.textContent = state.config.city;
+                const wifeName = state.config.name.trim();
+                if (wifeName && state.config.tag === DEFAULT_CONFIG.tag) {
+                    tagLabelText.textContent = `Für meine wundervolle ${wifeName} ❤️`;
+                } else {
+                    tagLabelText.textContent = state.config.tag;
+                }
 
-                // Passendes Theater je nach Stadt anzeigen
+                const greetingText = wifeName
+                    ? `Frohe Weihnachten, meine liebe ${wifeName}! ❤️`
+                    : 'Frohe Weihnachten, mein Schatz! ❤️';
+                revealGreeting.textContent = greetingText;
+                ticketDedicationDisplay.textContent = greetingText;
+
+                ticketCityDisplay.textContent = state.config.city;
                 if (state.config.city.toLowerCase().includes('stuttgart')) {
                     ticketVenueSub.textContent = 'Stage Apollo Theater';
                 } else if (state.config.city.toLowerCase().includes('hamburg')) {
@@ -1086,7 +2066,6 @@
                     ticketVenueSub.textContent = 'Musical Theater';
                 }
 
-                // Datum intelligent auf Wochentag + Datum aufteilen für optimale Lesbarkeit
                 if (state.config.date.includes(',')) {
                     const parts = state.config.date.split(',');
                     const weekday = parts[0].trim();
@@ -1101,10 +2080,465 @@
 
                 ticketTimeDisplay.textContent = state.config.time;
                 ticketSeatDisplay.textContent = state.config.seat;
+                loveNoteDisplay.textContent = state.config.note;
             }
 
             // =========================================================================
-            // CANVAS PARTIKEL-SYSTEM (Weihnachts-Bokeh, Schnee & Eiskristall-Explosion)
+            // 3. DER 60FPS ANIMIERTE EICHHÖRNCHEN-WEIHNACHTSFILM (22.5 SEKUNDEN)
+            // =========================================================================
+            const MOVIE_DURATION = 22.5; // Sekunden
+            let movieElapsed = 0;
+            let moviePlaying = false;
+            let movieLastTimestamp = 0;
+            let movieRafId = null;
+
+            // SVG Film-Akteure
+            const movieCozyRoomGroup = document.getElementById('movieCozyRoomGroup');
+            const movieTheaterGroup = document.getElementById('movieTheaterGroup');
+            const sceneTransitionFlash = document.getElementById('sceneTransitionFlash');
+
+            const actorChippy = document.getElementById('actorChippy');
+            const actorChippyHead = document.getElementById('actorChippyHead');
+            const actorChippyTail = document.getElementById('actorChippyTail');
+            const chippySmileNormal = document.getElementById('chippySmileNormal');
+            const chippySmileBliss = document.getElementById('chippySmileBliss');
+
+            const actorChippette = document.getElementById('actorChippette');
+            const actorChippetteHead = document.getElementById('actorChippetteHead');
+            const actorChippetteTail = document.getElementById('actorChippetteTail');
+            const chippetteJoySparkles = document.getElementById('chippetteJoySparkles');
+            const chippetteMouthNormal = document.getElementById('chippetteMouthNormal');
+            const chippetteMouthWow = document.getElementById('chippetteMouthWow');
+            const chippettePawsNormal = document.getElementById('chippettePawsNormal');
+            const chippettePawsCheeks = document.getElementById('chippettePawsCheeks');
+
+            const movieGiftProp = document.getElementById('movieGiftProp');
+            const movieGiftLid = document.getElementById('movieGiftLid');
+            const movieFloatingTickets = document.getElementById('movieFloatingTickets');
+            const movieLoveBurst = document.getElementById('movieLoveBurst');
+
+            const stageCurtainLeft = document.getElementById('stageCurtainLeft');
+            const stageCurtainRight = document.getElementById('stageCurtainRight');
+            const stageIcePalace = document.getElementById('stageIcePalace');
+            const stageAuroraGroup = document.getElementById('stageAuroraGroup');
+            const stageMagicSwirl = document.getElementById('stageMagicSwirl');
+            const theaterCuddleCouple = document.getElementById('theaterCuddleCouple');
+
+            // Film-UI
+            const movieSceneChapter = document.getElementById('movieSceneChapter');
+            const movieSubtitleText = document.getElementById('movieSubtitleText');
+            const movieProgressBar = document.getElementById('movieProgressBar');
+            const movieTimerText = document.getElementById('movieTimerText');
+            const moviePlayPauseBtn = document.getElementById('moviePlayPauseBtn');
+            const moviePlayPauseIcon = document.getElementById('moviePlayPauseIcon');
+            const moviePlayPauseLabel = document.getElementById('moviePlayPauseLabel');
+            const movieSkipBtn = document.getElementById('movieSkipBtn');
+
+            function clamp01(v) {
+                return Math.max(0, Math.min(1, v));
+            }
+            function easeOutCubic(x) {
+                return 1 - Math.pow(1 - clamp01(x), 3);
+            }
+            function easeInOutQuad(x) {
+                const t = clamp01(x);
+                return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            }
+            function lerp(a, b, t) {
+                return a + (b - a) * clamp01(t);
+            }
+
+            function formatSeconds(sec) {
+                const s = Math.max(0, Math.floor(sec));
+                return '00:' + (s < 10 ? '0' + s : s);
+            }
+
+            function renderMovieFrame(t) {
+                // Fortschrittsbalken & Zeit
+                const pct = clamp01(t / MOVIE_DURATION) * 100;
+                movieProgressBar.style.width = `${pct.toFixed(2)}%`;
+                movieTimerText.textContent = `${formatSeconds(t)} / 00:22`;
+
+                // Lebendige Grund-Animation (Schwänzchen-Wedeln & Atmen)
+                const tailWagChippy = Math.sin(t * 7.5) * 8;
+                const tailWagChippette = Math.sin(t * 6.2 + 1) * 6;
+                actorChippyTail.setAttribute('transform', `rotate(${tailWagChippy.toFixed(2)} -22 68)`);
+                actorChippetteTail.setAttribute('transform', `rotate(${(-tailWagChippette).toFixed(2)} 22 66)`);
+
+                // =============================================================
+                // SZENE 1 (0.0s – 7.5s): WEIHNACHTSABEND & GESCHENK ÜBERREICHEN
+                // =============================================================
+                if (t < 7.5) {
+                    movieCozyRoomGroup.setAttribute('opacity', '1');
+                    movieTheaterGroup.setAttribute('opacity', '0');
+                    sceneTransitionFlash.setAttribute('opacity', '0');
+                    document.body.classList.remove('theme-ice');
+
+                    movieSceneChapter.textContent = 'Szene 1 • Ein ganz besonderer Weihnachtsabend';
+
+                    // Chippy tapst nervös-verliebt mit kleinen Hüpfern von links (x=155 -> 305) heran und schiebt das Geschenk zu Chippette
+                    const walkP = easeInOutQuad(t / 3.8);
+                    const walkBounce = t < 3.8 ? Math.abs(Math.sin(t * 9)) * -9 : 0;
+                    const chippyX = lerp(155, 305, walkP);
+                    actorChippy.setAttribute('transform', `translate(${chippyX.toFixed(1)}, ${(325 + walkBounce).toFixed(1)})`);
+                    actorChippyHead.setAttribute('transform', `rotate(${(Math.sin(t * 3) * 3).toFixed(2)})`);
+
+                    // Geschenk wird zu Chippette geschoben (x=260 -> 430)
+                    const giftX = lerp(255, 430, walkP);
+                    let giftShakeRot = 0;
+                    if (t >= 5.2 && t < 6.4) {
+                        giftShakeRot = Math.sin(t * 36) * 7;
+                    }
+                    movieGiftProp.setAttribute('transform', `translate(${giftX.toFixed(1)}, 365) rotate(${giftShakeRot.toFixed(2)})`);
+                    movieGiftProp.setAttribute('opacity', '1');
+
+                    // Deckel fliegt ab 6.4s mit Schwung nach oben!
+                    if (t < 6.4) {
+                        movieGiftLid.setAttribute('transform', 'translate(0, 0) rotate(0)');
+                        movieGiftLid.setAttribute('opacity', '1');
+                    } else {
+                        const lidP = easeOutCubic((t - 6.4) / 1.0);
+                        const lidY = lerp(0, -145, lidP);
+                        const lidRot = lerp(0, -28, lidP);
+                        movieGiftLid.setAttribute('transform', `translate(${(-lidP * 25).toFixed(1)}, ${lidY.toFixed(1)}) rotate(${lidRot.toFixed(1)})`);
+                        movieGiftLid.setAttribute('opacity', (1 - lidP * 0.85).toFixed(2));
+                    }
+
+                    // Chippette legt ab 3.6s neugierig ihren großen Kopf schief und tapst ab 4.8s näher ans Geschenk
+                    const chippetteStepP = easeInOutQuad((t - 4.4) / 1.5);
+                    const chippetteX = lerp(555, 515, chippetteStepP);
+                    actorChippette.setAttribute('transform', `translate(${chippetteX.toFixed(1)}, 328)`);
+
+                    let headTilt = 0;
+                    if (t > 3.2 && t < 5.6) {
+                        headTilt = Math.sin(clamp01((t - 3.2) / 1.2) * Math.PI * 0.5) * -13;
+                    } else if (t >= 5.6) {
+                        headTilt = lerp(-13, 4, (t - 5.6) / 1.0);
+                    }
+                    actorChippetteHead.setAttribute('transform', `rotate(${headTilt.toFixed(2)})`);
+
+                    // Gesichtsausdrücke normalisieren
+                    chippetteJoySparkles.setAttribute('opacity', '0');
+                    chippetteMouthNormal.setAttribute('opacity', '1');
+                    chippetteMouthWow.setAttribute('opacity', '0');
+                    chippettePawsNormal.setAttribute('opacity', '1');
+                    chippettePawsCheeks.setAttribute('opacity', '0');
+                    chippySmileNormal.setAttribute('opacity', '1');
+                    chippySmileBliss.setAttribute('opacity', '0');
+                    movieFloatingTickets.setAttribute('opacity', '0');
+                    movieLoveBurst.setAttribute('opacity', '0');
+
+                    if (t < 3.8) {
+                        movieSubtitleText.textContent = 'Ein ganz besonderer Weihnachtsabend... und jemand hat eine Überraschung! 🎁❤️';
+                    } else {
+                        movieSubtitleText.textContent = 'Neugierig öffnet sie die goldene Schleife... Was da wohl drin ist? ✨';
+                    }
+                }
+
+                // =============================================================
+                // SZENE 2 (7.5s – 15.0s): LEUCHTENDE TICKETS & STÜRMISCHE UMARMUNG
+                // =============================================================
+                else if (t >= 7.5 && t < 15.0) {
+                    const st = t - 7.5;
+                    movieCozyRoomGroup.setAttribute('opacity', '1');
+                    movieTheaterGroup.setAttribute('opacity', '0');
+
+                    movieSceneChapter.textContent = 'Szene 2 • Überraschung! Es geht zur Eiskönigin!';
+                    movieSubtitleText.textContent = 'Zwei Tickets für Disneys DIE EISKÖNIGIN! ❄️✨';
+
+                    // Geschenkbox rückt sanft in den Hintergrund / verblasst während die Tickets aufsteigen
+                    const boxFade = clamp01(1 - st / 2.2);
+                    movieGiftProp.setAttribute('opacity', boxFade.toFixed(2));
+                    movieGiftLid.setAttribute('opacity', '0');
+
+                    // Zwei leuchtende Tickets schweben magisch aus der Box empor
+                    const ticketAppear = easeOutCubic(st / 1.6);
+                    const ticketHoverY = lerp(340, 175, ticketAppear) + Math.sin(t * 3.5) * 6;
+                    const ticketScale = lerp(0.2, 1.04, ticketAppear);
+                    movieFloatingTickets.setAttribute('transform', `translate(415, ${ticketHoverY.toFixed(1)}) scale(${ticketScale.toFixed(3)})`);
+                    movieFloatingTickets.setAttribute('opacity', clamp01(st / 0.8).toFixed(2));
+
+                    // Emotionale Reaktion von Chippette: Sternchen & Freudentränchen in den Augen + Pfötchen vor den rosigen Wangen!
+                    const joyFade = clamp01(st / 0.7);
+                    chippetteJoySparkles.setAttribute('opacity', joyFade.toFixed(2));
+                    chippetteMouthNormal.setAttribute('opacity', (1 - joyFade).toFixed(2));
+                    chippetteMouthWow.setAttribute('opacity', joyFade.toFixed(2));
+
+                    if (st < 3.1) {
+                        // Pfötchen begeistert an den Wangen + kleine Freudenhüpfer
+                        chippettePawsNormal.setAttribute('opacity', '0');
+                        chippettePawsCheeks.setAttribute('opacity', '1');
+                        const excitedHop = Math.abs(Math.sin(st * 8)) * -10;
+                        actorChippette.setAttribute('transform', `translate(515, ${(328 + excitedHop).toFixed(1)})`);
+                        actorChippy.setAttribute('transform', 'translate(305, 325)');
+                        actorChippetteHead.setAttribute('transform', 'rotate(-5)');
+                        movieLoveBurst.setAttribute('opacity', '0');
+                    } else {
+                        // Ab 10.6s (st >= 3.1): Chippette springt Chippy stürmisch um den Hals & beide kuscheln ihre großen Köpfchen eng aneinander!
+                        const hugP = easeOutCubic((st - 3.1) / 1.1);
+                        const jumpArc = Math.sin(clamp01((st - 3.1) / 1.1) * Math.PI) * -28;
+
+                        const chippetteHugX = lerp(515, 442, hugP);
+                        const chippyHugX = lerp(305, 374, hugP);
+
+                        actorChippette.setAttribute('transform', `translate(${chippetteHugX.toFixed(1)}, ${(328 + jumpArc).toFixed(1)})`);
+                        actorChippy.setAttribute('transform', `translate(${chippyHugX.toFixed(1)}, ${(325 + jumpArc * 0.35).toFixed(1)})`);
+
+                        // Köpfchen schmiegen sich eng aneinander + sanftes Wiegen
+                        const cuddleSway = Math.sin(t * 4) * 3;
+                        actorChippetteHead.setAttribute('transform', `rotate(${(-14 + cuddleSway).toFixed(2)})`);
+                        actorChippyHead.setAttribute('transform', `rotate(${(13 + cuddleSway).toFixed(2)})`);
+
+                        chippettePawsCheeks.setAttribute('opacity', '0');
+                        chippettePawsNormal.setAttribute('opacity', '1');
+                        chippySmileNormal.setAttribute('opacity', '0');
+                        chippySmileBliss.setAttribute('opacity', '1');
+
+                        // Herzchen- und Sternchen-Regen über beiden!
+                        const heartFloat = Math.sin(t * 4) * -6;
+                        movieLoveBurst.setAttribute('opacity', clamp01((st - 3.4) / 0.6).toFixed(2));
+                        movieLoveBurst.setAttribute('transform', `translate(0, ${heartFloat.toFixed(1)})`);
+                    }
+
+                    // Magischer Eiskristall-Übergang am Ende von Szene 2 (14.2s – 15.0s)
+                    if (t > 14.2) {
+                        const flashP = (t - 14.2) / 0.8;
+                        sceneTransitionFlash.setAttribute('opacity', clamp01(flashP).toFixed(2));
+                    } else {
+                        sceneTransitionFlash.setAttribute('opacity', '0');
+                    }
+                }
+
+                // =============================================================
+                // SZENE 3 (15.0s – 22.5s): GEMEINSAM IM STAGE APOLLO THEATER
+                // =============================================================
+                else {
+                    const st = t - 15.0;
+                    movieCozyRoomGroup.setAttribute('opacity', '0');
+                    movieTheaterGroup.setAttribute('opacity', '1');
+                    document.body.classList.add('theme-ice');
+
+                    const flashOut = clamp01(1 - st / 0.9);
+                    sceneTransitionFlash.setAttribute('opacity', flashOut.toFixed(2));
+
+                    movieSceneChapter.textContent = 'Szene 3 • Stage Apollo Theater Stuttgart';
+                    const subCity = state.config.city || 'Stuttgart';
+                    movieSubtitleText.textContent = `Am 06.01.2027 wird dieser Traum wahr – nur du & ich in ${subCity} ❤️`;
+
+                    // Schwere rote Samtvorhänge öffnen sich majestätisch
+                    const curtainP = easeInOutQuad(st / 2.4);
+                    stageCurtainLeft.setAttribute('transform', `translate(${(-curtainP * 88).toFixed(1)}, 0)`);
+                    stageCurtainRight.setAttribute('transform', `translate(${(curtainP * 88).toFixed(1)}, 0)`);
+
+                    // Kristall-Eispalast wächst funkelnd auf der Bühne empor
+                    const palaceP = easeOutCubic((st - 0.5) / 2.6);
+                    stageIcePalace.setAttribute('transform', `translate(400, 305) scale(${lerp(0.35, 1.02, palaceP).toFixed(3)})`);
+                    stageIcePalace.setAttribute('opacity', clamp01(st / 1.2).toFixed(2));
+
+                    // Polarlichter wogen über der Bühne
+                    const auroraShift = Math.sin(t * 1.8) * 18;
+                    stageAuroraGroup.setAttribute('transform', `translate(${auroraShift.toFixed(1)}, 0)`);
+
+                    // Eiskristall-Wirbel schwebt von der Eiskönigin über die Köpfe der Eichhörnchen
+                    const swirlAlpha = clamp01((st - 1.4) / 1.5);
+                    const swirlWave = Math.sin(t * 2.6) * 8;
+                    stageMagicSwirl.setAttribute('opacity', swirlAlpha.toFixed(2));
+                    stageMagicSwirl.setAttribute('transform', `translate(0, ${swirlWave.toFixed(1)})`);
+
+                    // Chippy & Chippette wiegen sich glücklich aneinandergekuschelt in den roten Samtsesseln
+                    const coupleSway = Math.sin(t * 2.2) * 2.2;
+                    theaterCuddleCouple.setAttribute('transform', `rotate(${coupleSway.toFixed(2)} 0 35)`);
+                }
+            }
+
+            function movieTick(timestamp) {
+                if (!moviePlaying) return;
+                if (!movieLastTimestamp) movieLastTimestamp = timestamp;
+                const dt = Math.min(0.1, (timestamp - movieLastTimestamp) / 1000);
+                movieLastTimestamp = timestamp;
+
+                movieElapsed += dt;
+                if (movieElapsed >= MOVIE_DURATION) {
+                    renderMovieFrame(MOVIE_DURATION);
+                    finishMovieAndRevealTicket();
+                    return;
+                }
+
+                renderMovieFrame(movieElapsed);
+                movieRafId = requestAnimationFrame(movieTick);
+            }
+
+            function startMoviePlayback() {
+                state.phase = 'movie';
+                movieElapsed = 0;
+                movieLastTimestamp = 0;
+                moviePlaying = true;
+                moviePlayPauseIcon.textContent = '⏸';
+                moviePlayPauseLabel.textContent = 'Pause';
+
+                renderMovieFrame(0);
+                if (movieRafId) cancelAnimationFrame(movieRafId);
+                movieRafId = requestAnimationFrame(movieTick);
+            }
+
+            function toggleMoviePlayPause() {
+                if (moviePlaying) {
+                    moviePlaying = false;
+                    moviePlayPauseIcon.textContent = '▶';
+                    moviePlayPauseLabel.textContent = 'Weiter';
+                } else {
+                    moviePlaying = true;
+                    movieLastTimestamp = 0;
+                    moviePlayPauseIcon.textContent = '⏸';
+                    moviePlayPauseLabel.textContent = 'Pause';
+                    movieRafId = requestAnimationFrame(movieTick);
+                }
+            }
+
+            function finishMovieAndRevealTicket() {
+                moviePlaying = false;
+                if (movieRafId) cancelAnimationFrame(movieRafId);
+                if (state.isTransitioning) return;
+                state.isTransitioning = true;
+
+                // Glitzernder Eiskristall-Wirbel & Übergang zum VIP-Ticket
+                spawnIceCrystalExplosion(window.innerWidth / 2, window.innerHeight / 2);
+                playSparkleChime();
+                flashOverlay.classList.add('active');
+                document.body.classList.add('theme-ice');
+
+                stageMovie.style.opacity = '0';
+
+                setTimeout(() => {
+                    flashOverlay.classList.remove('active');
+                    stageMovie.classList.add('hidden');
+                    stageMovie.classList.remove('flex');
+
+                    stageRevealed.classList.remove('hidden');
+                    stageRevealed.classList.add('flex');
+                    void stageRevealed.offsetWidth;
+                    stageRevealed.classList.add('revealed');
+
+                    state.phase = 'revealed';
+                    state.isTransitioning = false;
+                }, 720);
+            }
+
+            moviePlayPauseBtn.addEventListener('click', toggleMoviePlayPause);
+            movieSkipBtn.addEventListener('click', finishMovieAndRevealTicket);
+
+            // =========================================================================
+            // 4. GESCHENK AUSPACKEN (PHASE 1 -> PHASE 2 FILM)
+            // =========================================================================
+            function openGiftAndStartMovie() {
+                if (state.isTransitioning || state.phase !== 'closed') return;
+                state.isTransitioning = true;
+                state.phase = 'opening';
+
+                // Sanfte Spieluhr-Musik beim Auspacken starten
+                if (!musicEnabled) {
+                    startMusic();
+                }
+                playSparkleChime();
+
+                tapPrompt.style.opacity = '0';
+                tapPrompt.style.transition = 'opacity 0.3s ease';
+
+                // Geschenk wackelt erwartungsvoll & goldenes Licht bricht aus den Ritzen
+                giftBoxWrapper.classList.remove('gift-float');
+                giftBoxWrapper.classList.add('gift-shaking');
+                cracksLight.classList.remove('opacity-0');
+                cracksLight.classList.add('opacity-100');
+                seamGlow.style.opacity = '1';
+
+                const rect = giftBoxWrapper.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height * 0.48;
+
+                setTimeout(() => {
+                    // Deckel fliegt im Funkenregen weg
+                    svgGiftLid.classList.add('lid-fly-off');
+                    peekingChippy.style.transition = 'opacity 0.4s ease';
+                    peekingChippy.style.opacity = '0';
+                    giftTagContainer.style.transition = 'opacity 0.4s ease, transform 0.5s ease';
+                    giftTagContainer.style.opacity = '0';
+                    giftTagContainer.style.transform = 'translateY(28px) rotate(16deg)';
+
+                    spawnIceCrystalExplosion(cx, cy);
+                    flashOverlay.classList.add('active');
+                    svgGiftBase.classList.add('box-fade-out');
+                }, 1200);
+
+                setTimeout(() => {
+                    flashOverlay.classList.remove('active');
+                    stageClosed.classList.add('hidden');
+
+                    // Kino-Rahmen für den animierten Kurzfilm öffnet sich
+                    stageMovie.classList.remove('hidden');
+                    stageMovie.classList.add('flex');
+                    void stageMovie.offsetWidth;
+                    stageMovie.style.opacity = '1';
+
+                    state.isTransitioning = false;
+                    startMoviePlayback();
+                }, 1900);
+            }
+
+            // "Film nochmal ansehen" aus Phase 3
+            document.getElementById('replayMovieBtn').addEventListener('click', () => {
+                if (state.isTransitioning) return;
+                stageRevealed.classList.remove('revealed');
+                document.body.classList.remove('theme-ice');
+
+                setTimeout(() => {
+                    stageRevealed.classList.add('hidden');
+                    stageRevealed.classList.remove('flex');
+
+                    stageMovie.classList.remove('hidden');
+                    stageMovie.classList.add('flex');
+                    void stageMovie.offsetWidth;
+                    stageMovie.style.opacity = '1';
+                    startMoviePlayback();
+                }, 380);
+            });
+
+            // "Geschenk von Anfang an nochmal auspacken" aus Phase 3
+            document.getElementById('replayAllBtn').addEventListener('click', () => {
+                if (state.isTransitioning) return;
+                stageRevealed.classList.remove('revealed');
+                document.body.classList.remove('theme-ice');
+
+                setTimeout(() => {
+                    stageRevealed.classList.add('hidden');
+                    stageRevealed.classList.remove('flex');
+
+                    giftBoxWrapper.classList.remove('gift-shaking');
+                    giftBoxWrapper.classList.add('gift-float');
+                    svgGiftLid.classList.remove('lid-fly-off');
+                    svgGiftBase.classList.remove('box-fade-out');
+                    peekingChippy.style.opacity = '1';
+                    cracksLight.classList.remove('opacity-100');
+                    cracksLight.classList.add('opacity-0');
+                    seamGlow.style.opacity = '0';
+                    giftTagContainer.style.opacity = '1';
+                    giftTagContainer.style.transform = '';
+                    tapPrompt.style.opacity = '1';
+
+                    stageClosed.classList.remove('hidden');
+                    state.phase = 'closed';
+                }, 420);
+            });
+
+            giftTrigger.addEventListener('click', openGiftAndStartMovie);
+            giftTrigger.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openGiftAndStartMovie();
+                }
+            });
+
+            // =========================================================================
+            // 5. CANVAS-PARTIKEL: SCHNEEFALL, BOKEH-LICHTER & FUNKENREGEN
             // =========================================================================
             const canvas = document.getElementById('magicCanvas');
             const ctx = canvas.getContext('2d');
@@ -1133,9 +2567,9 @@
                     snowParticles.push({
                         x: Math.random() * width,
                         y: Math.random() * height,
-                        r: Math.random() * 2.6 + 0.9,
-                        vy: Math.random() * 0.8 + 0.35,
-                        vx: (Math.random() - 0.5) * 0.5,
+                        r: Math.random() * 2.5 + 0.9,
+                        vy: Math.random() * 0.75 + 0.35,
+                        vx: (Math.random() - 0.5) * 0.45,
                         swing: Math.random() * Math.PI * 2,
                         swingSpeed: Math.random() * 0.02 + 0.008,
                         alpha: Math.random() * 0.65 + 0.25,
@@ -1143,22 +2577,20 @@
                     });
                 }
 
-                // Warme goldene Weihnachts-Bokeh-Lichter im Hintergrund
                 const bokehCount = width < 640 ? 14 : 24;
                 for (let i = 0; i < bokehCount; i++) {
                     bokehOrbs.push({
                         x: Math.random() * width,
                         y: Math.random() * height,
                         r: Math.random() * 38 + 16,
-                        vx: (Math.random() - 0.5) * 0.18,
-                        vy: -Math.random() * 0.2 - 0.05,
+                        vx: (Math.random() - 0.5) * 0.16,
+                        vy: -Math.random() * 0.18 - 0.05,
                         alpha: Math.random() * 0.18 + 0.05,
                         phase: Math.random() * Math.PI * 2
                     });
                 }
             }
 
-            // Zeichnet eine 6-strahlige Schneeflocke / Eiskristall
             function drawSnowflakeShape(x, y, radius, rotation, color, alpha) {
                 ctx.save();
                 ctx.translate(x, y);
@@ -1172,7 +2604,6 @@
                     ctx.beginPath();
                     ctx.moveTo(0, 0);
                     ctx.lineTo(0, -radius);
-                    // Kleine Verästelung
                     ctx.moveTo(0, -radius * 0.58);
                     ctx.lineTo(-radius * 0.26, -radius * 0.78);
                     ctx.moveTo(0, -radius * 0.58);
@@ -1183,20 +2614,19 @@
                 ctx.restore();
             }
 
-            // Erzeugt die funkelnde Eiskristall-Explosion aus der Geschenkmitte
             function spawnIceCrystalExplosion(originX, originY) {
-                const count = width < 640 ? 75 : 125;
-                const palette = ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8', '#fef08a', '#c084fc'];
+                const count = width < 640 ? 75 : 120;
+                const palette = ['#ffffff', '#fef08a', '#e0f2fe', '#7dd3fc', '#38bdf8', '#c084fc'];
 
                 for (let i = 0; i < count; i++) {
                     const angle = Math.random() * Math.PI * 2;
-                    const speed = Math.random() * 11 + 2.5;
+                    const speed = Math.random() * 10.5 + 2.5;
                     burstCrystals.push({
                         x: originX,
                         y: originY,
                         vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed - 1.8,
-                        size: Math.random() * 9 + 3,
+                        vy: Math.sin(angle) * speed - 1.6,
+                        size: Math.random() * 8.5 + 3,
                         rot: Math.random() * Math.PI * 2,
                         vRot: (Math.random() - 0.5) * 0.12,
                         alpha: 1,
@@ -1209,9 +2639,8 @@
 
             function animateCanvas() {
                 ctx.clearRect(0, 0, width, height);
+                const isIce = document.body.classList.contains('theme-ice');
 
-                // 1. Warme goldene Bokeh-Lichter (in der Weihnachtsnacht warmgolden, im Eis-Modus eisblau-türkis)
-                const isIce = state.mode === 'ice';
                 for (let i = 0; i < bokehOrbs.length; i++) {
                     const orb = bokehOrbs[i];
                     orb.x += orb.vx;
@@ -1237,13 +2666,12 @@
                     ctx.fill();
                 }
 
-                // 2. Fallender Schnee / Glitzerndes arktisches Schneegestöber
                 for (let i = 0; i < snowParticles.length; i++) {
                     const p = snowParticles[i];
                     p.swing += p.swingSpeed;
-                    const speedMultiplier = isIce ? 1.45 : 1;
-                    p.y += p.vy * speedMultiplier;
-                    p.x += (p.vx + Math.sin(p.swing) * 0.45) * speedMultiplier;
+                    const mult = isIce ? 1.35 : 1;
+                    p.y += p.vy * mult;
+                    p.x += (p.vx + Math.sin(p.swing) * 0.42) * mult;
 
                     if (p.y > height + 10) {
                         p.y = -10;
@@ -1253,7 +2681,7 @@
                     if (p.x < -10) p.x = width + 10;
 
                     if (isIce && p.isCrystal) {
-                        drawSnowflakeShape(p.x, p.y, p.r * 2.3, p.swing * 0.6, '#e0f2fe', p.alpha * 0.85);
+                        drawSnowflakeShape(p.x, p.y, p.r * 2.2, p.swing * 0.6, '#e0f2fe', p.alpha * 0.85);
                     } else {
                         ctx.save();
                         ctx.globalAlpha = p.alpha;
@@ -1265,13 +2693,12 @@
                     }
                 }
 
-                // 3. Eiskristall-Explosions-Partikel beim Auspacken
                 for (let i = burstCrystals.length - 1; i >= 0; i--) {
                     const b = burstCrystals[i];
                     b.x += b.vx;
                     b.y += b.vy;
                     b.vx *= 0.965;
-                    b.vy = b.vy * 0.965 + 0.09; // Sanfte Schwerkraft
+                    b.vy = b.vy * 0.965 + 0.085;
                     b.rot += b.vRot;
                     b.alpha -= b.decay;
 
@@ -1303,97 +2730,17 @@
             }
 
             // =========================================================================
-            // ÖFFNUNGS-SEQUENZ DES GESCHENKS
+            // 6. INTERAKTIVER 3D-TILT AUF DEM VIP-TICKET
             // =========================================================================
-            function openGiftSequence() {
-                if (state.isAnimating || state.mode === 'ice') return;
-                state.isAnimating = true;
-                state.mode = 'opening';
+            const vipTicketCard = document.getElementById('vipTicketCard');
+            const holoGlare = document.getElementById('holoGlare');
 
-                // Hinweis ausblenden
-                tapPrompt.style.opacity = '0';
-                tapPrompt.style.transition = 'opacity 0.3s ease';
-
-                // 1. Geschenk wackelt erwartungsvoll & eisblaues Licht strahlt aus dem Inneren
-                giftBoxWrapper.classList.remove('gift-float');
-                giftBoxWrapper.classList.add('gift-shaking');
-                seamGlow.style.opacity = '1';
-
-                // Kleine Vorab-Funken während des Wackelns
-                const rect = giftBoxWrapper.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height * 0.45;
-
-                setTimeout(() => {
-                    // 2. Deckel fliegt schwungvoll nach oben weg & Eiskristall-Explosion startet
-                    svgGiftLid.classList.add('lid-fly-off');
-                    giftTagContainer.style.transition = 'opacity 0.4s ease, transform 0.5s ease';
-                    giftTagContainer.style.opacity = '0';
-                    giftTagContainer.style.transform = 'translateY(30px) rotate(18deg)';
-
-                    spawnIceCrystalExplosion(centerX, centerY);
-                    flashOverlay.classList.add('active');
-
-                    // Hintergrund wechselt in die arktische Polarlicht-Landschaft
-                    document.body.classList.add('theme-ice');
-                    state.mode = 'ice';
-
-                    svgGiftBase.classList.add('box-fade-out');
-                }, 1300);
-
-                setTimeout(() => {
-                    flashOverlay.classList.remove('active');
-                    stageClosed.classList.add('hidden');
-
-                    // 3. Enthüllung des VIP-Musical-Tickets
-                    stageRevealed.classList.remove('hidden');
-                    stageRevealed.classList.add('flex');
-
-                    // Kurzer Reflow für sanfte Stagger-Animation
-                    void stageRevealed.offsetWidth;
-                    stageRevealed.classList.add('revealed');
-                    state.isAnimating = false;
-                }, 2050);
-            }
-
-            // "Geschenk nochmal auspacken"-Funktion
-            function resetGiftExperience() {
-                if (state.isAnimating) return;
-
-                stageRevealed.classList.remove('revealed');
-                document.body.classList.remove('theme-ice');
-                state.mode = 'christmas';
-
-                setTimeout(() => {
-                    stageRevealed.classList.add('hidden');
-                    stageRevealed.classList.remove('flex');
-
-                    // Geschenk-Zustände zurücksetzen
-                    giftBoxWrapper.classList.remove('gift-shaking');
-                    giftBoxWrapper.classList.add('gift-float');
-                    svgGiftLid.classList.remove('lid-fly-off');
-                    svgGiftBase.classList.remove('box-fade-out');
-                    seamGlow.style.opacity = '0';
-                    giftTagContainer.style.opacity = '1';
-                    giftTagContainer.style.transform = '';
-                    tapPrompt.style.opacity = '1';
-
-                    stageClosed.classList.remove('hidden');
-                }, 420);
-            }
-
-            // =========================================================================
-            // INTERAKTIVER 3D-HOLOGRAMM-TILT AUF DEM VIP-TICKET (Maus & Touch)
-            // =========================================================================
             function handleTicketMove(clientX, clientY) {
                 const rect = vipTicketCard.getBoundingClientRect();
                 if (!rect.width || !rect.height) return;
 
-                const x = (clientX - rect.left) / rect.width;
-                const y = (clientY - rect.top) / rect.height;
-
-                const clampedX = Math.max(0, Math.min(1, x));
-                const clampedY = Math.max(0, Math.min(1, y));
+                const clampedX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                const clampedY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
 
                 const rotateY = (clampedX - 0.5) * 16;
                 const rotateX = (0.5 - clampedY) * 14;
@@ -1418,18 +2765,8 @@
             }, { passive: true });
             vipTicketCard.addEventListener('touchend', resetTicketTilt);
 
-            // Event-Listener für das Geschenk
-            giftTrigger.addEventListener('click', openGiftSequence);
-            giftTrigger.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openGiftSequence();
-                }
-            });
-            replayBtn.addEventListener('click', resetGiftExperience);
-
             // =========================================================================
-            // GEHEIMES ANPASSUNGS-MODAL (STIFT-ICON UNTEN RECHTS)
+            // 7. GEHEIMER PERSONALISIERUNGS-DIALOG (STIFT-ICON UNTEN RECHTS)
             // =========================================================================
             const secretEditBtn = document.getElementById('secretEditBtn');
             const editModal = document.getElementById('editModal');
@@ -1438,20 +2775,22 @@
             const copyLinkBtn = document.getElementById('copyLinkBtn');
             const copyFeedback = document.getElementById('copyFeedback');
 
+            const inputWifeName = document.getElementById('inputWifeName');
             const inputTag = document.getElementById('inputTag');
-            const inputDedication = document.getElementById('inputDedication');
             const inputCity = document.getElementById('inputCity');
             const inputDate = document.getElementById('inputDate');
             const inputTime = document.getElementById('inputTime');
             const inputSeat = document.getElementById('inputSeat');
+            const inputLoveNote = document.getElementById('inputLoveNote');
 
             function openEditModal() {
+                inputWifeName.value = state.config.name;
                 inputTag.value = state.config.tag;
-                inputDedication.value = state.config.dedication;
                 inputCity.value = state.config.city;
                 inputDate.value = state.config.date;
                 inputTime.value = state.config.time;
                 inputSeat.value = state.config.seat;
+                inputLoveNote.value = state.config.note;
                 copyFeedback.classList.add('hidden');
                 editModal.classList.remove('hidden');
                 editModal.classList.add('flex');
@@ -1463,29 +2802,31 @@
             }
 
             function applyInputsAndBuildURL() {
+                state.config.name = inputWifeName.value.trim();
                 state.config.tag = inputTag.value.trim() || DEFAULT_CONFIG.tag;
-                state.config.dedication = inputDedication.value.trim() || DEFAULT_CONFIG.dedication;
                 state.config.city = inputCity.value.trim() || DEFAULT_CONFIG.city;
                 state.config.date = inputDate.value.trim() || DEFAULT_CONFIG.date;
                 state.config.time = inputTime.value.trim() || DEFAULT_CONFIG.time;
                 state.config.seat = inputSeat.value.trim() || DEFAULT_CONFIG.seat;
+                state.config.note = inputLoveNote.value.trim() || DEFAULT_CONFIG.note;
 
                 renderConfig();
 
                 const params = new URLSearchParams();
+                if (state.config.name) params.set('name', state.config.name);
                 if (state.config.tag !== DEFAULT_CONFIG.tag) params.set('tag', state.config.tag);
-                if (state.config.dedication !== DEFAULT_CONFIG.dedication) params.set('dedication', state.config.dedication);
                 if (state.config.city !== DEFAULT_CONFIG.city) params.set('city', state.config.city);
                 if (state.config.date !== DEFAULT_CONFIG.date) params.set('date', state.config.date);
                 if (state.config.time !== DEFAULT_CONFIG.time) params.set('time', state.config.time);
                 if (state.config.seat !== DEFAULT_CONFIG.seat) params.set('seat', state.config.seat);
+                if (state.config.note !== DEFAULT_CONFIG.note) params.set('note', state.config.note);
 
                 const query = params.toString();
                 const newUrl = window.location.origin + window.location.pathname + (query ? '?' + query : '');
                 try {
                     window.history.replaceState({}, '', newUrl);
                 } catch (err) {
-                    // Ignorieren falls in Sandbox-iFrame blockiert
+                    // Ignorieren in Sandbox-Umgebungen
                 }
                 return newUrl;
             }
@@ -1522,10 +2863,7 @@
                 copyFeedback.classList.remove('hidden');
             });
 
-            // Initialisierung beim Laden
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-            });
+            window.addEventListener('resize', resizeCanvas);
 
             window.onload = function () {
                 loadConfigFromURL();
