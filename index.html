@@ -473,49 +473,53 @@
     <!-- ===================================================== -->
     <svg width="0" height="0" class="absolute pointer-events-none opacity-0" aria-hidden="true">
         <defs>
-            <!-- CHIPPY (Männchen): Leuchtend warmes Ginger-Orange -->
-            <radialGradient id="chippyFur" cx="42%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#fb923c" />
-                <stop offset="58%" stop-color="#ea580c" />
-                <stop offset="100%" stop-color="#c2410c" />
-            </radialGradient>
-            <linearGradient id="chippyTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fdba74" />
-                <stop offset="40%" stop-color="#f97316" />
-                <stop offset="100%" stop-color="#9a3412" />
+            <!-- AUTHENTISCHE FURRYNORTH 2D CEL-SHADING FARBPALETTE -->
+            <!-- CHIPPY (Männchen): Leuchtendes FurryNorth-Orange (#F47B20 / #D96210) -->
+            <linearGradient id="chippyFur" x1="25%" y1="10%" x2="75%" y2="95%">
+                <stop offset="0%" stop-color="#FF8C32" />
+                <stop offset="55%" stop-color="#F47B20" />
+                <stop offset="100%" stop-color="#D96210" />
+            </linearGradient>
+            <linearGradient id="chippyTailGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#FF9A47" />
+                <stop offset="50%" stop-color="#F47B20" />
+                <stop offset="100%" stop-color="#C9560A" />
             </linearGradient>
 
-            <!-- CHIPPETTE (Weibchen): Warmes Hellbraun / Goldbeige (Tan) -->
-            <radialGradient id="chippetteFur" cx="45%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#e7c496" />
-                <stop offset="58%" stop-color="#c6935b" />
-                <stop offset="100%" stop-color="#966533" />
-            </radialGradient>
-            <linearGradient id="chippetteTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3dec0" />
-                <stop offset="45%" stop-color="#c6935b" />
-                <stop offset="100%" stop-color="#7c4f23" />
+            <!-- CHIPPETTE (Weibchen): Sanftes Karamell-Hellbraun / Tan (#D6A577 / #BC8A5B) -->
+            <linearGradient id="chippetteFur" x1="25%" y1="10%" x2="75%" y2="95%">
+                <stop offset="0%" stop-color="#E4B78C" />
+                <stop offset="55%" stop-color="#D6A577" />
+                <stop offset="100%" stop-color="#BC8A5B" />
+            </linearGradient>
+            <linearGradient id="chippetteTailGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#EAC199" />
+                <stop offset="50%" stop-color="#D6A577" />
+                <stop offset="100%" stop-color="#A87648" />
             </linearGradient>
 
-            <!-- Pausbäckige Creme-Wangen & Bauch -->
-            <radialGradient id="creamCheek" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#fffbeb" />
-                <stop offset="75%" stop-color="#fef3c7" />
-                <stop offset="100%" stop-color="#fde68a" />
-            </radialGradient>
+            <!-- Pausbäckige Creme-Wangen & Bäuchlein (Chippy #FFF1DC / Chippette #FFF8EE) -->
+            <linearGradient id="creamCheek" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF9F0" />
+                <stop offset="100%" stop-color="#FFF1DC" />
+            </linearGradient>
+            <linearGradient id="ivoryCheek" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#FFF8EE" />
+            </linearGradient>
 
-            <!-- Rosige Bäckchen -->
+            <!-- Weiche rosige Wangen-Blushes -->
             <radialGradient id="rosyBlush" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.65" />
-                <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+                <stop offset="0%" stop-color="#FF7597" stop-opacity="0.72" />
+                <stop offset="65%" stop-color="#FF7597" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#FF7597" stop-opacity="0" />
             </radialGradient>
 
-            <!-- Chippettes markante Lavendel-Schleife (Lavender Bow) -->
+            <!-- Chippettes ikonische Lavendel-Schleife (#C3A2F5 / #9D78D8) -->
             <linearGradient id="lavenderBow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f3e8ff" />
-                <stop offset="40%" stop-color="#c084fc" />
-                <stop offset="85%" stop-color="#9333ea" />
-                <stop offset="100%" stop-color="#a855f7" />
+                <stop offset="0%" stop-color="#D9C2FF" />
+                <stop offset="50%" stop-color="#C3A2F5" />
+                <stop offset="100%" stop-color="#9D78D8" />
             </linearGradient>
 
             <!-- Herz-Farbverlauf -->
@@ -593,58 +597,58 @@
                         <!-- Bodenschatten -->
                         <ellipse cx="170" cy="304" rx="108" ry="16" fill="rgba(0,0,0,0.58)" />
 
-                        <!-- NIEDLICHES DETAIL: CHIPPY (MÄNNLICHES ORANGENES EICHHÖRNCHEN) LUGT HINTER DEM GESCHENK HERVOR -->
+                        <!-- AUTHENTISCHER FURRYNORTH-CHIPPY LUGT HINTER DEM GESCHENK HERVOR -->
                         <g id="peekingChippy" class="chippy-peek-anim">
                             <!-- Aufsteigende kleine Liebesherzchen über Chippy -->
-                            <path class="floating-heart-1" d="M 78 36 C 78 31, 71 29, 71 35 C 71 39, 78 43, 78 46 C 78 43, 85 39, 85 35 C 85 29, 78 31, 78 36 Z" fill="url(#loveHeartGrad)" />
-                            <path class="floating-heart-2" d="M 55 52 C 55 48, 50 47, 50 51 C 50 54, 55 57, 55 59 C 55 57, 60 54, 60 51 C 60 47, 55 48, 55 52 Z" fill="url(#loveHeartGrad)" />
+                            <path class="floating-heart-1" d="M 74 28 C 74 22, 66 20, 66 27 C 66 32, 74 37, 74 40 C 74 37, 82 32, 82 27 C 82 20, 74 22, 74 28 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.2" />
+                            <path class="floating-heart-2" d="M 48 46 C 48 42, 42 40, 42 45 C 42 49, 48 52, 48 55 C 48 52, 54 49, 54 45 C 54 40, 48 42, 48 46 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1" />
 
-                            <!-- Dicker eingerollter orangener Puschelschwanz links -->
-                            <path d="M 68 150 C 32 142, 24 98, 48 82 C 66 70, 84 84, 76 104 C 72 114, 62 112, 65 103" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.2" />
-                            <circle cx="55" cy="94" r="10" fill="#fdba74" opacity="0.45" />
+                            <!-- Großer buschig eingerollter FurryNorth-Schwanz links mit Innen-Spirale -->
+                            <path d="M 70 144 C 24 142, 12 90, 42 70 C 64 56, 86 72, 76 96 C 72 106, 58 106, 58 95" fill="url(#chippyTailGrad)" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 48 86 C 55 78, 68 82, 64 93" fill="none" stroke="#3B2314" stroke-width="2.2" stroke-linecap="round" />
 
-                            <!-- Linkes & Rechtes Öhrchen (wackelnd) -->
+                            <!-- Kleine runde Öhrchen oben seitlich (wackelnd) -->
                             <g class="ear-twitch-left">
-                                <ellipse cx="78" cy="70" rx="11" ry="15" transform="rotate(-18 78 70)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                <ellipse cx="79" cy="71" rx="6" ry="9" transform="rotate(-18 79 71)" fill="#fde68a" opacity="0.85" />
+                                <ellipse cx="75" cy="64" rx="11" ry="13.5" transform="rotate(-22 75 64)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                <ellipse cx="76" cy="65" rx="5.8" ry="7.8" transform="rotate(-22 76 65)" fill="#FFD7BA" />
                             </g>
                             <g class="ear-twitch-right">
-                                <ellipse cx="132" cy="72" rx="11" ry="15" transform="rotate(20 132 72)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                <ellipse cx="131" cy="73" rx="6" ry="9" transform="rotate(20 131 73)" fill="#fde68a" opacity="0.85" />
+                                <ellipse cx="135" cy="64" rx="11" ry="13.5" transform="rotate(22 135 64)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                <ellipse cx="134" cy="65" rx="5.8" ry="7.8" transform="rotate(22 134 65)" fill="#FFD7BA" />
                             </g>
 
-                            <!-- Großer runder Chibi-Kopf (über 50% der Körpergröße!) -->
-                            <ellipse cx="105" cy="96" rx="38" ry="34" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                            <!-- Pausbäckige cremefarbene Wangen & Schnauze -->
-                            <ellipse cx="87" cy="106" rx="19" ry="15" fill="url(#creamCheek)" />
-                            <ellipse cx="123" cy="106" rx="19" ry="15" fill="url(#creamCheek)" />
-                            <ellipse cx="105" cy="107" rx="22" ry="15" fill="url(#creamCheek)" />
+                            <!-- Typische FurryNorth Birnen-/Erdnuss-Kopfform mit breiten Pausbäckchen (>52% Körpergröße) -->
+                            <path d="M 105 53 C 127 53, 138 67, 140 83 C 149 93, 150 114, 132 121 C 121 125, 89 125, 78 121 C 60 114, 61 93, 70 83 C 72 67, 83 53, 105 53 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" stroke-linejoin="round" />
 
-                            <!-- Kleiner flauschiger Fellschopf oben auf dem Kopf -->
-                            <path d="M 98 63 Q 103 52, 108 61 Q 114 53, 115 64 Z" fill="#fb923c" />
+                            <!-- Weiche cremefarbene untere Pausbäckchen & Schnauze (#FFF1DC) -->
+                            <path d="M 66 98 C 66 87, 83 87, 96 94 C 101 91, 109 91, 114 94 C 127 87, 144 87, 144 98 C 145 113, 129 121, 105 121 C 81 121, 65 113, 66 98 Z" fill="url(#creamCheek)" />
 
-                            <!-- Rosige verliebte Bäckchen -->
-                            <circle cx="81" cy="107" r="8" fill="url(#rosyBlush)" />
-                            <circle cx="129" cy="107" r="8" fill="url(#rosyBlush)" />
+                            <!-- Rosige verliebte Oval-Bäckchen -->
+                            <ellipse cx="77" cy="105" rx="8.5" ry="5.5" fill="url(#rosyBlush)" />
+                            <ellipse cx="133" cy="105" rx="8.5" ry="5.5" fill="url(#rosyBlush)" />
 
-                            <!-- Riesige treuherzig-verliebte Kulleraugen mit Sternchen-Glanz -->
+                            <!-- Ausdrucksstarke feine Augenbrauen -->
+                            <path d="M 81 74 Q 88 70, 95 73" fill="none" stroke="#3B2314" stroke-width="2.2" stroke-linecap="round" />
+                            <path d="M 115 73 Q 122 70, 129 74" fill="none" stroke="#3B2314" stroke-width="2.2" stroke-linecap="round" />
+
+                            <!-- RIESIGE runde "dumbfounded & lovestruck" FurryNorth-Kulleraugen (#1E120A) -->
                             <g class="squirrel-blink">
-                                <!-- Linkes Auge -->
-                                <ellipse cx="91" cy="94" rx="8.5" ry="9.5" fill="#1e1b18" />
-                                <circle cx="88.5" cy="90.5" r="3.2" fill="#ffffff" />
-                                <circle cx="94" cy="97" r="1.5" fill="#ffffff" opacity="0.85" />
-                                <path d="M92 88 L93 90.5 L95.5 91.5 L93 92.5 L92 95 L91 92.5 L88.5 91.5 L91 90.5 Z" fill="#fef08a" />
+                                <!-- Linkes Riesen-Auge -->
+                                <circle cx="88" cy="89" r="11.2" fill="#1E120A" />
+                                <circle cx="84.2" cy="84.8" r="4.3" fill="#FFFFFF" />
+                                <circle cx="92.5" cy="93.8" r="1.9" fill="#FFFFFF" />
+                                <circle cx="83.5" cy="93" r="1" fill="#FFFFFF" opacity="0.85" />
 
-                                <!-- Rechtes Auge -->
-                                <ellipse cx="119" cy="94" rx="8.5" ry="9.5" fill="#1e1b18" />
-                                <circle cx="116.5" cy="90.5" r="3.2" fill="#ffffff" />
-                                <circle cx="122" cy="97" r="1.5" fill="#ffffff" opacity="0.85" />
-                                <path d="M120 88 L121 90.5 L123.5 91.5 L121 92.5 L120 95 L119 92.5 L116.5 91.5 L119 90.5 Z" fill="#fef08a" />
+                                <!-- Rechtes Riesen-Auge -->
+                                <circle cx="122" cy="89" r="11.2" fill="#1E120A" />
+                                <circle cx="118.2" cy="84.8" r="4.3" fill="#FFFFFF" />
+                                <circle cx="126.5" cy="93.8" r="1.9" fill="#FFFFFF" />
+                                <circle cx="117.5" cy="93" r="1" fill="#FFFFFF" opacity="0.85" />
                             </g>
 
-                            <!-- Kleines Stupsnäschen & süßes Lächeln -->
-                            <ellipse cx="105" cy="102" rx="4" ry="2.8" fill="#451a03" />
-                            <path d="M 99 107 Q 105 113, 111 107" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round" />
+                            <!-- Winziges dunkles Stupsnäschen & verliebter kleiner 'w'-Mund -->
+                            <ellipse cx="105" cy="97.5" rx="3.8" ry="2.6" fill="#2A160C" />
+                            <path d="M 99 104.5 Q 102 108.5, 105 105 Q 108 108.5, 111 104.5" fill="none" stroke="#3B2314" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
                         </g>
 
                         <!-- UNTERTEIL DER GESCHENKBOX -->
@@ -690,10 +694,10 @@
                             <rect x="149" y="116" width="42" height="42" fill="url(#goldRibbon)" />
                             <rect x="155" y="100" width="30" height="22" rx="8" fill="url(#goldBow)" stroke="#fef9c3" stroke-width="1" />
 
-                            <!-- Chippys kleine Pfötchen, die sich neugierig auf dem Deckelrand festhalten -->
+                            <!-- Chippys kleine stummelige Pfötchen mit FurryNorth-Outline auf dem Deckelrand -->
                             <g id="chippyPeekPaws">
-                                <ellipse cx="85" cy="118" rx="9" ry="6.5" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                <ellipse cx="122" cy="118" rx="9" ry="6.5" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <ellipse cx="83" cy="118" rx="8.5" ry="6" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.5" />
+                                <ellipse cx="126" cy="118" rx="8.5" ry="6" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.5" />
                             </g>
                         </g>
                     </svg>
@@ -725,36 +729,30 @@
 
         <!-- ===================================================== -->
         <!-- PHASE 2: DER ANIMIERTE EICHHÖRNCHEN-WEIHNACHTSFILM    -->
+        <!-- (100% OHNE TEXT-OVERLAYS IM VIDEOBILD!)               -->
         <!-- ===================================================== -->
         <section id="stageMovie" class="hidden w-full max-w-4xl flex-col items-center justify-center opacity-0 transition-opacity duration-700">
-            
-            <!-- Oberer kleiner Kino-Titel -->
-            <div class="mb-3 flex items-center gap-2.5 text-amber-200/90 text-xs sm:text-sm font-cinzel tracking-[0.22em] uppercase">
-                <span>✨</span>
-                <span id="movieSceneChapter">Szene 1 • Ein ganz besonderer Weihnachtsabend</span>
-                <span>✨</span>
-            </div>
 
-            <!-- Leuchtender Kino-Rahmen -->
+            <!-- Leuchtender 16:9 Kino-Rahmen (KOMPLETT FREI VON TEXTEN & OVERLAYS!) -->
             <div class="cinema-frame w-full rounded-2xl sm:rounded-3xl overflow-hidden p-1.5 sm:p-2.5">
-                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#080d1d]">
+                <div class="relative w-full aspect-[16/9] rounded-xl sm:rounded-2xl overflow-hidden bg-[#080d1d]">
 
-                    <!-- DER 3-SZENEN ANIMATIONSFILM (100% skalierbares 60fps-SVG-Kino) -->
-                    <svg id="squirrelMovieSvg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+                    <!-- DER 3-SZENEN ANIMATIONSFILM (100% skalierbares 60fps-SVG-Kino, NULL Text über der Szene!) -->
+                    <svg id="squirrelMovieSvg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" class="w-full h-full block">
                         <defs>
                             <!-- Szene 1 & 2: Gemütliches Weihnachtszimmer -->
-                            <radialGradient id="roomWarmWall" cx="50%" cy="55%" r="70%">
-                                <stop offset="0%" stop-color="#3b1d14" />
-                                <stop offset="55%" stop-color="#1f1118" />
-                                <stop offset="100%" stop-color="#0c0814" />
+                            <radialGradient id="roomWarmWall" cx="50%" cy="52%" r="70%">
+                                <stop offset="0%" stop-color="#432217" />
+                                <stop offset="55%" stop-color="#231219" />
+                                <stop offset="100%" stop-color="#0e0916" />
                             </radialGradient>
                             <linearGradient id="woodFloor" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#3e2013" />
-                                <stop offset="100%" stop-color="#1b0d08" />
+                                <stop offset="0%" stop-color="#4a2718" />
+                                <stop offset="100%" stop-color="#221009" />
                             </linearGradient>
                             <radialGradient id="fireplaceGlow" cx="50%" cy="70%" r="60%">
-                                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.7" />
-                                <stop offset="50%" stop-color="#ea580c" stop-opacity="0.25" />
+                                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.72" />
+                                <stop offset="50%" stop-color="#ea580c" stop-opacity="0.26" />
                                 <stop offset="100%" stop-color="#ea580c" stop-opacity="0" />
                             </radialGradient>
                             <linearGradient id="pineTreeGrad" x1="20%" y1="0%" x2="80%" y2="100%">
@@ -764,7 +762,7 @@
                             </linearGradient>
                             <radialGradient id="magicTicketAura" cx="50%" cy="50%" r="55%">
                                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-                                <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.75" />
+                                <stop offset="35%" stop-color="#7dd3fc" stop-opacity="0.78" />
                                 <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.28" />
                                 <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
                             </radialGradient>
@@ -809,574 +807,573 @@
                         <!-- =============================================================== -->
                         <g id="movieCozyRoomGroup">
                             <!-- Warme Wand & Holzboden -->
-                            <rect width="800" height="365" fill="url(#roomWarmWall)" />
-                            <rect y="365" width="800" height="115" fill="url(#woodFloor)" />
-                            <!-- Fußleiste -->
-                            <rect y="357" width="800" height="10" fill="#2a140c" />
-                            <!-- Kuscheliger runder Teppich -->
-                            <ellipse cx="410" cy="422" rx="265" ry="42" fill="#7f1d1d" stroke="#fde047" stroke-opacity="0.35" stroke-width="2" />
-                            <ellipse cx="410" cy="422" rx="235" ry="33" fill="none" stroke="#fca5a5" stroke-opacity="0.2" stroke-dasharray="6 6" />
+                            <rect width="800" height="335" fill="url(#roomWarmWall)" />
+                            <rect y="335" width="800" height="115" fill="url(#woodFloor)" />
+                            <rect y="327" width="800" height="9" fill="#2a140c" />
 
-                            <!-- Winterfenster in der Mitte hinten mit Schneefall -->
-                            <g transform="translate(335, 48)">
-                                <rect x="0" y="0" width="130" height="165" rx="65" fill="#081836" stroke="#5c341d" stroke-width="8" />
-                                <!-- Mond & Sterne draußen -->
-                                <circle cx="92" cy="44" r="14" fill="#fef9c3" opacity="0.9" />
-                                <circle cx="86" cy="40" r="12" fill="#081836" />
-                                <circle cx="38" cy="52" r="1.8" fill="#ffffff" opacity="0.8" />
-                                <circle cx="62" cy="84" r="2.2" fill="#ffffff" opacity="0.9" />
-                                <circle cx="98" cy="96" r="1.8" fill="#ffffff" opacity="0.7" />
-                                <circle cx="44" cy="118" r="2.1" fill="#ffffff" opacity="0.85" />
-                                <!-- Verschneite Fensterbank & Fensterkreuz -->
-                                <path d="M 8 145 Q 38 134, 65 144 T 122 142 L 122 160 L 8 160 Z" fill="#e0f2fe" opacity="0.85" />
-                                <line x1="65" y1="4" x2="65" y2="161" stroke="#5c341d" stroke-width="6" />
-                                <line x1="4" y1="88" x2="126" y2="88" stroke="#5c341d" stroke-width="6" />
-                                <rect x="-10" y="158" width="150" height="12" rx="4" fill="#6b3d22" />
+                            <!-- Kuscheliger runder Teppich mittig auf dem Boden -->
+                            <ellipse cx="410" cy="390" rx="280" ry="44" fill="#7f1d1d" stroke="#fde047" stroke-opacity="0.4" stroke-width="2.2" />
+                            <ellipse cx="410" cy="390" rx="248" ry="35" fill="none" stroke="#fca5a5" stroke-opacity="0.25" stroke-dasharray="6 6" />
+
+                            <!-- Winterfenster in der Mitte hinten -->
+                            <g transform="translate(335, 34)">
+                                <rect x="0" y="0" width="130" height="155" rx="65" fill="#081836" stroke="#5c341d" stroke-width="8" />
+                                <circle cx="92" cy="42" r="13" fill="#fef9c3" opacity="0.9" />
+                                <circle cx="86" cy="38" r="11" fill="#081836" />
+                                <circle cx="38" cy="50" r="1.8" fill="#ffffff" opacity="0.8" />
+                                <circle cx="62" cy="80" r="2.2" fill="#ffffff" opacity="0.9" />
+                                <circle cx="98" cy="92" r="1.8" fill="#ffffff" opacity="0.7" />
+                                <circle cx="44" cy="112" r="2.1" fill="#ffffff" opacity="0.85" />
+                                <path d="M 8 136 Q 38 126, 65 136 T 122 134 L 122 150 L 8 150 Z" fill="#e0f2fe" opacity="0.85" />
+                                <line x1="65" y1="4" x2="65" y2="151" stroke="#5c341d" stroke-width="6" />
+                                <line x1="4" y1="82" x2="126" y2="82" stroke="#5c341d" stroke-width="6" />
+                                <rect x="-10" y="148" width="150" height="12" rx="4" fill="#6b3d22" />
                             </g>
 
                             <!-- Warmer Kamin rechts hinten -->
-                            <g transform="translate(585, 165)">
-                                <ellipse cx="85" cy="180" rx="140" ry="95" fill="url(#fireplaceGlow)" />
-                                <rect x="10" y="30" width="150" height="170" rx="6" fill="#44271d" stroke="#29150e" stroke-width="3" />
+                            <g transform="translate(590, 140)">
+                                <ellipse cx="85" cy="175" rx="140" ry="90" fill="url(#fireplaceGlow)" />
+                                <rect x="10" y="30" width="150" height="165" rx="6" fill="#44271d" stroke="#29150e" stroke-width="3" />
                                 <rect x="0" y="20" width="170" height="18" rx="4" fill="#5c341d" />
-                                <!-- Kaminöffnung -->
-                                <path d="M 38 200 L 38 98 A 47 42 0 0 1 132 98 L 132 200 Z" fill="#140907" />
-                                <!-- Holzscheite & flackerndes Kaminfeuer -->
-                                <rect x="52" y="182" width="66" height="11" rx="5" fill="#451a03" />
+                                <path d="M 38 195 L 38 96 A 47 42 0 0 1 132 96 L 132 195 Z" fill="#140907" />
+                                <rect x="52" y="178" width="66" height="11" rx="5" fill="#451a03" />
                                 <g class="fire-flicker">
-                                    <path d="M 55 185 C 52 145, 76 135, 85 108 C 96 135, 118 148, 114 185 Z" fill="#ea580c" />
-                                    <path d="M 66 185 C 65 156, 79 146, 85 126 C 92 146, 105 156, 103 185 Z" fill="#facc15" />
-                                    <path d="M 76 185 C 76 168, 82 160, 85 148 C 88 160, 94 168, 94 185 Z" fill="#fef9c3" />
+                                    <path d="M 55 181 C 52 142, 76 132, 85 106 C 96 132, 118 145, 114 181 Z" fill="#ea580c" />
+                                    <path d="M 66 181 C 65 153, 79 143, 85 123 C 92 143, 105 153, 103 181 Z" fill="#facc15" />
+                                    <path d="M 76 181 C 76 164, 82 156, 85 144 C 88 156, 94 164, 94 181 Z" fill="#fef9c3" />
                                 </g>
-                                <!-- Weihnachtsstrümpfe am Kaminsims -->
                                 <path d="M 34 38 L 48 38 L 48 64 Q 48 74, 38 74 L 30 74 Q 24 74, 24 67 Q 24 60, 34 60 Z" fill="#b91c1c" />
                                 <rect x="32" y="35" width="18" height="7" rx="3" fill="#fffbeb" />
                                 <path d="M 124 38 L 138 38 L 138 64 Q 138 74, 128 74 L 120 74 Q 114 74, 114 67 Q 114 60, 124 60 Z" fill="#b91c1c" />
                                 <rect x="122" y="35" width="18" height="7" rx="3" fill="#fffbeb" />
                             </g>
 
-                            <!-- Prächtig geschmückter Weihnachtsbaum links -->
-                            <g transform="translate(38, 52)">
-                                <!-- Baumstamm -->
-                                <rect x="92" y="285" width="32" height="42" rx="4" fill="#451a03" />
-                                <!-- Tannenschichten -->
-                                <polygon points="108,22 22,145 194,145" fill="url(#pineTreeGrad)" />
-                                <polygon points="108,78 10,215 206,215" fill="url(#pineTreeGrad)" />
-                                <polygon points="108,138 -4,295 220,295" fill="url(#pineTreeGrad)" />
-                                <!-- Goldene Lichtergirlanden -->
-                                <path d="M 68 95 Q 108 118, 150 92" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
-                                <path d="M 46 168 Q 108 198, 172 162" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
-                                <path d="M 25 245 Q 108 280, 192 238" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
-                                <!-- Christbaumkugeln & funkelnde Lichter -->
-                                <circle cx="88" cy="118" r="6.5" fill="#ef4444" />
-                                <circle cx="134" cy="135" r="6.5" fill="#eab308" />
-                                <circle cx="64" cy="192" r="7.5" fill="#c084fc" />
-                                <circle cx="146" cy="202" r="7" fill="#ef4444" />
-                                <circle cx="48" cy="264" r="8" fill="#eab308" />
-                                <circle cx="116" cy="252" r="7.5" fill="#38bdf8" />
-                                <circle cx="168" cy="268" r="8" fill="#ef4444" />
+                            <!-- Geschmückter Weihnachtsbaum links -->
+                            <g transform="translate(32, 32)">
+                                <rect x="92" y="275" width="32" height="40" rx="4" fill="#451a03" />
+                                <polygon points="108,22 22,140 194,140" fill="url(#pineTreeGrad)" />
+                                <polygon points="108,76 10,208 206,208" fill="url(#pineTreeGrad)" />
+                                <polygon points="108,134 -4,285 220,285" fill="url(#pineTreeGrad)" />
+                                <path d="M 68 92 Q 108 114, 150 90" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <path d="M 46 164 Q 108 192, 172 158" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <path d="M 25 238 Q 108 272, 192 232" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.8" />
+                                <circle cx="88" cy="115" r="6.5" fill="#ef4444" />
+                                <circle cx="134" cy="132" r="6.5" fill="#eab308" />
+                                <circle cx="64" cy="186" r="7.5" fill="#c084fc" />
+                                <circle cx="146" cy="196" r="7" fill="#ef4444" />
+                                <circle cx="48" cy="256" r="8" fill="#eab308" />
+                                <circle cx="116" cy="244" r="7.5" fill="#38bdf8" />
+                                <circle cx="168" cy="260" r="8" fill="#ef4444" />
                                 <g class="tree-twinkle-1" fill="#fef9c3">
-                                    <circle cx="105" cy="75" r="3.5" />
-                                    <circle cx="75" cy="155" r="3.5" />
-                                    <circle cx="142" cy="168" r="3.5" />
-                                    <circle cx="88" cy="235" r="4" />
+                                    <circle cx="105" cy="72" r="3.5" />
+                                    <circle cx="75" cy="150" r="3.5" />
+                                    <circle cx="142" cy="164" r="3.5" />
+                                    <circle cx="88" cy="228" r="4" />
                                 </g>
                                 <g class="tree-twinkle-2" fill="#fde047">
-                                    <circle cx="122" cy="108" r="3.5" />
-                                    <circle cx="52" cy="222" r="3.5" />
-                                    <circle cx="158" cy="235" r="4" />
-                                    <circle cx="128" cy="278" r="3.5" />
+                                    <circle cx="122" cy="105" r="3.5" />
+                                    <circle cx="52" cy="216" r="3.5" />
+                                    <circle cx="158" cy="228" r="4" />
+                                    <circle cx="128" cy="270" r="3.5" />
                                 </g>
-                                <!-- Leuchtender Weihnachtsstern auf der Baumspitze -->
                                 <polygon points="108,2 114,17 130,18 117,28 121,43 108,34 95,43 99,28 86,18 102,17" fill="#fef08a" stroke="#eab308" stroke-width="1.5" />
                             </g>
 
-                            <!-- Warm leuchtende Lichterkette oben an der Decke -->
-                            <path d="M 0 18 Q 200 62, 400 22 Q 600 62, 800 18" fill="none" stroke="#78350f" stroke-width="2" />
+                            <!-- Warm leuchtende Lichterkette oben -->
+                            <path d="M 0 14 Q 200 54, 400 18 Q 600 54, 800 14" fill="none" stroke="#78350f" stroke-width="2" />
                             <g fill="#fef08a" class="tree-twinkle-1">
-                                <circle cx="95" cy="37" r="4.5" />
-                                <circle cx="205" cy="42" r="4.5" />
-                                <circle cx="310" cy="33" r="4.5" />
-                                <circle cx="495" cy="34" r="4.5" />
-                                <circle cx="605" cy="42" r="4.5" />
-                                <circle cx="715" cy="34" r="4.5" />
+                                <circle cx="95" cy="31" r="4.5" />
+                                <circle cx="205" cy="36" r="4.5" />
+                                <circle cx="310" cy="27" r="4.5" />
+                                <circle cx="495" cy="28" r="4.5" />
+                                <circle cx="605" cy="36" r="4.5" />
+                                <circle cx="715" cy="28" r="4.5" />
                             </g>
 
-                            <!-- ======================================================= -->
-                            <!-- HAUPTDARSTELLER IN SZENE 1 & 2: CHIPPY & CHIPPETTE      -->
-                            <!-- ======================================================= -->
+                            <!-- ======================================================================= -->
+                            <!-- ORIGINALGETREUE FURRYNORTH-CHARAKTERE: CHIPPY & CHIPPETTE (VOLL IM BILD)-->
+                            <!-- (Optimal bei y=300 positioniert -> Füßchen bei y=394, komplett frei!)   -->
+                            <!-- ======================================================================= -->
 
-                            <!-- 1. CHIPPY (MÄNNLICHES ORANGENES EICHHÖRNCHEN - LINKS) -->
-                            <g id="actorChippy" transform="translate(210, 325)">
+                            <!-- 1. CHIPPY (MÄNNLICHES ORANGENES FURRYNORTH-EICHHÖRNCHEN - LINKS) -->
+                            <g id="actorChippy" transform="translate(210, 300)">
                                 <!-- Bodenschatten -->
-                                <ellipse cx="0" cy="96" rx="46" ry="11" fill="rgba(0,0,0,0.42)" />
+                                <ellipse cx="0" cy="95" rx="48" ry="10" fill="rgba(0,0,0,0.42)" />
 
-                                <!-- Flauschiger eingerollter orangener Eichhörnchenschwanz (wedelt aufgeregt) -->
+                                <!-- Großer buschig eingerollter FurryNorth-Schwanz mit typischer Innen-Spirale -->
                                 <g id="actorChippyTail">
-                                    <path d="M -22 68 C -88 64, -104 -8, -64 -32 C -36 -48, -8 -24, -22 8 C -28 22, -44 18, -38 4" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.5" />
-                                    <circle cx="-56" cy="-10" r="15" fill="#fdba74" opacity="0.4" />
+                                    <path d="M -18 72 C -94 74, -114 -4, -68 -34 C -36 -54, -2 -26, -18 10 C -25 25, -46 22, -42 6" fill="url(#chippyTailGrad)" stroke="#3B2314" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M -60 -12 C -50 -24, -30 -18, -35 -2" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round" />
                                 </g>
 
-                                <!-- Kleiner kuscheliger Chibi-Körper (kleiner als der große runde Kopf!) -->
-                                <ellipse cx="0" cy="60" rx="33" ry="35" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
-                                <!-- Cremefarbener Kuschelbauch -->
-                                <ellipse cx="4" cy="63" rx="21" ry="25" fill="url(#creamCheek)" />
-                                <!-- Kleine Füßchen -->
-                                <ellipse cx="-16" cy="93" rx="13" ry="7" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                <ellipse cx="16" cy="93" rx="13" ry="7" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                <!-- Kompaktes Bohnen-Körperchen (kleiner als der große Chibi-Kopf!) -->
+                                <path d="M -26 40 C -34 62, -28 88, 0 89 C 28 88, 34 62, 26 40 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round" />
+                                <!-- Weiches cremefarbenes Oval-Bäuchlein (#FFF1DC) -->
+                                <ellipse cx="3" cy="64" rx="18.5" ry="20" fill="url(#creamCheek)" />
 
-                                <!-- GROSSER RUNDER NIEDLICHER KOPF (> 50% der gesamten Figur!) -->
+                                <!-- Winzige stummelige Füßchen -->
+                                <ellipse cx="-16" cy="90" rx="12.5" ry="6.5" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3" />
+                                <ellipse cx="16" cy="90" rx="12.5" ry="6.5" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3" />
+
+                                <!-- ÜBERGROSSER FURRYNORTH-KOPF (54% der Gesamthöhe, runder Oberkopf + breite Pausbäckchen!) -->
                                 <g id="actorChippyHead">
-                                    <!-- Öhrchen -->
-                                    <ellipse cx="-34" cy="-54" rx="14" ry="20" transform="rotate(-20 -34 -54)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
-                                    <ellipse cx="-33" cy="-53" rx="7.5" ry="12" transform="rotate(-20 -33 -53)" fill="#fde68a" />
-                                    <ellipse cx="34" cy="-54" rx="14" ry="20" transform="rotate(20 34 -54)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
-                                    <ellipse cx="33" cy="-53" rx="7.5" ry="12" transform="rotate(20 33 -53)" fill="#fde68a" />
-
-                                    <!-- Kopfform -->
-                                    <ellipse cx="0" cy="-14" rx="54" ry="48" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1.2" />
-                                    <!-- Pausbäckige Creme-Wangen -->
-                                    <ellipse cx="-24" cy="2" rx="27" ry="21" fill="url(#creamCheek)" />
-                                    <ellipse cx="24" cy="2" rx="27" ry="21" fill="url(#creamCheek)" />
-                                    <ellipse cx="0" cy="4" rx="30" ry="20" fill="url(#creamCheek)" />
-
-                                    <!-- Kleiner flauschiger Fellschopf oben -->
-                                    <path d="M -8 -61 Q -1 -76, 6 -63 Q 15 -74, 16 -60 Z" fill="#fb923c" />
-
-                                    <!-- Verliebte rosige Bäckchen -->
-                                    <circle cx="-33" cy="4" r="11" fill="url(#rosyBlush)" />
-                                    <circle cx="33" cy="4" r="11" fill="url(#rosyBlush)" />
-
-                                    <!-- Riesige treuherzig-verliebte Kulleraugen (schauen liebevoll nach rechts zu Chippette) -->
-                                    <g class="squirrel-blink">
-                                        <ellipse cx="-18" cy="-16" rx="11.5" ry="13" fill="#1c1917" />
-                                        <circle cx="-14" cy="-21" r="4.4" fill="#ffffff" />
-                                        <circle cx="-21" cy="-11" r="2" fill="#ffffff" opacity="0.85" />
-                                        <!-- Kleines Sternchen im Auge -->
-                                        <path d="M-15 -15 L-13.8 -12.5 L-11.3 -11.5 L-13.8 -10.5 L-15 -8 L-16.2 -10.5 L-18.7 -11.5 L-16.2 -12.5 Z" fill="#fef08a" />
-
-                                        <ellipse cx="20" cy="-16" rx="11.5" ry="13" fill="#1c1917" />
-                                        <circle cx="24" cy="-21" r="4.4" fill="#ffffff" />
-                                        <circle cx="17" cy="-11" r="2" fill="#ffffff" opacity="0.85" />
-                                        <path d="M23 -15 L24.2 -12.5 L26.7 -11.5 L24.2 -10.5 L23 -8 L21.8 -10.5 L19.3 -11.5 L21.8 -12.5 Z" fill="#fef08a" />
+                                    <!-- Kleine abgerundete Eichhörnchen-Öhrchen seitlich oben -->
+                                    <g class="ear-twitch-left">
+                                        <ellipse cx="-39" cy="-50" rx="14" ry="17" transform="rotate(-24 -39 -50)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3.2" />
+                                        <ellipse cx="-38" cy="-49" rx="7.5" ry="10" transform="rotate(-24 -38 -49)" fill="#FFD7BA" />
+                                    </g>
+                                    <g class="ear-twitch-right">
+                                        <ellipse cx="39" cy="-50" rx="14" ry="17" transform="rotate(24 39 -50)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3.2" />
+                                        <ellipse cx="38" cy="-49" rx="7.5" ry="10" transform="rotate(24 38 -49)" fill="#FFD7BA" />
                                     </g>
 
-                                    <!-- Kleines Stupsnäschen & seliges Lächeln -->
-                                    <ellipse cx="2" cy="-3" rx="5.5" ry="3.8" fill="#451a03" />
-                                    <path id="chippySmileNormal" d="M -7 5 Q 2 14, 11 5" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round" />
-                                    <path id="chippySmileBliss" d="M -9 4 Q 2 18, 13 4 Z" fill="#fb7185" stroke="#7c2d12" stroke-width="2" opacity="0" />
+                                    <!-- Plüschige Erdnuss-/Birnen-Kopfsilhouette mit dicken Hamster-/Eichhörnchenbäckchen -->
+                                    <path d="M 0 -64 C 31 -64, 47 -45, 50 -22 C 63 -9, 64 21, 40 31 C 23 37, -23 37, -40 31 C -64 21, -63 -9, -50 -22 C -47 -45, -31 -64, 0 -64 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round" />
+
+                                    <!-- Weiche cremefarbene Pausbäckchen- & Schnauzen-Maske (#FFF1DC) -->
+                                    <path d="M -55 0 C -55 -15, -31 -15, -13 -5 C -5 -9, 7 -9, 15 -5 C 33 -15, 55 -15, 55 0 C 56 21, 34 32, 0 32 C -34 32, -56 21, -55 0 Z" fill="url(#creamCheek)" />
+
+                                    <!-- Sanfte rosige Oval-Blushes auf den Pausbäckchen -->
+                                    <ellipse cx="-38" cy="11" rx="12" ry="7.5" fill="url(#rosyBlush)" />
+                                    <ellipse cx="38" cy="11" rx="12" ry="7.5" fill="url(#rosyBlush)" />
+
+                                    <!-- Feine ausdrucksstarke FurryNorth-Augenbrauen -->
+                                    <path d="M -31 -35 Q -21 -41, -12 -36" fill="none" stroke="#3B2314" stroke-width="2.6" stroke-linecap="round" />
+                                    <path d="M 14 -36 Q 23 -41, 33 -35" fill="none" stroke="#3B2314" stroke-width="2.6" stroke-linecap="round" />
+
+                                    <!-- RIESIGE, runde, hoffnungslos verliebte dunkle Kulleraugen (#1E120A) -->
+                                    <g class="squirrel-blink">
+                                        <!-- Linkes Auge -->
+                                        <circle cx="-20" cy="-14" r="15.2" fill="#1E120A" />
+                                        <circle cx="-14.5" cy="-19.8" r="5.8" fill="#FFFFFF" />
+                                        <circle cx="-25.5" cy="-7.8" r="2.6" fill="#FFFFFF" />
+                                        <circle cx="-14" cy="-8.5" r="1.3" fill="#FFFFFF" opacity="0.85" />
+
+                                        <!-- Rechtes Auge -->
+                                        <circle cx="22" cy="-14" r="15.2" fill="#1E120A" />
+                                        <circle cx="27.5" cy="-19.8" r="5.8" fill="#FFFFFF" />
+                                        <circle cx="16.5" cy="-7.8" r="2.6" fill="#FFFFFF" />
+                                        <circle cx="28" cy="-8.5" r="1.3" fill="#FFFFFF" opacity="0.85" />
+                                    </g>
+
+                                    <!-- Winziges dunkles Stupsnäschen genau zwischen den oberen Bäckchen -->
+                                    <ellipse cx="2" cy="-1.5" rx="5" ry="3.4" fill="#2A160C" />
+
+                                    <!-- Schüchtern-verliebter kleiner FurryNorth-Mund vs. seliges Jubel-Lächeln -->
+                                    <path id="chippySmileNormal" d="M -6 8.5 Q -2 13.5, 2 9 Q 6 13.5, 10 8.5" fill="none" stroke="#3B2314" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path id="chippySmileBliss" d="M -9 6.5 Q 2 20, 13 6.5 Z" fill="#FF7597" stroke="#3B2314" stroke-width="2.4" stroke-linejoin="round" opacity="0" />
                                 </g>
 
-                                <!-- Kleine Pfötchen (schieben das Geschenk / umarmen Chippette) -->
+                                <!-- Kleine stummelige Ärmchen/Pfötchen -->
                                 <g id="actorChippyArms">
-                                    <ellipse cx="24" cy="52" rx="13" ry="8.5" transform="rotate(15 24 52)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                    <ellipse cx="-14" cy="55" rx="12" ry="8" transform="rotate(-15 -14 55)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
+                                    <ellipse cx="24" cy="54" rx="12.5" ry="8" transform="rotate(16 24 54)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3" />
+                                    <ellipse cx="-16" cy="56" rx="11.5" ry="7.5" transform="rotate(-18 -16 56)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="3" />
                                 </g>
                             </g>
 
-                            <!-- 2. CHIPPETTE (WEIBLICHES HELLBRAUNES EICHHÖRNCHEN MIT LAVENDEL-SCHLEIFE - RECHTS) -->
-                            <g id="actorChippette" transform="translate(545, 328)">
+                            <!-- 2. CHIPPETTE (WEIBLICHES KARAMELL-BEIGES FURRYNORTH-EICHHÖRNCHEN MIT LAVENDEL-SCHLEIFE - RECHTS) -->
+                            <g id="actorChippette" transform="translate(545, 303)">
                                 <!-- Bodenschatten -->
-                                <ellipse cx="0" cy="94" rx="45" ry="11" fill="rgba(0,0,0,0.42)" />
+                                <ellipse cx="0" cy="92" rx="46" ry="10" fill="rgba(0,0,0,0.42)" />
 
-                                <!-- Flauschiger eingerollter goldbeiger Puschelschwanz rechts -->
+                                <!-- Großer buschig eingerollter karamellfarbener Puschelschwanz rechts mit Innen-Spirale -->
                                 <g id="actorChippetteTail">
-                                    <path d="M 22 66 C 86 62, 102 -8, 64 -32 C 36 -48, 10 -24, 22 8 C 28 22, 44 18, 38 4" fill="url(#chippetteTailGrad)" stroke="#7c4f23" stroke-width="1.5" />
-                                    <circle cx="56" cy="-10" r="14" fill="#f3dec0" opacity="0.45" />
+                                    <path d="M 18 70 C 92 72, 112 -4, 66 -34 C 36 -54, 4 -26, 18 10 C 25 25, 45 22, 41 6" fill="url(#chippetteTailGrad)" stroke="#3B2314" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M 58 -12 C 48 -24, 30 -18, 34 -2" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round" />
                                 </g>
 
-                                <!-- Kleiner kuscheliger Chibi-Körper -->
-                                <ellipse cx="0" cy="58" rx="31" ry="34" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
-                                <!-- Cremefarbener Bauch -->
-                                <ellipse cx="-3" cy="61" rx="20" ry="24" fill="url(#creamCheek)" />
-                                <!-- Kleine Füßchen -->
-                                <ellipse cx="-15" cy="91" rx="12.5" ry="6.8" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
-                                <ellipse cx="15" cy="91" rx="12.5" ry="6.8" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                <!-- Kleines Bohnen-Körperchen -->
+                                <path d="M -25 39 C -32 60, -26 85, 0 86 C 26 85, 32 60, 25 39 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round" />
+                                <!-- Elfenbeinfarbenes Oval-Bäuchlein (#FFF8EE) -->
+                                <ellipse cx="-3" cy="62" rx="17.5" ry="19" fill="url(#ivoryCheek)" />
 
-                                <!-- GROSSER RUNDER NIEDLICHER KOPF MIT LANGEN WIMPERN & LAVENDEL-SCHLEIFE -->
+                                <!-- Winzige stummelige Füßchen -->
+                                <ellipse cx="-15" cy="87" rx="12" ry="6.3" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
+                                <ellipse cx="15" cy="87" rx="12" ry="6.3" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
+
+                                <!-- ÜBERGROSSER FURRYNORTH-KOPF MIT LANGEN GESCHWUNGENEN WIMPERN & LAVENDEL-SCHLEIFE MITTIG OBEN -->
                                 <g id="actorChippetteHead">
-                                    <!-- Öhrchen -->
-                                    <ellipse cx="-33" cy="-53" rx="13.5" ry="19" transform="rotate(-18 -33 -53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
-                                    <ellipse cx="-32" cy="-52" rx="7" ry="11.5" transform="rotate(-18 -32 -52)" fill="#fef3c7" />
-                                    <ellipse cx="33" cy="-53" rx="13.5" ry="19" transform="rotate(18 33 -53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
-                                    <ellipse cx="32" cy="-52" rx="7" ry="11.5" transform="rotate(18 32 -52)" fill="#fef3c7" />
+                                    <!-- Kleine runde Öhrchen seitlich oben -->
+                                    <ellipse cx="-38" cy="-49" rx="13.5" ry="16.5" transform="rotate(-22 -38 -49)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3.2" />
+                                    <ellipse cx="-37" cy="-48" rx="7" ry="9.5" transform="rotate(-22 -37 -48)" fill="#FFE6D0" />
+                                    <ellipse cx="38" cy="-49" rx="13.5" ry="16.5" transform="rotate(22 38 -49)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3.2" />
+                                    <ellipse cx="37" cy="-48" rx="7" ry="9.5" transform="rotate(22 37 -48)" fill="#FFE6D0" />
 
-                                    <!-- Kopfform -->
-                                    <ellipse cx="0" cy="-14" rx="52" ry="47" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1.2" />
-                                    <!-- Pausbäckige Creme-Wangen -->
-                                    <ellipse cx="-23" cy="2" rx="26" ry="20" fill="url(#creamCheek)" />
-                                    <ellipse cx="23" cy="2" rx="26" ry="20" fill="url(#creamCheek)" />
-                                    <ellipse cx="0" cy="4" rx="29" ry="19" fill="url(#creamCheek)" />
+                                    <!-- Plüschige Erdnuss-/Birnen-Kopfsilhouette mit breiten Pausbäckchen -->
+                                    <path d="M 0 -62 C 30 -62, 45 -44, 48 -21 C 61 -8, 62 20, 39 30 C 22 36, -22 36, -39 30 C -62 20, -61 -8, -48 -21 C -45 -44, -30 -62, 0 -62 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3.2" stroke-linejoin="round" />
 
-                                    <!-- MARKANTE LAVENDEL-SCHLEIFE (Lavender Bow) oben auf Chippettes Kopf -->
-                                    <g transform="translate(14, -58) rotate(10)">
-                                        <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
-                                        <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
-                                        <ellipse cx="0" cy="1" rx="6.5" ry="5.5" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1" />
+                                    <!-- Cremig-elfenbeinfarbene untere Pausbäckchen & Schnauze (#FFF8EE) -->
+                                    <path d="M -53 0 C -53 -14, -30 -14, -13 -5 C -5 -9, 5 -9, 13 -5 C 30 -14, 53 -14, 53 0 C 54 20, 33 31, 0 31 C -33 31, -54 20, -53 0 Z" fill="url(#ivoryCheek)" />
+
+                                    <!-- IKONISCHE LAVENDEL-SCHLEIFE (#C3A2F5) OBEN ZWISCHEN DEN ÖHRCHEN -->
+                                    <g transform="translate(0, -61)">
+                                        <!-- Linke & rechte Schleifenschlaufe -->
+                                        <path d="M -4 -1 C -18 -18, -37 -11, -31 5 C -27 16, -12 11, -4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" stroke-linejoin="round" />
+                                        <path d="M 4 -1 C 18 -18, 37 -11, 31 5 C 27 16, 12 11, 4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" stroke-linejoin="round" />
+                                        <!-- Schleifen-Falten innen -->
+                                        <path d="M -18 -2 Q -12 0, -7 1" fill="none" stroke="#9D78D8" stroke-width="2" stroke-linecap="round" />
+                                        <path d="M 18 -2 Q 12 0, 7 1" fill="none" stroke="#9D78D8" stroke-width="2" stroke-linecap="round" />
+                                        <!-- Mittelknoten -->
+                                        <rect x="-7.5" y="-6.5" width="15" height="13" rx="6" fill="#C3A2F5" stroke="#4A2E6B" stroke-width="2.8" />
                                     </g>
 
-                                    <!-- Rosige Bäckchen -->
-                                    <circle cx="-32" cy="4" r="11" fill="url(#rosyBlush)" />
-                                    <circle cx="32" cy="4" r="11" fill="url(#rosyBlush)" />
+                                    <!-- Rosige Wangen-Blushes -->
+                                    <ellipse cx="-37" cy="11" rx="11.5" ry="7.2" fill="url(#rosyBlush)" />
+                                    <ellipse cx="37" cy="11" rx="11.5" ry="7.2" fill="url(#rosyBlush)" />
 
-                                    <!-- Geschwungene lange Wimpern & glänzende dunkle Kulleraugen -->
+                                    <!-- Feine geschwungene Augenbrauen -->
+                                    <path d="M -30 -35 Q -21 -40, -13 -36" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round" />
+                                    <path d="M 11 -36 Q 19 -40, 28 -35" fill="none" stroke="#3B2314" stroke-width="2.4" stroke-linecap="round" />
+
+                                    <!-- GROSSE glänzende Kulleraugen mit MARKANTEN LANGEN GESCHWUNGENEN WIMPERN (3 Schwünge außen!) -->
                                     <g class="squirrel-blink-delayed">
-                                        <!-- Lange Wimpern links -->
-                                        <path d="M -29 -23 Q -36 -28, -38 -25" fill="none" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round" />
-                                        <path d="M -27 -18 Q -35 -21, -37 -18" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
-                                        <!-- Lange Wimpern rechts -->
-                                        <path d="M 27 -23 Q 34 -28, 36 -25" fill="none" stroke="#1c1917" stroke-width="2.2" stroke-linecap="round" />
-                                        <path d="M 25 -18 Q 33 -21, 35 -18" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+                                        <!-- 3 markante geschwungene Wimpern links außen -->
+                                        <path d="M -31 -22 Q -40 -29, -43 -25" fill="none" stroke="#1E120A" stroke-width="2.7" stroke-linecap="round" />
+                                        <path d="M -33 -16 Q -42 -21, -44 -17" fill="none" stroke="#1E120A" stroke-width="2.5" stroke-linecap="round" />
+                                        <path d="M -32 -10 Q -39 -13, -41 -10" fill="none" stroke="#1E120A" stroke-width="2.2" stroke-linecap="round" />
 
-                                        <!-- Große Kulleraugen -->
-                                        <ellipse cx="-19" cy="-15" rx="11" ry="12.8" fill="#1c1917" />
-                                        <circle cx="-22" cy="-20" r="4.3" fill="#ffffff" />
-                                        <circle cx="-15" cy="-10" r="1.9" fill="#ffffff" opacity="0.85" />
+                                        <!-- 3 markante geschwungene Wimpern rechts außen -->
+                                        <path d="M 29 -22 Q 38 -29, 41 -25" fill="none" stroke="#1E120A" stroke-width="2.7" stroke-linecap="round" />
+                                        <path d="M 31 -16 Q 40 -21, 42 -17" fill="none" stroke="#1E120A" stroke-width="2.5" stroke-linecap="round" />
+                                        <path d="M 30 -10 Q 37 -13, 39 -10" fill="none" stroke="#1E120A" stroke-width="2.2" stroke-linecap="round" />
 
-                                        <ellipse cx="17" cy="-15" rx="11" ry="12.8" fill="#1c1917" />
-                                        <circle cx="14" cy="-20" r="4.3" fill="#ffffff" />
-                                        <circle cx="21" cy="-10" r="1.9" fill="#ffffff" opacity="0.85" />
+                                        <!-- Linkes & Rechtes großes glänzendes Auge -->
+                                        <circle cx="-21" cy="-14" r="14.5" fill="#1E120A" />
+                                        <circle cx="-25.5" cy="-19.5" r="5.5" fill="#FFFFFF" />
+                                        <circle cx="-15.5" cy="-8" r="2.5" fill="#FFFFFF" />
+                                        <circle cx="-26" cy="-8.5" r="1.2" fill="#FFFFFF" opacity="0.85" />
 
-                                        <!-- Funkelnde Sternchen & Freudentränchen (erscheinen in Szene 2 bei den Tickets!) -->
+                                        <circle cx="19" cy="-14" r="14.5" fill="#1E120A" />
+                                        <circle cx="14.5" cy="-19.5" r="5.5" fill="#FFFFFF" />
+                                        <circle cx="24.5" cy="-8" r="2.5" fill="#FFFFFF" />
+                                        <circle cx="14" cy="-8.5" r="1.2" fill="#FFFFFF" opacity="0.85" />
+
+                                        <!-- Funkelnde Sternchen & Freudentränchen (Szene 2!) -->
                                         <g id="chippetteJoySparkles" opacity="0">
-                                            <path d="M-18 -15 L-16.5 -11.5 L-13 -10 L-16.5 -8.5 L-18 -5 L-19.5 -8.5 L-23 -10 L-19.5 -11.5 Z" fill="#fef08a" />
-                                            <path d="M18 -15 L19.5 -11.5 L23 -10 L19.5 -8.5 L18 -5 L16.5 -8.5 L13 -10 L16.5 -11.5 Z" fill="#fef08a" />
-                                            <!-- Glitzernde Freudentränchen am unteren Augenrand -->
-                                            <ellipse cx="-25" cy="-3" rx="3.5" ry="2.4" fill="#7dd3fc" opacity="0.95" />
-                                            <ellipse cx="23" cy="-3" rx="3.5" ry="2.4" fill="#7dd3fc" opacity="0.95" />
+                                            <path d="M-20 -15 L-18 -10.5 L-13.5 -9 L-18 -7.5 L-20 -3 L-22 -7.5 L-26.5 -9 L-22 -10.5 Z" fill="#fef08a" />
+                                            <path d="M18 -15 L20 -10.5 L24.5 -9 L20 -7.5 L18 -3 L16 -7.5 L11.5 -9 L16 -10.5 Z" fill="#fef08a" />
+                                            <ellipse cx="-28" cy="-1" rx="4" ry="2.6" fill="#7dd3fc" opacity="0.95" />
+                                            <ellipse cx="26" cy="-1" rx="4" ry="2.6" fill="#7dd3fc" opacity="0.95" />
                                         </g>
                                     </g>
 
-                                    <!-- Kleines Näschen & strahlender Mund -->
-                                    <ellipse cx="-2" cy="-3" rx="5" ry="3.4" fill="#451a03" />
-                                    <path id="chippetteMouthNormal" d="M -10 5 Q -2 13, 6 5" fill="none" stroke="#5c2d16" stroke-width="2.2" stroke-linecap="round" />
-                                    <path id="chippetteMouthWow" d="M -10 3 Q -2 19, 7 3 Z" fill="#fb7185" stroke="#5c2d16" stroke-width="2" opacity="0" />
+                                    <!-- Winziges dunkles Stupsnäschen & süßes Lächeln -->
+                                    <ellipse cx="-2" cy="-1.5" rx="4.6" ry="3.1" fill="#2A160C" />
+                                    <path id="chippetteMouthNormal" d="M -9 7.5 Q -2 14.5, 5 7.5" fill="none" stroke="#3B2314" stroke-width="2.5" stroke-linecap="round" />
+                                    <path id="chippetteMouthWow" d="M -10 5 Q -2 20, 7 5 Z" fill="#FF7597" stroke="#3B2314" stroke-width="2.4" stroke-linejoin="round" opacity="0" />
                                 </g>
 
-                                <!-- Kleine Pfötchen (normal vs. begeistert vor den rosigen Wangen!) -->
+                                <!-- Kleine stummelige Pfötchen (normal vs. vor Freude an den rosigen Wangen!) -->
                                 <g id="chippettePawsNormal">
-                                    <ellipse cx="-23" cy="50" rx="12" ry="8" transform="rotate(-18 -23 50)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
-                                    <ellipse cx="14" cy="53" rx="11.5" ry="7.8" transform="rotate(15 14 53)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                    <ellipse cx="-23" cy="52" rx="12" ry="7.8" transform="rotate(-18 -23 52)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
+                                    <ellipse cx="15" cy="54" rx="11.5" ry="7.5" transform="rotate(15 15 54)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
                                 </g>
                                 <g id="chippettePawsCheeks" opacity="0">
-                                    <ellipse cx="-26" cy="12" rx="11" ry="8" transform="rotate(-35 -26 12)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
-                                    <ellipse cx="23" cy="12" rx="11" ry="8" transform="rotate(35 23 12)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                    <ellipse cx="-28" cy="15" rx="11" ry="7.8" transform="rotate(-35 -28 15)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
+                                    <ellipse cx="25" cy="15" rx="11" ry="7.8" transform="rotate(35 25 15)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="3" />
                                 </g>
                             </g>
 
                             <!-- 3. DAS GOLD-VERSCHNÜRTE GESCHENK IN DER MITTE -->
-                            <g id="movieGiftProp" transform="translate(340, 365)">
+                            <g id="movieGiftProp" transform="translate(340, 340)">
                                 <ellipse cx="0" cy="54" rx="44" ry="8" fill="rgba(0,0,0,0.45)" />
-                                <!-- Geschenk-Unterteil -->
                                 <g id="movieGiftBase">
-                                    <rect x="-34" y="4" width="68" height="50" rx="5" fill="#991b1b" stroke="#fde047" stroke-opacity="0.3" />
-                                    <rect x="-8" y="4" width="16" height="50" fill="url(#goldRibbon)" />
-                                    <rect x="-34" y="23" width="68" height="11" fill="url(#goldRibbon)" />
+                                    <rect x="-34" y="4" width="68" height="50" rx="6" fill="#991b1b" stroke="#3B2314" stroke-width="2.6" />
+                                    <rect x="-8" y="4" width="16" height="50" fill="url(#goldRibbon)" stroke="#3B2314" stroke-width="1.5" />
+                                    <rect x="-34" y="23" width="68" height="11" fill="url(#goldRibbon)" stroke="#3B2314" stroke-width="1.5" />
                                 </g>
-                                <!-- Geschenk-Deckel -->
                                 <g id="movieGiftLid">
-                                    <path d="M 0 -4 C -14 -20, -28 -12, -21 0 C -16 7, -5 2, 0 -1 Z" fill="url(#goldBow)" />
-                                    <path d="M 0 -4 C 14 -20, 28 -12, 21 0 C 16 7, 5 2, 0 -1 Z" fill="url(#goldBow)" />
-                                    <rect x="-38" y="-5" width="76" height="14" rx="4" fill="#b91c1c" />
-                                    <rect x="-9" y="-5" width="18" height="14" fill="url(#goldRibbon)" />
+                                    <path d="M 0 -4 C -14 -20, -28 -12, -21 0 C -16 7, -5 2, 0 -1 Z" fill="url(#goldBow)" stroke="#3B2314" stroke-width="2" />
+                                    <path d="M 0 -4 C 14 -20, 28 -12, 21 0 C 16 7, 5 2, 0 -1 Z" fill="url(#goldBow)" stroke="#3B2314" stroke-width="2" />
+                                    <rect x="-38" y="-5" width="76" height="14" rx="4" fill="#b91c1c" stroke="#3B2314" stroke-width="2.6" />
+                                    <rect x="-9" y="-5" width="18" height="14" fill="url(#goldRibbon)" stroke="#3B2314" stroke-width="1.5" />
                                 </g>
                             </g>
 
-                            <!-- 4. SCHWEBENDE MAGISCHE EISKÖNIGIN-TICKETS (SZENE 2) -->
-                            <g id="movieFloatingTickets" transform="translate(415, 250) scale(0)" opacity="0">
-                                <!-- Leuchtende eisblaue Aura -->
+                            <!-- 4. SCHWEBENDE MAGISCHE EISBLAUE MUSICAL-TICKETS MIT SCHNEEFLOCKEN-SYMBOLEN (SZENE 2) -->
+                            <g id="movieFloatingTickets" transform="translate(415, 225) scale(0)" opacity="0">
                                 <circle cx="0" cy="0" r="105" fill="url(#magicTicketAura)" />
 
-                                <!-- Ticket 1 (leicht links geneigt) -->
-                                <g transform="translate(-26, -6) rotate(-11)">
-                                    <rect x="-56" y="-28" width="112" height="56" rx="8" fill="#071936" stroke="#fde047" stroke-width="2.2" />
-                                    <rect x="-50" y="-22" width="100" height="44" rx="5" fill="#0c2d5e" stroke="#7dd3fc" stroke-width="1" />
-                                    <text x="0" y="-3" text-anchor="middle" fill="#e0f2fe" font-family="Cinzel, serif" font-weight="700" font-size="11" letter-spacing="1">DIE EISKÖNIGIN</text>
-                                    <text x="0" y="12" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="8.5">STUTTGART • VIP</text>
+                                <!-- Schimmerndes Mini-Ticket 1 (rein visuell mit Schneeflocken-Emblem & goldenen Sternen) -->
+                                <g transform="translate(-28, -6) rotate(-12)">
+                                    <rect x="-50" y="-26" width="100" height="52" rx="9" fill="#0b254d" stroke="#fde047" stroke-width="2.6" />
+                                    <rect x="-43" y="-19" width="86" height="38" rx="6" fill="#123e7a" stroke="#7dd3fc" stroke-width="1.4" />
+                                    <!-- Schneekristall-Ikone links & Eispalast-Spitzen rechts -->
+                                    <g transform="translate(-20, 0)" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round">
+                                        <line x1="0" y1="-11" x2="0" y2="11" />
+                                        <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5" />
+                                        <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5" />
+                                        <circle cx="0" cy="0" r="2.5" fill="#fde047" stroke="none" />
+                                    </g>
+                                    <polygon points="10,12 18,-12 26,12" fill="#bae6fd" opacity="0.9" />
+                                    <polygon points="20,12 27,-5 34,12" fill="#7dd3fc" opacity="0.8" />
+                                    <polygon points="2,12 9,-4 16,12" fill="#7dd3fc" opacity="0.8" />
                                 </g>
 
-                                <!-- Ticket 2 (leicht rechts geneigt) -->
-                                <g transform="translate(28, 6) rotate(9)">
-                                    <rect x="-56" y="-28" width="112" height="56" rx="8" fill="#071936" stroke="#7dd3fc" stroke-width="2.2" />
-                                    <rect x="-50" y="-22" width="100" height="44" rx="5" fill="#0f366e" stroke="#fde047" stroke-width="1" />
-                                    <text x="0" y="-3" text-anchor="middle" fill="#ffffff" font-family="Cinzel, serif" font-weight="700" font-size="11" letter-spacing="1">DIE EISKÖNIGIN</text>
-                                    <text x="0" y="12" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="8.5">06.01.2027 • 18:30</text>
+                                <!-- Schimmerndes Mini-Ticket 2 -->
+                                <g transform="translate(28, 7) rotate(10)">
+                                    <rect x="-50" y="-26" width="100" height="52" rx="9" fill="#0b254d" stroke="#7dd3fc" stroke-width="2.6" />
+                                    <rect x="-43" y="-19" width="86" height="38" rx="6" fill="#15488c" stroke="#fde047" stroke-width="1.4" />
+                                    <g transform="translate(-20, 0)" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+                                        <line x1="0" y1="-11" x2="0" y2="11" />
+                                        <line x1="-9.5" y1="-5.5" x2="9.5" y2="5.5" />
+                                        <line x1="-9.5" y1="5.5" x2="9.5" y2="-5.5" />
+                                        <circle cx="0" cy="0" r="2.5" fill="#fde047" stroke="none" />
+                                    </g>
+                                    <polygon points="10,12 18,-12 26,12" fill="#ffffff" opacity="0.92" />
+                                    <polygon points="20,12 27,-5 34,12" fill="#bae6fd" opacity="0.85" />
+                                    <polygon points="2,12 9,-4 16,12" fill="#bae6fd" opacity="0.85" />
                                 </g>
 
-                                <!-- Tanzende Schneekristalle rund um die beiden Tickets -->
-                                <g stroke="#ffffff" stroke-width="1.8">
-                                    <path d="M -82 -35 L -70 -35 M -76 -41 L -76 -29" />
-                                    <path d="M 76 -40 L 90 -40 M 83 -47 L 83 -33" />
-                                    <path d="M -72 38 L -60 38 M -66 32 L -66 44" />
-                                    <path d="M 74 36 L 86 36 M 80 30 L 80 42" />
+                                <!-- Funkelnde Schneekristalle rund um die Tickets -->
+                                <g stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+                                    <path d="M -82 -34 L -70 -34 M -76 -40 L -76 -28" />
+                                    <path d="M 76 -38 L 90 -38 M 83 -45 L 83 -31" />
+                                    <path d="M -72 36 L -60 36 M -66 30 L -66 42" />
+                                    <path d="M 74 34 L 86 34 M 80 28 L 80 40" />
                                 </g>
                             </g>
 
-                            <!-- 5. HERZCHEN- & STERNCHEN-REGEN BEIM KUSCHELN & UMARMEN -->
+                            <!-- 5. HERZCHEN- & STERNCHEN-REGEN BEIM STÜRMISCHEN UMARMEN -->
                             <g id="movieLoveBurst" opacity="0">
-                                <path d="M 420 185 C 420 175, 405 172, 405 183 C 405 192, 420 200, 420 206 C 420 200, 435 192, 435 183 C 435 172, 420 175, 420 185 Z" fill="url(#loveHeartGrad)" />
-                                <path d="M 365 205 C 365 198, 354 195, 354 203 C 354 210, 365 216, 365 220 C 365 216, 376 210, 376 203 C 376 195, 365 198, 365 205 Z" fill="url(#loveHeartGrad)" />
-                                <path d="M 478 202 C 478 195, 467 192, 467 200 C 467 207, 478 213, 478 217 C 478 213, 489 207, 489 200 C 489 192, 478 195, 478 202 Z" fill="url(#loveHeartGrad)" />
-                                <polygon points="392,158 395,166 403,167 397,173 398,181 392,176 386,181 387,173 381,167 389,166" fill="#fef08a" />
-                                <polygon points="455,162 458,170 466,171 460,177 461,185 455,180 449,185 450,177 444,171 452,170" fill="#fef08a" />
+                                <path d="M 412 162 C 412 151, 396 148, 396 160 C 396 170, 412 178, 412 185 C 412 178, 428 170, 428 160 C 428 148, 412 151, 412 162 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.8" />
+                                <path d="M 355 184 C 355 176, 343 173, 343 182 C 343 189, 355 196, 355 200 C 355 196, 367 189, 367 182 C 367 173, 355 176, 355 184 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.5" />
+                                <path d="M 472 180 C 472 172, 460 169, 460 178 C 460 185, 472 192, 472 196 C 472 192, 484 185, 484 178 C 484 169, 472 172, 472 180 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.5" />
+                                <polygon points="384,136 387,144 395,145 389,151 390,159 384,154 378,159 379,151 373,145 381,144" fill="#fef08a" />
+                                <polygon points="448,140 451,148 459,149 453,155 454,163 448,158 442,163 443,155 437,149 445,148" fill="#fef08a" />
                             </g>
                         </g>
 
 
                         <!-- =============================================================== -->
-                        <!-- KULISSE SZENE 3: STAGE APOLLO THEATER STUTTGART (MUSICAL-SHOW)  -->
+                        <!-- KULISSE SZENE 3: IM THEATERSAAL BEI "DIE EISKÖNIGIN"            -->
+                        <!-- (NULL Text im Bild, Chippy & Chippette voll sichtbar kuschelnd!)-->
                         <!-- =============================================================== -->
                         <g id="movieTheaterGroup" opacity="0">
-                            <!-- Dunkelblauer Theatersaal & leuchtende Musical-Bühne -->
-                            <rect width="800" height="480" fill="url(#theaterBg)" />
+                            <rect width="800" height="450" fill="url(#theaterBg)" />
 
-                            <!-- GROSSE MUSICAL-BÜHNE IM HINTERGRUND/MITTE -->
+                            <!-- GROSSE MUSICAL-BÜHNE -->
                             <g id="musicalStageArea">
-                                <!-- Wogende Nordlichter (Aurora Borealis) auf der Bühne -->
                                 <g id="stageAuroraGroup" filter="url(#cinemaBlurAurora)">
-                                    <path d="M 60 175 Q 240 55, 410 120 T 740 85 L 740 155 Q 540 185, 395 150 T 60 210 Z" fill="url(#stageAurora1)" />
+                                    <path d="M 60 160 Q 240 45, 410 108 T 740 75 L 740 145 Q 540 175, 395 140 T 60 195 Z" fill="url(#stageAurora1)" />
                                 </g>
 
-                                <!-- Bühnen-Sternenhimmel -->
-                                <g fill="#ffffff" opacity="0.8">
-                                    <circle cx="170" cy="70" r="1.5" />
-                                    <circle cx="255" cy="52" r="1.8" />
-                                    <circle cx="340" cy="64" r="1.3" />
-                                    <circle cx="475" cy="48" r="1.7" />
-                                    <circle cx="575" cy="68" r="1.5" />
-                                    <circle cx="635" cy="95" r="1.4" />
+                                <g fill="#ffffff" opacity="0.85">
+                                    <circle cx="170" cy="64" r="1.5" />
+                                    <circle cx="255" cy="48" r="1.8" />
+                                    <circle cx="340" cy="58" r="1.3" />
+                                    <circle cx="475" cy="44" r="1.7" />
+                                    <circle cx="575" cy="62" r="1.5" />
+                                    <circle cx="635" cy="88" r="1.4" />
                                 </g>
 
                                 <!-- Glitzernder Bühnenboden -->
-                                <ellipse cx="400" cy="308" rx="330" ry="38" fill="#0c4a6e" opacity="0.55" />
-                                <ellipse cx="400" cy="308" rx="220" ry="22" fill="#38bdf8" opacity="0.35" />
+                                <ellipse cx="400" cy="278" rx="330" ry="34" fill="#0c4a6e" opacity="0.55" />
+                                <ellipse cx="400" cy="278" rx="220" ry="20" fill="#38bdf8" opacity="0.38" />
 
                                 <!-- Emporwachsender Kristall-Eispalast & Eiskönigin auf der Bühne -->
-                                <g id="stageIcePalace" transform="translate(400, 305) scale(1)">
-                                    <!-- Schein hinter dem Palast -->
-                                    <circle cx="0" cy="-105" r="115" fill="url(#magicTicketAura)" opacity="0.7" />
-                                    <!-- Facettierte Eistürme -->
-                                    <polygon points="-85,0 -62,-125 -38,0" fill="url(#iceCrystalTower)" />
-                                    <polygon points="38,0 62,-125 85,0" fill="url(#iceCrystalTower)" />
-                                    <polygon points="-55,0 -28,-178 0,0" fill="url(#iceCrystalTower)" />
-                                    <polygon points="0,0 28,-178 55,0" fill="url(#iceCrystalTower)" />
-                                    <polygon points="-32,0 0,-232 32,0" fill="#ffffff" opacity="0.9" />
-                                    <!-- Großer Schneekristall an der Palastspitze -->
-                                    <g transform="translate(0, -165)" stroke="#ffffff" stroke-width="2">
-                                        <line x1="0" y1="-16" x2="0" y2="16" />
-                                        <line x1="-14" y1="-8" x2="14" y2="8" />
-                                        <line x1="-14" y1="8" x2="14" y2="-8" />
+                                <g id="stageIcePalace" transform="translate(400, 276) scale(1)">
+                                    <circle cx="0" cy="-98" r="110" fill="url(#magicTicketAura)" opacity="0.72" />
+                                    <polygon points="-82,0 -60,-116 -36,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="36,0 60,-116 82,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="-52,0 -26,-166 0,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="0,0 26,-166 52,0" fill="url(#iceCrystalTower)" />
+                                    <polygon points="-30,0 0,-215 30,0" fill="#ffffff" opacity="0.92" />
+                                    <g transform="translate(0, -152)" stroke="#ffffff" stroke-width="2">
+                                        <line x1="0" y1="-15" x2="0" y2="15" />
+                                        <line x1="-13" y1="-7.5" x2="13" y2="7.5" />
+                                        <line x1="-13" y1="7.5" x2="13" y2="-7.5" />
                                     </g>
 
-                                    <!-- Silhouette der Eiskönigin auf der Bühne -->
-                                    <g transform="translate(0, -48)">
-                                        <!-- Wehender Eis-Umhang -->
-                                        <path d="M -4 -22 C -32 -12, -64 12, -92 42 C -55 45, -24 46, 0 46 Z" fill="#bae6fd" opacity="0.75" />
-                                        <path d="M 4 -22 C 32 -12, 64 12, 92 42 C 55 45, 24 46, 0 46 Z" fill="#bae6fd" opacity="0.65" />
-                                        <!-- Figur -->
-                                        <circle cx="0" cy="-32" r="6" fill="#ffffff" />
-                                        <polygon points="-4,-38 0,-45 4,-38" fill="#fef08a" />
-                                        <path d="M -5 -25 L 5 -25 L 16 46 L -16 46 Z" fill="#e0f2fe" />
-                                        <!-- Ausgestreckte Zauber-Arme -->
-                                        <path d="M -4 -22 Q -22 -30, -36 -38" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
-                                        <path d="M 4 -22 Q 22 -30, 36 -38" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" />
+                                    <!-- Silhouette der Eiskönigin beim Eiszauber -->
+                                    <g transform="translate(0, -45)">
+                                        <path d="M -4 -20 C -30 -10, -60 12, -88 40 C -52 43, -22 44, 0 44 Z" fill="#bae6fd" opacity="0.78" />
+                                        <path d="M 4 -20 C 30 -10, 60 12, 88 40 C 52 43, 22 44, 0 44 Z" fill="#bae6fd" opacity="0.68" />
+                                        <circle cx="0" cy="-30" r="5.8" fill="#ffffff" />
+                                        <polygon points="-4,-36 0,-43 4,-36" fill="#fef08a" />
+                                        <path d="M -5 -23 L 5 -23 L 15 44 L -15 44 Z" fill="#e0f2fe" />
+                                        <path d="M -4 -20 Q -22 -28, -36 -36" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                                        <path d="M 4 -20 Q 22 -28, 36 -36" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
                                     </g>
                                 </g>
 
-                                <!-- Glitzernder Eiskristall-Wirbel von der Bühne bis über die Köpfe der Eichhörnchen! -->
+                                <!-- Glitzernder Eiskristall-Wirbel durch den Saal -->
                                 <g id="stageMagicSwirl">
-                                    <path d="M 365 220 C 260 175, 165 235, 265 295 C 365 355, 585 265, 645 335" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="6 6" opacity="0.85" />
-                                    <path d="M 435 220 C 540 165, 640 225, 515 285 C 390 345, 205 275, 155 345" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-dasharray="4 7" opacity="0.8" />
+                                    <path d="M 365 198 C 260 155, 165 210, 265 268 C 365 325, 585 242, 645 305" fill="none" stroke="#7dd3fc" stroke-width="2.8" stroke-dasharray="6 6" opacity="0.85" />
+                                    <path d="M 435 198 C 540 145, 640 202, 515 258 C 390 315, 205 248, 155 312" fill="none" stroke="#e0f2fe" stroke-width="2.2" stroke-dasharray="4 7" opacity="0.8" />
                                     <g fill="#ffffff">
-                                        <circle cx="245" cy="245" r="3.5" />
-                                        <circle cx="315" cy="275" r="4" />
-                                        <circle cx="495" cy="262" r="3.8" />
-                                        <circle cx="575" cy="295" r="3.5" />
-                                        <circle cx="205" cy="312" r="3.2" />
+                                        <circle cx="245" cy="222" r="3.5" />
+                                        <circle cx="315" cy="252" r="4" />
+                                        <circle cx="495" cy="240" r="3.8" />
+                                        <circle cx="575" cy="272" r="3.5" />
+                                        <circle cx="205" cy="285" r="3.2" />
                                     </g>
                                 </g>
                             </g>
 
-                            <!-- Goldener Proszenium-Bühnenbogen & schwere rote Samtvorhänge (öffnen sich) -->
+                            <!-- Rote Samtvorhänge links & rechts + goldene Proszenium-Borte (komplett ohne Text!) -->
                             <g id="stageCurtainLeft">
-                                <path d="M 0 0 L 165 0 Q 145 165, 110 325 L 0 325 Z" fill="url(#velvetCurtain)" />
-                                <path d="M 110 210 Q 65 225, 0 205" fill="none" stroke="#fde047" stroke-width="3" />
+                                <path d="M 0 0 L 160 0 Q 140 150, 106 296 L 0 296 Z" fill="url(#velvetCurtain)" />
+                                <path d="M 106 192 Q 62 206, 0 188" fill="none" stroke="#fde047" stroke-width="3" />
                             </g>
                             <g id="stageCurtainRight">
-                                <path d="M 800 0 L 635 0 Q 655 165, 690 325 L 800 325 Z" fill="url(#velvetCurtain)" />
-                                <path d="M 690 210 Q 735 225, 800 205" fill="none" stroke="#fde047" stroke-width="3" />
+                                <path d="M 800 0 L 640 0 Q 660 150, 694 296 L 800 296 Z" fill="url(#velvetCurtain)" />
+                                <path d="M 694 192 Q 738 206, 800 188" fill="none" stroke="#fde047" stroke-width="3" />
                             </g>
-                            <!-- Oberer Samt-Volant & goldenes Theater-Emblem -->
-                            <path d="M 0 0 L 800 0 L 800 36 Q 600 62, 400 34 Q 200 62, 0 36 Z" fill="#7f1d1d" stroke="#fde047" stroke-width="2" />
-                            <rect x="305" y="6" width="190" height="24" rx="12" fill="#450a0a" stroke="#fde047" stroke-width="1.5" />
-                            <text x="400" y="22" text-anchor="middle" fill="#fef08a" font-family="Cinzel, serif" font-size="10.5" font-weight="700" letter-spacing="2">APOLLO THEATER</text>
+                            <!-- Edler oberer Theater-Volant mit goldenem Schneekristall-Wappen statt Text -->
+                            <path d="M 0 0 L 800 0 L 800 32 Q 600 56, 400 30 Q 200 56, 0 32 Z" fill="#7f1d1d" stroke="#fde047" stroke-width="2" />
+                            <circle cx="400" cy="19" r="13" fill="#450a0a" stroke="#fde047" stroke-width="1.8" />
+                            <path d="M 400 11 L 400 27 M 393 15 L 407 23 M 393 23 L 407 15" stroke="#fef08a" stroke-width="1.6" stroke-linecap="round" />
 
-                            <!-- HINTERE SITZREIHE (Andeutung für Kino-/Theater-Tiefe) -->
-                            <g opacity="0.45" fill="#450a0a">
-                                <rect x="35" y="345" width="95" height="70" rx="18" />
-                                <rect x="145" y="345" width="95" height="70" rx="18" />
-                                <rect x="560" y="345" width="95" height="70" rx="18" />
-                                <rect x="670" y="345" width="95" height="70" rx="18" />
+                            <!-- Angedeutete hintere Theatersessel für räumliche Tiefe -->
+                            <g opacity="0.42" fill="#450a0a">
+                                <rect x="35" y="322" width="92" height="72" rx="18" />
+                                <rect x="142" y="322" width="92" height="72" rx="18" />
+                                <rect x="566" y="322" width="92" height="72" rx="18" />
+                                <rect x="673" y="322" width="92" height="72" rx="18" />
                             </g>
 
                             <!-- =================================================================== -->
                             <!-- VORDERGRUND LOGE: ROTE SAMTSESSEL MIT CHIPPY & CHIPPETTE KUSCHELND   -->
-                            <!-- (Traumhafte 3/4-Kino-Perspektive: man sieht ihre glücklichen         -->
-                            <!--  Gesichter mit blauem Bühnenlicht-Reflex UND die große Bühne!)       -->
+                            <!-- (Vollständig im Bild sichtbar bei y=366, komplett ohne Text-Balken!)-->
                             <!-- =================================================================== -->
-                            <g id="theaterVIPSeats" transform="translate(400, 412)">
-                                <!-- Linker roter Samt-Logensessel (Chippy) -->
-                                <rect x="-152" y="-56" width="142" height="128" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2" />
-                                <!-- Rechter roter Samt-Logensessel (Chippette) -->
-                                <rect x="10" y="-56" width="142" height="128" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2" />
-                                <!-- Samt-Armlehnen -->
-                                <rect x="-164" y="18" width="22" height="55" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1" />
-                                <rect x="142" y="18" width="22" height="55" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1" />
+                            <g id="theaterVIPSeats" transform="translate(400, 366)">
+                                <!-- Rote Samtsessel -->
+                                <rect x="-156" y="-52" width="146" height="132" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2.2" />
+                                <rect x="10" y="-52" width="146" height="132" rx="28" fill="url(#velvetSeat)" stroke="#fde047" stroke-width="2.2" />
+                                <rect x="-168" y="16" width="22" height="58" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1.2" />
+                                <rect x="146" y="16" width="22" height="58" rx="10" fill="#5c0f0f" stroke="#ca8a04" stroke-width="1.2" />
 
-                                <!-- CHIPPY & CHIPPETTE ENG ANEINANDERGEKUSCHELT IM THEATERSESSEL -->
+                                <!-- FURRYNORTH CHIPPY & CHIPPETTE ENG KOPF AN KOPF KUSCHELND & PFÖTCHEN HALTEND -->
                                 <g id="theaterCuddleCouple">
-                                    <!-- Chippys Schwanz links außen am Sessel -->
-                                    <path d="M -95 42 C -142 36, -152 -15, -122 -32 C -102 -42, -85 -22, -96 2" fill="url(#chippyTailGrad)" stroke="#9a3412" stroke-width="1.2" />
-                                    <!-- Chippettes Schwanz rechts außen am Sessel -->
-                                    <path d="M 95 42 C 142 36, 152 -15, 122 -32 C 102 -42, 85 -22, 96 2" fill="url(#chippetteTailGrad)" stroke="#7c4f23" stroke-width="1.2" />
+                                    <!-- Eingerollte buschige Schwänzchen außen -->
+                                    <path d="M -86 44 C -140 42, -152 -12, -118 -32 C -96 -44, -76 -22, -88 4" fill="url(#chippyTailGrad)" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round" />
+                                    <path d="M -112 -14 C -104 -22, -92 -18, -95 -6" fill="none" stroke="#3B2314" stroke-width="2" stroke-linecap="round" />
 
-                                    <!-- Kleine Körper nebeneinander -->
-                                    <ellipse cx="-48" cy="36" rx="30" ry="30" fill="url(#chippyFur)" />
-                                    <ellipse cx="-44" cy="38" rx="19" ry="22" fill="url(#creamCheek)" />
+                                    <path d="M 86 44 C 140 42, 152 -12, 118 -32 C 96 -44, 76 -22, 88 4" fill="url(#chippetteTailGrad)" stroke="#3B2314" stroke-width="2.8" stroke-linecap="round" />
+                                    <path d="M 112 -14 C 104 -22, 92 -18, 95 -6" fill="none" stroke="#3B2314" stroke-width="2" stroke-linecap="round" />
 
-                                    <ellipse cx="48" cy="36" rx="29" ry="29" fill="url(#chippetteFur)" />
-                                    <ellipse cx="44" cy="38" rx="18" ry="21" fill="url(#creamCheek)" />
+                                    <!-- Kompakte Bohnen-Körperchen in den Sesseln -->
+                                    <path d="M -72 18 C -78 38, -72 62, -48 63 C -24 62, -18 38, -24 18 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                    <ellipse cx="-45" cy="40" rx="16" ry="17" fill="url(#creamCheek)" />
+                                    <ellipse cx="-60" cy="64" rx="11" ry="5.5" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.6" />
+                                    <ellipse cx="-34" cy="64" rx="11" ry="5.5" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.6" />
 
-                                    <!-- CHIPPYS GROSSER KOPF (leicht nach rechts an Chippette gelehnt) -->
-                                    <g transform="translate(-44, -22) rotate(8)">
-                                        <ellipse cx="-30" cy="-46" rx="12" ry="17" transform="rotate(-18 -30 -46)" fill="url(#chippyFur)" />
-                                        <ellipse cx="-29" cy="-45" rx="6.5" ry="10" transform="rotate(-18 -29 -45)" fill="#fde68a" />
-                                        <ellipse cx="30" cy="-46" rx="12" ry="17" transform="rotate(18 30 -46)" fill="url(#chippyFur)" />
-                                        <ellipse cx="29" cy="-45" rx="6.5" ry="10" transform="rotate(18 29 -45)" fill="#fde68a" />
+                                    <path d="M 24 18 C 18 38, 24 62, 48 63 C 72 62, 78 38, 72 18 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.8" />
+                                    <ellipse cx="45" cy="40" rx="15.5" ry="16.5" fill="url(#ivoryCheek)" />
+                                    <ellipse cx="34" cy="64" rx="10.5" ry="5.5" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.6" />
+                                    <ellipse cx="60" cy="64" rx="10.5" ry="5.5" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.6" />
 
-                                        <ellipse cx="0" cy="-10" rx="46" ry="41" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                        <!-- Eisblauer Bühnenlicht-Schimmer auf dem Oberkopf -->
-                                        <path d="M -36 -30 Q 0 -54, 36 -30" fill="none" stroke="#7dd3fc" stroke-width="3" opacity="0.7" stroke-linecap="round" />
+                                    <!-- CHIPPYS GROSSER FURRYNORTH-KOPF (an Chippette geschmiegt) -->
+                                    <g transform="translate(-45, -18) rotate(8)">
+                                        <ellipse cx="-34" cy="-43" rx="12" ry="14.5" transform="rotate(-22 -34 -43)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                        <ellipse cx="-33" cy="-42" rx="6.5" ry="8.5" transform="rotate(-22 -33 -42)" fill="#FFD7BA" />
+                                        <ellipse cx="34" cy="-43" rx="12" ry="14.5" transform="rotate(22 34 -43)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                        <ellipse cx="33" cy="-42" rx="6.5" ry="8.5" transform="rotate(22 33 -42)" fill="#FFD7BA" />
 
-                                        <ellipse cx="-20" cy="4" rx="23" ry="17" fill="url(#creamCheek)" />
-                                        <ellipse cx="20" cy="4" rx="23" ry="17" fill="url(#creamCheek)" />
-                                        <ellipse cx="0" cy="5" rx="25" ry="16" fill="url(#creamCheek)" />
-                                        <path d="M -6 -50 Q 0 -62, 6 -51 Q 13 -60, 14 -49 Z" fill="#fb923c" />
+                                        <path d="M 0 -55 C 27 -55, 41 -39, 43 -19 C 55 -8, 56 18, 35 27 C 20 32, -20 32, -35 27 C -56 18, -55 -8, -43 -19 C -41 -39, -27 -55, 0 -55 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" stroke-linejoin="round" />
+                                        <path d="M -48 0 C -48 -13, -27 -13, -11 -4 C -4 -8, 6 -8, 13 -4 C 29 -13, 48 -13, 48 0 C 49 18, 30 28, 0 28 C -30 28, -49 18, -48 0 Z" fill="url(#creamCheek)" />
 
-                                        <circle cx="-28" cy="5" r="9" fill="url(#rosyBlush)" />
-                                        <circle cx="28" cy="5" r="9" fill="url(#rosyBlush)" />
+                                        <!-- Sanfter eisblauer Bühnenlicht-Schimmer auf dem Oberkopf -->
+                                        <path d="M -30 -44 Q 0 -57, 30 -44" fill="none" stroke="#bae6fd" stroke-width="2.6" opacity="0.7" stroke-linecap="round" />
 
-                                        <!-- Kulleraugen reflektieren staunend das eisblaue Bühnenlicht! -->
+                                        <ellipse cx="-33" cy="10" rx="10.5" ry="6.5" fill="url(#rosyBlush)" />
+                                        <ellipse cx="33" cy="10" rx="10.5" ry="6.5" fill="url(#rosyBlush)" />
+
+                                        <path d="M -27 -30 Q -18 -35, -10 -31" fill="none" stroke="#3B2314" stroke-width="2.3" stroke-linecap="round" />
+                                        <path d="M 12 -31 Q 20 -35, 29 -30" fill="none" stroke="#3B2314" stroke-width="2.3" stroke-linecap="round" />
+
+                                        <!-- Große FurryNorth-Augen mit blauem Bühnen-Funkeln -->
                                         <g class="squirrel-blink">
-                                            <ellipse cx="-15" cy="-13" rx="10" ry="11.5" fill="#0f172a" />
-                                            <circle cx="-12" cy="-18" r="4" fill="#7dd3fc" />
-                                            <circle cx="-18" cy="-9" r="2" fill="#ffffff" />
-                                            <path d="M-14 -14 L-12.8 -11.5 L-10.3 -10.5 L-12.8 -9.5 L-14 -7 L-15.2 -9.5 L-17.7 -10.5 L-15.2 -11.5 Z" fill="#e0f2fe" />
+                                            <circle cx="-18" cy="-12" r="13.2" fill="#1E120A" />
+                                            <circle cx="-13.5" cy="-17" r="5" fill="#e0f2fe" />
+                                            <circle cx="-22.5" cy="-6.5" r="2.3" fill="#7dd3fc" />
 
-                                            <ellipse cx="17" cy="-13" rx="10" ry="11.5" fill="#0f172a" />
-                                            <circle cx="20" cy="-18" r="4" fill="#7dd3fc" />
-                                            <circle cx="14" cy="-9" r="2" fill="#ffffff" />
-                                            <path d="M18 -14 L19.2 -11.5 L21.7 -10.5 L19.2 -9.5 L18 -7 L16.8 -9.5 L14.3 -10.5 L16.8 -11.5 Z" fill="#e0f2fe" />
+                                            <circle cx="19" cy="-12" r="13.2" fill="#1E120A" />
+                                            <circle cx="23.5" cy="-17" r="5" fill="#e0f2fe" />
+                                            <circle cx="14.5" cy="-6.5" r="2.3" fill="#7dd3fc" />
                                         </g>
 
-                                        <ellipse cx="1" cy="-1" rx="4.6" ry="3.2" fill="#451a03" />
-                                        <path d="M -7 6 Q 1 14, 9 6" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round" />
+                                        <ellipse cx="1.5" cy="-1" rx="4.3" ry="3" fill="#2A160C" />
+                                        <path d="M -6 7.5 Q 1.5 14.5, 9 7.5" fill="none" stroke="#3B2314" stroke-width="2.3" stroke-linecap="round" />
                                     </g>
 
-                                    <!-- CHIPPETTES GROSSER KOPF MIT LAVENDEL-SCHLEIFE (lehnt liebevoll an Chippys Kopf) -->
-                                    <g transform="translate(42, -20) rotate(-9)">
-                                        <ellipse cx="-29" cy="-45" rx="11.5" ry="16.5" transform="rotate(-18 -29 -45)" fill="url(#chippetteFur)" />
-                                        <ellipse cx="-28" cy="-44" rx="6" ry="9.5" transform="rotate(-18 -28 -44)" fill="#fef3c7" />
-                                        <ellipse cx="29" cy="-45" rx="11.5" ry="16.5" transform="rotate(18 29 -45)" fill="url(#chippetteFur)" />
-                                        <ellipse cx="28" cy="-44" rx="6" ry="9.5" transform="rotate(18 28 -44)" fill="#fef3c7" />
+                                    <!-- CHIPPETTES GROSSER FURRYNORTH-KOPF MIT LAVENDEL-SCHLEIFE (an Chippy geschmiegt) -->
+                                    <g transform="translate(45, -17) rotate(-8)">
+                                        <ellipse cx="-33" cy="-42" rx="11.5" ry="14" transform="rotate(-22 -33 -42)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.8" />
+                                        <ellipse cx="-32" cy="-41" rx="6" ry="8" transform="rotate(-22 -32 -41)" fill="#FFE6D0" />
+                                        <ellipse cx="33" cy="-42" rx="11.5" ry="14" transform="rotate(22 33 -42)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.8" />
+                                        <ellipse cx="32" cy="-41" rx="6" ry="8" transform="rotate(22 32 -41)" fill="#FFE6D0" />
 
-                                        <ellipse cx="0" cy="-10" rx="45" ry="40" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
-                                        <!-- Eisblauer Bühnenlicht-Schimmer -->
-                                        <path d="M -34 -29 Q 0 -52, 34 -29" fill="none" stroke="#7dd3fc" stroke-width="3" opacity="0.7" stroke-linecap="round" />
+                                        <path d="M 0 -54 C 26 -54, 40 -38, 42 -18 C 54 -7, 55 18, 34 26 C 19 31, -19 31, -34 26 C -55 18, -54 -7, -42 -18 C -40 -38, -26 -54, 0 -54 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.8" stroke-linejoin="round" />
+                                        <path d="M -46 0 C -46 -12, -26 -12, -11 -4 C -4 -8, 4 -8, 11 -4 C 26 -12, 46 -12, 46 0 C 47 17, 29 27, 0 27 C -29 27, -47 17, -46 0 Z" fill="url(#ivoryCheek)" />
 
-                                        <ellipse cx="-19" cy="4" rx="22" ry="16" fill="url(#creamCheek)" />
-                                        <ellipse cx="19" cy="4" rx="22" ry="16" fill="url(#creamCheek)" />
-                                        <ellipse cx="0" cy="5" rx="24" ry="15" fill="url(#creamCheek)" />
-
-                                        <!-- Lavendel-Schleife -->
-                                        <g transform="translate(12, -49) rotate(10) scale(0.92)">
-                                            <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
-                                            <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" stroke="#7e22ce" stroke-width="1" />
-                                            <ellipse cx="0" cy="1" rx="6" ry="5" fill="#d8b4fe" stroke="#7e22ce" stroke-width="1" />
+                                        <!-- Ikonische Lavendel-Schleife mittig oben zwischen den Öhrchen -->
+                                        <g transform="translate(0, -53) scale(0.88)">
+                                            <path d="M -4 -1 C -18 -18, -37 -11, -31 5 C -27 16, -12 11, -4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" stroke-linejoin="round" />
+                                            <path d="M 4 -1 C 18 -18, 37 -11, 31 5 C 27 16, 12 11, 4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" stroke-linejoin="round" />
+                                            <rect x="-7.5" y="-6.5" width="15" height="13" rx="6" fill="#C3A2F5" stroke="#4A2E6B" stroke-width="2.8" />
                                         </g>
 
-                                        <circle cx="-27" cy="5" r="9" fill="url(#rosyBlush)" />
-                                        <circle cx="27" cy="5" r="9" fill="url(#rosyBlush)" />
+                                        <ellipse cx="-32" cy="10" rx="10" ry="6.2" fill="url(#rosyBlush)" />
+                                        <ellipse cx="32" cy="10" rx="10" ry="6.2" fill="url(#rosyBlush)" />
 
-                                        <!-- Lange Wimpern & eisblau leuchtende Kulleraugen -->
                                         <g class="squirrel-blink-delayed">
-                                            <path d="M -25 -20 Q -32 -25, -34 -22" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
-                                            <path d="M 24 -20 Q 31 -25, 33 -22" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" />
+                                            <!-- Markante lange geschwungene Wimpern -->
+                                            <path d="M -27 -19 Q -35 -25, -38 -22" fill="none" stroke="#1E120A" stroke-width="2.4" stroke-linecap="round" />
+                                            <path d="M -29 -14 Q -37 -18, -39 -15" fill="none" stroke="#1E120A" stroke-width="2.2" stroke-linecap="round" />
+                                            <path d="M 26 -19 Q 34 -25, 37 -22" fill="none" stroke="#1E120A" stroke-width="2.4" stroke-linecap="round" />
+                                            <path d="M 28 -14 Q 36 -18, 38 -15" fill="none" stroke="#1E120A" stroke-width="2.2" stroke-linecap="round" />
 
-                                            <ellipse cx="-16" cy="-13" rx="9.8" ry="11.2" fill="#0f172a" />
-                                            <circle cx="-18" cy="-18" r="3.8" fill="#7dd3fc" />
-                                            <circle cx="-13" cy="-9" r="1.9" fill="#ffffff" />
-                                            <path d="M-15 -14 L-13.8 -11.5 L-11.3 -10.5 L-13.8 -9.5 L-15 -7 L-16.2 -9.5 L-18.7 -10.5 L-16.2 -11.5 Z" fill="#e0f2fe" />
+                                            <circle cx="-18" cy="-12" r="12.8" fill="#1E120A" />
+                                            <circle cx="-22" cy="-17" r="4.8" fill="#e0f2fe" />
+                                            <circle cx="-13.5" cy="-6.5" r="2.2" fill="#7dd3fc" />
 
-                                            <ellipse cx="15" cy="-13" rx="9.8" ry="11.2" fill="#0f172a" />
-                                            <circle cx="13" cy="-18" r="3.8" fill="#7dd3fc" />
-                                            <circle cx="18" cy="-9" r="1.9" fill="#ffffff" />
-                                            <path d="M16 -14 L17.2 -11.5 L19.7 -10.5 L17.2 -9.5 L16 -7 L14.8 -9.5 L12.3 -10.5 L14.8 -11.5 Z" fill="#e0f2fe" />
+                                            <circle cx="17" cy="-12" r="12.8" fill="#1E120A" />
+                                            <circle cx="13" cy="-17" r="4.8" fill="#e0f2fe" />
+                                            <circle cx="21.5" cy="-6.5" r="2.2" fill="#7dd3fc" />
                                         </g>
 
-                                        <ellipse cx="-1" cy="-1" rx="4.4" ry="3" fill="#451a03" />
-                                        <path d="M -8 6 Q 0 14, 7 6" fill="none" stroke="#5c2d16" stroke-width="2.2" stroke-linecap="round" />
+                                        <ellipse cx="-1.5" cy="-1" rx="4" ry="2.8" fill="#2A160C" />
+                                        <path d="M -8 7.5 Q -1.5 14, 5 7.5" fill="none" stroke="#3B2314" stroke-width="2.3" stroke-linecap="round" />
                                     </g>
 
-                                    <!-- PFÖTCHEN HALTEN IN DER MITTE ZWISCHEN DEN SESSELN + HERZCHEN -->
-                                    <ellipse cx="-8" cy="34" rx="11" ry="7.5" transform="rotate(20 -8 34)" fill="url(#chippyFur)" stroke="#9a3412" stroke-width="1" />
-                                    <ellipse cx="8" cy="34" rx="11" ry="7.5" transform="rotate(-20 8 34)" fill="url(#chippetteFur)" stroke="#7c4f23" stroke-width="1" />
+                                    <!-- Pfötchen halten in der Mitte + schwebendes Herzchen über beiden -->
+                                    <ellipse cx="-9" cy="34" rx="10.5" ry="7" transform="rotate(20 -9 34)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.8" />
+                                    <ellipse cx="9" cy="34" rx="10.5" ry="7" transform="rotate(-20 9 34)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.8" />
 
-                                    <!-- Aufsteigendes leuchtendes Herz genau über ihren zusammengelehnten Köpfen -->
-                                    <path class="floating-heart-1" d="M 0 -86 C 0 -94, -12 -97, -12 -88 C -12 -80, 0 -74, 0 -68 C 0 -74, 12 -80, 12 -88 C 12 -97, 0 -94, 0 -86 Z" fill="url(#loveHeartGrad)" />
+                                    <path class="floating-heart-1" d="M 0 -84 C 0 -92, -12 -95, -12 -86 C -12 -78, 0 -72, 0 -66 C 0 -72, 12 -78, 12 -86 C 12 -95, 0 -92, 0 -84 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.6" />
                                 </g>
                             </g>
                         </g>
 
-                        <!-- SANFTER EISKRISTALL-ÜBERGANGS-VORHANG ZWISCHEN SZENE 2 & 3 -->
-                        <rect id="sceneTransitionFlash" width="800" height="480" fill="#bae6fd" opacity="0" pointer-events="none" />
+                        <!-- SANFTER EISKRISTALL-ÜBERGANG ZWISCHEN SZENE 2 & 3 -->
+                        <rect id="sceneTransitionFlash" width="800" height="450" fill="#bae6fd" opacity="0" pointer-events="none" />
                     </svg>
 
-                    <!-- KINO-UNTERTITEL UNTEN IM BILD -->
-                    <div class="absolute bottom-2.5 sm:bottom-4 inset-x-3 sm:inset-x-8 z-20 flex justify-center pointer-events-none">
-                        <div class="px-4 py-2 sm:px-6 sm:py-2.5 rounded-2xl bg-slate-950/80 border border-white/15 backdrop-blur-md shadow-xl text-center max-w-xl">
-                            <p id="movieSubtitleText" class="font-cormorant italic text-base sm:text-xl text-amber-100 tracking-wide leading-snug">
-                                Ein ganz besonderer Weihnachtsabend... ✨
-                            </p>
-                        </div>
-                    </div>
+                </div>
+            </div>
 
+            <!-- DEZENTE STEUERUNG STRENG UNTERHALB & AUSSERHALB DES VIDEORAHMENS -->
+            <div class="mt-3 w-full px-1 flex flex-col gap-2">
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div id="movieProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 via-sky-300 to-cyan-400 transition-none rounded-full"></div>
                 </div>
 
-                <!-- STEUERLEISTE UNTER DEM FILM: FORTSCHRITTSBALKEN, PAUSE/WEITER & ÜBERSPRINGEN -->
-                <div class="mt-2.5 px-2 pb-1 flex flex-col gap-2">
-                    <!-- Fortschrittsbalken -->
-                    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                        <div id="movieProgressBar" class="h-full w-0 bg-gradient-to-r from-amber-300 via-sky-300 to-cyan-400 transition-none rounded-full"></div>
-                    </div>
-
-                    <!-- Buttons -->
-                    <div class="flex items-center justify-between text-xs sm:text-sm text-sky-100/90">
-                        <div class="flex items-center gap-2">
-                            <button id="moviePlayPauseBtn" type="button"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">
-                                <span id="moviePlayPauseIcon">⏸</span>
-                                <span id="moviePlayPauseLabel">Pause</span>
-                            </button>
-                            <span id="movieTimerText" class="text-[11px] sm:text-xs font-mono text-sky-200/70 ml-1">00:00 / 00:22</span>
-                        </div>
-
-                        <button id="movieSkipBtn" type="button"
-                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/35 text-sky-100 font-medium transition">
-                            <span>Direkt zum Ticket</span>
-                            <span>⏭</span>
+                <div class="flex items-center justify-between text-xs text-sky-100/80">
+                    <div class="flex items-center gap-2">
+                        <button id="moviePlayPauseBtn" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition">
+                            <span id="moviePlayPauseIcon">⏸</span>
+                            <span id="moviePlayPauseLabel">Pause</span>
                         </button>
+                        <span id="movieTimerText" class="text-[11px] font-mono text-sky-200/60 ml-1">00:00 / 00:20</span>
                     </div>
+
+                    <button id="movieSkipBtn" type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-sky-400/20 border border-sky-300/25 text-sky-100/90 font-medium transition">
+                        <span>Überspringen →</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1704,58 +1701,71 @@
             <!-- CHIPPY & CHIPPETTE KUSCHELN UNTER DEM TICKET + PERSÖNLICHE LIEBESBOTSCHAFT -->
             <div class="reveal-stagger-3 mt-5 w-full max-w-[550px]">
                 <div class="rounded-2xl bg-slate-900/65 border border-sky-200/25 backdrop-blur-md px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-center gap-3.5 shadow-xl">
-                    <!-- Mini-Illustration: Chippy & Chippette kuschelnd mit Herzchen -->
-                    <svg viewBox="0 0 180 120" class="w-28 h-20 shrink-0 overflow-visible">
-                        <!-- Aufsteigendes Herz -->
-                        <path class="floating-heart-1" d="M 90 16 C 90 10, 81 8, 81 15 C 81 21, 90 26, 90 30 C 90 26, 99 21, 99 15 C 99 8, 90 10, 90 16 Z" fill="url(#loveHeartGrad)" />
-                        <!-- Schwänzchen außen -->
-                        <path d="M 38 98 C 10 92, 6 58, 25 46 C 38 38, 48 52, 40 68" fill="url(#chippyTailGrad)" />
-                        <path d="M 142 98 C 170 92, 174 58, 155 46 C 142 38, 132 52, 140 68" fill="url(#chippetteTailGrad)" />
-                        <!-- Kleine Körper -->
-                        <ellipse cx="64" cy="94" rx="20" ry="18" fill="url(#chippyFur)" />
-                        <ellipse cx="66" cy="95" rx="12" ry="13" fill="url(#creamCheek)" />
-                        <ellipse cx="116" cy="94" rx="19" ry="18" fill="url(#chippetteFur)" />
-                        <ellipse cx="114" cy="95" rx="12" ry="13" fill="url(#creamCheek)" />
-                        <!-- Chippys großer Kopf -->
-                        <g transform="translate(65, 58) rotate(8)">
-                            <ellipse cx="-18" cy="-26" rx="7" ry="10" transform="rotate(-18 -18 -26)" fill="url(#chippyFur)" />
-                            <ellipse cx="18" cy="-26" rx="7" ry="10" transform="rotate(18 18 -26)" fill="url(#chippyFur)" />
-                            <ellipse cx="0" cy="-4" rx="28" ry="25" fill="url(#chippyFur)" />
-                            <ellipse cx="-12" cy="4" rx="14" ry="11" fill="url(#creamCheek)" />
-                            <ellipse cx="12" cy="4" rx="14" ry="11" fill="url(#creamCheek)" />
-                            <ellipse cx="0" cy="5" rx="16" ry="10" fill="url(#creamCheek)" />
-                            <circle cx="-17" cy="5" r="5.5" fill="url(#rosyBlush)" />
-                            <circle cx="17" cy="5" r="5.5" fill="url(#rosyBlush)" />
-                            <ellipse cx="-9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
-                            <circle cx="-7" cy="-9" r="2.2" fill="#ffffff" />
-                            <ellipse cx="10" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
-                            <circle cx="12" cy="-9" r="2.2" fill="#ffffff" />
-                            <ellipse cx="1" cy="1" rx="3" ry="2" fill="#451a03" />
-                            <path d="M -4 6 Q 1 11, 6 6" fill="none" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round" />
+                    <!-- Mini-Vignette: Originalgetreue FurryNorth Chippy & Chippette kuschelnd mit Herzchen -->
+                    <svg viewBox="0 0 210 135" class="w-32 h-24 shrink-0 overflow-visible">
+                        <!-- Schwebendes Herzchen -->
+                        <path class="floating-heart-1" d="M 105 18 C 105 11, 95 9, 95 16 C 95 22, 105 28, 105 32 C 105 28, 115 22, 115 16 C 115 9, 105 11, 105 18 Z" fill="url(#loveHeartGrad)" stroke="#3B2314" stroke-width="1.5" />
+
+                        <!-- Buschige Schwänze mit Innen-Spirale -->
+                        <path d="M 46 112 C 10 110, 4 68, 28 54 C 44 44, 58 60, 48 80" fill="url(#chippyTailGrad)" stroke="#3B2314" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M 28 67 C 34 61, 43 64, 41 72" fill="none" stroke="#3B2314" stroke-width="1.8" stroke-linecap="round" />
+
+                        <path d="M 164 112 C 200 110, 206 68, 182 54 C 166 44, 152 60, 162 80" fill="url(#chippetteTailGrad)" stroke="#3B2314" stroke-width="2.5" stroke-linecap="round" />
+                        <path d="M 182 67 C 176 61, 167 64, 169 72" fill="none" stroke="#3B2314" stroke-width="1.8" stroke-linecap="round" />
+
+                        <!-- Kleine Bohnen-Körper -->
+                        <path d="M 56 88 C 52 102, 56 120, 74 121 C 92 120, 96 102, 92 88 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.5" />
+                        <ellipse cx="76" cy="105" rx="12" ry="13" fill="url(#creamCheek)" />
+
+                        <path d="M 118 88 C 114 102, 118 120, 136 121 C 154 120, 158 102, 154 88 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.5" />
+                        <ellipse cx="134" cy="105" rx="11.5" ry="12.5" fill="url(#ivoryCheek)" />
+
+                        <!-- Chippys großer FurryNorth-Kopf -->
+                        <g transform="translate(74, 66) rotate(8)">
+                            <ellipse cx="-22" cy="-29" rx="8" ry="10" transform="rotate(-22 -22 -29)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.4" />
+                            <ellipse cx="22" cy="-29" rx="8" ry="10" transform="rotate(22 22 -29)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.4" />
+                            <path d="M 0 -37 C 18 -37, 28 -26, 29 -13 C 37 -5, 38 12, 24 18 C 13 22, -13 22, -24 18 C -38 12, -37 -5, -29 -13 C -28 -26, -18 -37, 0 -37 Z" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.5" />
+                            <path d="M -32 0 C -32 -9, -18 -9, -7 -3 C -2 -5, 4 -5, 9 -3 C 20 -9, 32 -9, 32 0 C 33 12, 20 19, 0 19 C -20 19, -33 12, -32 0 Z" fill="url(#creamCheek)" />
+                            <ellipse cx="-22" cy="7" rx="7" ry="4.5" fill="url(#rosyBlush)" />
+                            <ellipse cx="22" cy="7" rx="7" ry="4.5" fill="url(#rosyBlush)" />
+                            <circle cx="-12" cy="-8" r="8.8" fill="#1E120A" />
+                            <circle cx="-9" cy="-11.5" r="3.3" fill="#FFFFFF" />
+                            <circle cx="-15" cy="-4.5" r="1.5" fill="#FFFFFF" />
+                            <circle cx="13" cy="-8" r="8.8" fill="#1E120A" />
+                            <circle cx="16" cy="-11.5" r="3.3" fill="#FFFFFF" />
+                            <circle cx="10" cy="-4.5" r="1.5" fill="#FFFFFF" />
+                            <ellipse cx="1" cy="-0.5" rx="3" ry="2" fill="#2A160C" />
+                            <path d="M -4 5.5 Q 1 10, 6 5.5" fill="none" stroke="#3B2314" stroke-width="2" stroke-linecap="round" />
                         </g>
-                        <!-- Chippettes großer Kopf mit Lavendel-Schleife -->
-                        <g transform="translate(115, 59) rotate(-9)">
-                            <ellipse cx="-17" cy="-25" rx="7" ry="10" transform="rotate(-18 -17 -25)" fill="url(#chippetteFur)" />
-                            <ellipse cx="17" cy="-25" rx="7" ry="10" transform="rotate(18 17 -25)" fill="url(#chippetteFur)" />
-                            <ellipse cx="0" cy="-4" rx="27" ry="24" fill="url(#chippetteFur)" />
-                            <ellipse cx="-11" cy="4" rx="13.5" ry="10.5" fill="url(#creamCheek)" />
-                            <ellipse cx="11" cy="4" rx="13.5" ry="10.5" fill="url(#creamCheek)" />
-                            <ellipse cx="0" cy="5" rx="15" ry="9.5" fill="url(#creamCheek)" />
-                            <!-- Lavendel-Schleife -->
-                            <g transform="translate(7, -28) rotate(10) scale(0.6)">
-                                <path d="M -3 0 C -18 -17, -34 -8, -26 7 C -21 15, -10 9, -3 3 Z" fill="url(#lavenderBow)" />
-                                <path d="M 3 0 C 18 -17, 34 -8, 26 7 C 21 15, 10 9, 3 3 Z" fill="url(#lavenderBow)" />
-                                <ellipse cx="0" cy="1" rx="6" ry="5" fill="#e9d5ff" />
+
+                        <!-- Chippettes großer FurryNorth-Kopf mit Lavendel-Schleife mittig oben -->
+                        <g transform="translate(136, 67) rotate(-8)">
+                            <ellipse cx="-21" cy="-28" rx="7.8" ry="9.5" transform="rotate(-22 -21 -28)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.4" />
+                            <ellipse cx="21" cy="-28" rx="7.8" ry="9.5" transform="rotate(22 21 -28)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.4" />
+                            <path d="M 0 -36 C 17 -36, 27 -25, 28 -12 C 36 -4, 37 12, 23 18 C 13 21, -13 21, -23 18 C -37 12, -36 -4, -28 -12 C -27 -25, -17 -36, 0 -36 Z" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.5" />
+                            <path d="M -31 0 C -31 -8, -17 -8, -7 -3 C -2 -5, 3 -5, 8 -3 C 18 -8, 31 -8, 31 0 C 32 12, 19 18, 0 18 C -19 18, -32 12, -31 0 Z" fill="url(#ivoryCheek)" />
+                            <!-- Lavendel-Schleife oben zwischen den Öhrchen -->
+                            <g transform="translate(0, -36) scale(0.62)">
+                                <path d="M -4 -1 C -18 -18, -37 -11, -31 5 C -27 16, -12 11, -4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" />
+                                <path d="M 4 -1 C 18 -18, 37 -11, 31 5 C 27 16, 12 11, 4 3 Z" fill="url(#lavenderBow)" stroke="#4A2E6B" stroke-width="2.8" />
+                                <rect x="-7.5" y="-6.5" width="15" height="13" rx="6" fill="#C3A2F5" stroke="#4A2E6B" stroke-width="2.8" />
                             </g>
-                            <circle cx="-16" cy="5" r="5.5" fill="url(#rosyBlush)" />
-                            <circle cx="16" cy="5" r="5.5" fill="url(#rosyBlush)" />
-                            <ellipse cx="-9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
-                            <circle cx="-11" cy="-9" r="2.2" fill="#ffffff" />
-                            <ellipse cx="9" cy="-6" rx="5.5" ry="6.5" fill="#1c1917" />
-                            <circle cx="7" cy="-9" r="2.2" fill="#ffffff" />
-                            <ellipse cx="-1" cy="1" rx="2.8" ry="1.9" fill="#451a03" />
-                            <path d="M -5 6 Q 0 11, 5 6" fill="none" stroke="#5c2d16" stroke-width="1.6" stroke-linecap="round" />
+                            <ellipse cx="-21" cy="7" rx="6.8" ry="4.3" fill="url(#rosyBlush)" />
+                            <ellipse cx="21" cy="7" rx="6.8" ry="4.3" fill="url(#rosyBlush)" />
+                            <!-- Geschwungene Wimpern -->
+                            <path d="M -18 -13 Q -24 -17, -26 -15" fill="none" stroke="#1E120A" stroke-width="2" stroke-linecap="round" />
+                            <path d="M 17 -13 Q 23 -17, 25 -15" fill="none" stroke="#1E120A" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="-12" cy="-8" r="8.5" fill="#1E120A" />
+                            <circle cx="-14.5" cy="-11.5" r="3.2" fill="#FFFFFF" />
+                            <circle cx="11" cy="-8" r="8.5" fill="#1E120A" />
+                            <circle cx="8.5" cy="-11.5" r="3.2" fill="#FFFFFF" />
+                            <ellipse cx="-1" cy="-0.5" rx="2.8" ry="1.9" fill="#2A160C" />
+                            <path d="M -5 5.5 Q -1 10, 4 5.5" fill="none" stroke="#3B2314" stroke-width="2" stroke-linecap="round" />
                         </g>
+
+                        <!-- Haltende Pfötchen in der Mitte -->
+                        <ellipse cx="99" cy="105" rx="7.5" ry="5" transform="rotate(18 99 105)" fill="url(#chippyFur)" stroke="#3B2314" stroke-width="2.2" />
+                        <ellipse cx="111" cy="105" rx="7.5" ry="5" transform="rotate(-18 111 105)" fill="url(#chippetteFur)" stroke="#3B2314" stroke-width="2.2" />
                     </svg>
 
                     <!-- Liebevolle Weihnachtsbotschaft -->
@@ -1769,13 +1779,13 @@
                     <button id="replayMovieBtn" type="button"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500/25 to-indigo-500/25 hover:from-sky-400/35 hover:to-indigo-400/35 active:scale-95 border border-sky-200/40 text-sky-100 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md transition-all duration-300 shadow-lg">
                         <span>🎬</span>
-                        <span>Eichhörnchen-Weihnachtsfilm nochmal ansehen</span>
+                        <span>Eichhörnchen-Film nochmal ansehen</span>
                     </button>
 
                     <button id="replayAllBtn" type="button"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-amber-200/30 text-amber-100 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md transition-all duration-300 shadow-lg">
                         <span>🎁</span>
-                        <span>Geschenk von Anfang an auspacken</span>
+                        <span>Geschenk nochmal auspacken</span>
                     </button>
                 </div>
             </div>
@@ -1904,45 +1914,42 @@
             const loveNoteDisplay = document.getElementById('loveNoteDisplay');
 
             // =========================================================================
-            // 1. SANFTE WEIHNACHTS-SPIELUHR / HARFE (WEB AUDIO API SYNTHESIZER)
+            // 1. SANFTE WEIHNACHTS-SPIELUHR (WEB AUDIO API)
             // =========================================================================
-            const musicToggleBtn = document.getElementById('musicToggleBtn');
-            const musicIcon = document.getElementById('musicIcon');
             let audioCtx = null;
             let musicEnabled = false;
             let musicTimer = null;
             let noteIdx = 0;
 
-            // Verträumte, sanfte Weihnachtsmelodie-Sequenz (Spieluhr-Akkorde in F-Dur / D-Moll)
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicIcon = document.getElementById('musicIcon');
+
+            // Verträumte, winterliche Spieluhr-Melodie (Frequenz + Bassbegleitung + Dauer in ms)
             const MELODY_NOTES = [
-                { f: 523.25, b: 261.63, d: 650 }, // C5
+                { f: 659.25, b: 261.63, d: 650 }, // E5 + C4
+                { f: 783.99, b: 0,      d: 650 }, // G5
+                { f: 659.25, b: 329.63, d: 650 }, // E5 + E4
+                { f: 587.33, b: 0,      d: 650 }, // D5
+                { f: 523.25, b: 220.00, d: 950 }, // C5 + A3
                 { f: 587.33, b: 0,      d: 450 }, // D5
-                { f: 523.25, b: 0,      d: 450 }, // C5
-                { f: 440.00, b: 220.00, d: 900 }, // A4
-                { f: 523.25, b: 261.63, d: 650 }, // C5
-                { f: 587.33, b: 0,      d: 450 }, // D5
-                { f: 523.25, b: 0,      d: 450 }, // C5
-                { f: 440.00, b: 174.61, d: 950 }, // A4
-                { f: 783.99, b: 349.23, d: 750 }, // G5
-                { f: 783.99, b: 0,      d: 450 }, // G5
-                { f: 659.25, b: 261.63, d: 900 }, // E5
-                { f: 698.46, b: 293.66, d: 750 }, // F5
-                { f: 698.46, b: 0,      d: 450 }, // F5
-                { f: 523.25, b: 220.00, d: 950 }, // C5
-                { f: 587.33, b: 233.08, d: 650 }, // D5
-                { f: 698.46, b: 0,      d: 550 }, // F5
-                { f: 659.25, b: 0,      d: 500 }, // E5
-                { f: 587.33, b: 0,      d: 500 }, // D5
-                { f: 523.25, b: 261.63, d: 700 }, // C5
-                { f: 587.33, b: 0,      d: 450 }, // D5
-                { f: 523.25, b: 0,      d: 500 }, // C5
-                { f: 440.00, b: 174.61, d: 1200 } // A4
+                { f: 659.25, b: 174.61, d: 650 }, // E5 + F3
+                { f: 880.00, b: 0,      d: 650 }, // A5
+                { f: 783.99, b: 196.00, d: 1100 },// G5 + G3
+                { f: 659.25, b: 261.63, d: 650 }, // E5 + C4
+                { f: 783.99, b: 0,      d: 650 }, // G5
+                { f: 1046.50,b: 220.00, d: 850 }, // C6 + A3
+                { f: 987.77, b: 0,      d: 550 }, // B5
+                { f: 880.00, b: 174.61, d: 700 }, // A5 + F3
+                { f: 783.99, b: 196.00, d: 700 }, // G5 + G3
+                { f: 523.25, b: 261.63, d: 1300 } // C5 + C4
             ];
 
             function ensureAudioContext() {
                 if (!audioCtx) {
-                    const AC = window.AudioContext || window.webkitAudioContext;
-                    if (AC) audioCtx = new AC();
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
                 }
                 if (audioCtx && audioCtx.state === 'suspended') {
                     audioCtx.resume();
@@ -2084,9 +2091,9 @@
             }
 
             // =========================================================================
-            // 3. DER 60FPS ANIMIERTE EICHHÖRNCHEN-WEIHNACHTSFILM (22.5 SEKUNDEN)
+            // 3. DER 60FPS ANIMIERTE EICHHÖRNCHEN-WEIHNACHTSFILM (20.0 SEKUNDEN, OHNE TEXT)
             // =========================================================================
-            const MOVIE_DURATION = 22.5; // Sekunden
+            const MOVIE_DURATION = 20.0; // Sekunden (~6.5s Szene 1 + ~6.5s Szene 2 + ~7.0s Szene 3)
             let movieElapsed = 0;
             let moviePlaying = false;
             let movieLastTimestamp = 0;
@@ -2124,9 +2131,7 @@
             const stageMagicSwirl = document.getElementById('stageMagicSwirl');
             const theaterCuddleCouple = document.getElementById('theaterCuddleCouple');
 
-            // Film-UI
-            const movieSceneChapter = document.getElementById('movieSceneChapter');
-            const movieSubtitleText = document.getElementById('movieSubtitleText');
+            // Film-UI (strikt unterhalb des Videofensters!)
             const movieProgressBar = document.getElementById('movieProgressBar');
             const movieTimerText = document.getElementById('movieTimerText');
             const moviePlayPauseBtn = document.getElementById('moviePlayPauseBtn');
@@ -2154,70 +2159,68 @@
             }
 
             function renderMovieFrame(t) {
-                // Fortschrittsbalken & Zeit
+                // Fortschrittsbalken & Zeit unterhalb des Videos
                 const pct = clamp01(t / MOVIE_DURATION) * 100;
                 movieProgressBar.style.width = `${pct.toFixed(2)}%`;
-                movieTimerText.textContent = `${formatSeconds(t)} / 00:22`;
+                movieTimerText.textContent = `${formatSeconds(t)} / 00:20`;
 
-                // Lebendige Grund-Animation (Schwänzchen-Wedeln & Atmen)
+                // Lebendige Grund-Animation (flauschiges Schwänzchen-Wedeln)
                 const tailWagChippy = Math.sin(t * 7.5) * 8;
                 const tailWagChippette = Math.sin(t * 6.2 + 1) * 6;
-                actorChippyTail.setAttribute('transform', `rotate(${tailWagChippy.toFixed(2)} -22 68)`);
-                actorChippetteTail.setAttribute('transform', `rotate(${(-tailWagChippette).toFixed(2)} 22 66)`);
+                actorChippyTail.setAttribute('transform', `rotate(${tailWagChippy.toFixed(2)} -18 72)`);
+                actorChippetteTail.setAttribute('transform', `rotate(${(-tailWagChippette).toFixed(2)} 18 70)`);
 
                 // =============================================================
-                // SZENE 1 (0.0s – 7.5s): WEIHNACHTSABEND & GESCHENK ÜBERREICHEN
+                // SZENE 1 (0.0s – 6.5s): AUSPACKEN UNTERM WEIHNACHTSBAUM
                 // =============================================================
-                if (t < 7.5) {
+                if (t < 6.5) {
                     movieCozyRoomGroup.setAttribute('opacity', '1');
                     movieTheaterGroup.setAttribute('opacity', '0');
                     sceneTransitionFlash.setAttribute('opacity', '0');
                     document.body.classList.remove('theme-ice');
 
-                    movieSceneChapter.textContent = 'Szene 1 • Ein ganz besonderer Weihnachtsabend';
-
-                    // Chippy tapst nervös-verliebt mit kleinen Hüpfern von links (x=155 -> 305) heran und schiebt das Geschenk zu Chippette
-                    const walkP = easeInOutQuad(t / 3.8);
-                    const walkBounce = t < 3.8 ? Math.abs(Math.sin(t * 9)) * -9 : 0;
+                    // Chippy watschelt nervös-verliebt heran (x=155 -> 305, y=300) und schiebt das Geschenk zu Chippette
+                    const walkP = easeInOutQuad(t / 3.4);
+                    const walkBounce = t < 3.4 ? Math.abs(Math.sin(t * 9.5)) * -9 : 0;
                     const chippyX = lerp(155, 305, walkP);
-                    actorChippy.setAttribute('transform', `translate(${chippyX.toFixed(1)}, ${(325 + walkBounce).toFixed(1)})`);
-                    actorChippyHead.setAttribute('transform', `rotate(${(Math.sin(t * 3) * 3).toFixed(2)})`);
+                    actorChippy.setAttribute('transform', `translate(${chippyX.toFixed(1)}, ${(300 + walkBounce).toFixed(1)})`);
+                    actorChippyHead.setAttribute('transform', `rotate(${(Math.sin(t * 3.2) * 3.2).toFixed(2)})`);
 
-                    // Geschenk wird zu Chippette geschoben (x=260 -> 430)
-                    const giftX = lerp(255, 430, walkP);
+                    // Geschenk wird zu Chippette geschoben (x=255 -> 426, y=340)
+                    const giftX = lerp(255, 426, walkP);
                     let giftShakeRot = 0;
-                    if (t >= 5.2 && t < 6.4) {
-                        giftShakeRot = Math.sin(t * 36) * 7;
+                    if (t >= 4.5 && t < 5.5) {
+                        giftShakeRot = Math.sin(t * 38) * 7;
                     }
-                    movieGiftProp.setAttribute('transform', `translate(${giftX.toFixed(1)}, 365) rotate(${giftShakeRot.toFixed(2)})`);
+                    movieGiftProp.setAttribute('transform', `translate(${giftX.toFixed(1)}, 340) rotate(${giftShakeRot.toFixed(2)})`);
                     movieGiftProp.setAttribute('opacity', '1');
 
-                    // Deckel fliegt ab 6.4s mit Schwung nach oben!
-                    if (t < 6.4) {
+                    // Deckel springt ab 5.5s schwungvoll auf
+                    if (t < 5.5) {
                         movieGiftLid.setAttribute('transform', 'translate(0, 0) rotate(0)');
                         movieGiftLid.setAttribute('opacity', '1');
                     } else {
-                        const lidP = easeOutCubic((t - 6.4) / 1.0);
-                        const lidY = lerp(0, -145, lidP);
+                        const lidP = easeOutCubic((t - 5.5) / 0.95);
+                        const lidY = lerp(0, -140, lidP);
                         const lidRot = lerp(0, -28, lidP);
-                        movieGiftLid.setAttribute('transform', `translate(${(-lidP * 25).toFixed(1)}, ${lidY.toFixed(1)}) rotate(${lidRot.toFixed(1)})`);
+                        movieGiftLid.setAttribute('transform', `translate(${(-lidP * 24).toFixed(1)}, ${lidY.toFixed(1)}) rotate(${lidRot.toFixed(1)})`);
                         movieGiftLid.setAttribute('opacity', (1 - lidP * 0.85).toFixed(2));
                     }
 
-                    // Chippette legt ab 3.6s neugierig ihren großen Kopf schief und tapst ab 4.8s näher ans Geschenk
-                    const chippetteStepP = easeInOutQuad((t - 4.4) / 1.5);
+                    // Chippette legt neugierig ihren großen Kopf schief (Lavendel-Schleife wippt mit!) und tapst ans Geschenk
+                    const chippetteStepP = easeInOutQuad((t - 3.8) / 1.3);
                     const chippetteX = lerp(555, 515, chippetteStepP);
-                    actorChippette.setAttribute('transform', `translate(${chippetteX.toFixed(1)}, 328)`);
+                    actorChippette.setAttribute('transform', `translate(${chippetteX.toFixed(1)}, 303)`);
 
                     let headTilt = 0;
-                    if (t > 3.2 && t < 5.6) {
-                        headTilt = Math.sin(clamp01((t - 3.2) / 1.2) * Math.PI * 0.5) * -13;
-                    } else if (t >= 5.6) {
-                        headTilt = lerp(-13, 4, (t - 5.6) / 1.0);
+                    if (t > 2.8 && t < 4.9) {
+                        headTilt = Math.sin(clamp01((t - 2.8) / 1.1) * Math.PI * 0.5) * -14;
+                    } else if (t >= 4.9) {
+                        headTilt = lerp(-14, 4, (t - 4.9) / 0.9);
                     }
                     actorChippetteHead.setAttribute('transform', `rotate(${headTilt.toFixed(2)})`);
 
-                    // Gesichtsausdrücke normalisieren
+                    // Gesichtsausdrücke zurücksetzen
                     chippetteJoySparkles.setAttribute('opacity', '0');
                     chippetteMouthNormal.setAttribute('opacity', '1');
                     chippetteMouthWow.setAttribute('opacity', '0');
@@ -2227,65 +2230,54 @@
                     chippySmileBliss.setAttribute('opacity', '0');
                     movieFloatingTickets.setAttribute('opacity', '0');
                     movieLoveBurst.setAttribute('opacity', '0');
-
-                    if (t < 3.8) {
-                        movieSubtitleText.textContent = 'Ein ganz besonderer Weihnachtsabend... und jemand hat eine Überraschung! 🎁❤️';
-                    } else {
-                        movieSubtitleText.textContent = 'Neugierig öffnet sie die goldene Schleife... Was da wohl drin ist? ✨';
-                    }
                 }
 
                 // =============================================================
-                // SZENE 2 (7.5s – 15.0s): LEUCHTENDE TICKETS & STÜRMISCHE UMARMUNG
+                // SZENE 2 (6.5s – 13.0s): LEUCHTENDE TICKETS & STÜRMISCHE UMARMUNG
                 // =============================================================
-                else if (t >= 7.5 && t < 15.0) {
-                    const st = t - 7.5;
+                else if (t >= 6.5 && t < 13.0) {
+                    const st = t - 6.5;
                     movieCozyRoomGroup.setAttribute('opacity', '1');
                     movieTheaterGroup.setAttribute('opacity', '0');
 
-                    movieSceneChapter.textContent = 'Szene 2 • Überraschung! Es geht zur Eiskönigin!';
-                    movieSubtitleText.textContent = 'Zwei Tickets für Disneys DIE EISKÖNIGIN! ❄️✨';
-
-                    // Geschenkbox rückt sanft in den Hintergrund / verblasst während die Tickets aufsteigen
-                    const boxFade = clamp01(1 - st / 2.2);
+                    const boxFade = clamp01(1 - st / 2.0);
                     movieGiftProp.setAttribute('opacity', boxFade.toFixed(2));
                     movieGiftLid.setAttribute('opacity', '0');
 
-                    // Zwei leuchtende Tickets schweben magisch aus der Box empor
-                    const ticketAppear = easeOutCubic(st / 1.6);
-                    const ticketHoverY = lerp(340, 175, ticketAppear) + Math.sin(t * 3.5) * 6;
+                    // Zwei schimmernde eisblaue Musical-Tickets schweben zwischen beiden empor
+                    const ticketAppear = easeOutCubic(st / 1.4);
+                    const ticketHoverY = lerp(315, 160, ticketAppear) + Math.sin(t * 3.6) * 6;
                     const ticketScale = lerp(0.2, 1.04, ticketAppear);
-                    movieFloatingTickets.setAttribute('transform', `translate(415, ${ticketHoverY.toFixed(1)}) scale(${ticketScale.toFixed(3)})`);
-                    movieFloatingTickets.setAttribute('opacity', clamp01(st / 0.8).toFixed(2));
+                    movieFloatingTickets.setAttribute('transform', `translate(412, ${ticketHoverY.toFixed(1)}) scale(${ticketScale.toFixed(3)})`);
+                    movieFloatingTickets.setAttribute('opacity', clamp01(st / 0.7).toFixed(2));
 
-                    // Emotionale Reaktion von Chippette: Sternchen & Freudentränchen in den Augen + Pfötchen vor den rosigen Wangen!
-                    const joyFade = clamp01(st / 0.7);
+                    // Chippettes Augen funkeln mit großen Sternen & Freudentränchen
+                    const joyFade = clamp01(st / 0.6);
                     chippetteJoySparkles.setAttribute('opacity', joyFade.toFixed(2));
                     chippetteMouthNormal.setAttribute('opacity', (1 - joyFade).toFixed(2));
                     chippetteMouthWow.setAttribute('opacity', joyFade.toFixed(2));
 
-                    if (st < 3.1) {
-                        // Pfötchen begeistert an den Wangen + kleine Freudenhüpfer
+                    if (st < 2.6) {
+                        // Stummelige Pfötchen begeistert an den rosigen Pausbäckchen + Freudenhüpfer
                         chippettePawsNormal.setAttribute('opacity', '0');
                         chippettePawsCheeks.setAttribute('opacity', '1');
-                        const excitedHop = Math.abs(Math.sin(st * 8)) * -10;
-                        actorChippette.setAttribute('transform', `translate(515, ${(328 + excitedHop).toFixed(1)})`);
-                        actorChippy.setAttribute('transform', 'translate(305, 325)');
+                        const excitedHop = Math.abs(Math.sin(st * 8.5)) * -11;
+                        actorChippette.setAttribute('transform', `translate(515, ${(303 + excitedHop).toFixed(1)})`);
+                        actorChippy.setAttribute('transform', 'translate(305, 300)');
                         actorChippetteHead.setAttribute('transform', 'rotate(-5)');
                         movieLoveBurst.setAttribute('opacity', '0');
                     } else {
-                        // Ab 10.6s (st >= 3.1): Chippette springt Chippy stürmisch um den Hals & beide kuscheln ihre großen Köpfchen eng aneinander!
-                        const hugP = easeOutCubic((st - 3.1) / 1.1);
-                        const jumpArc = Math.sin(clamp01((st - 3.1) / 1.1) * Math.PI) * -28;
+                        // Stürmische Umarmung! Chippette springt Chippy glücklich in die Arme
+                        const hugP = easeOutCubic((st - 2.6) / 1.0);
+                        const jumpArc = Math.sin(clamp01((st - 2.6) / 1.0) * Math.PI) * -28;
 
-                        const chippetteHugX = lerp(515, 442, hugP);
-                        const chippyHugX = lerp(305, 374, hugP);
+                        const chippetteHugX = lerp(515, 444, hugP);
+                        const chippyHugX = lerp(305, 370, hugP);
 
-                        actorChippette.setAttribute('transform', `translate(${chippetteHugX.toFixed(1)}, ${(328 + jumpArc).toFixed(1)})`);
-                        actorChippy.setAttribute('transform', `translate(${chippyHugX.toFixed(1)}, ${(325 + jumpArc * 0.35).toFixed(1)})`);
+                        actorChippette.setAttribute('transform', `translate(${chippetteHugX.toFixed(1)}, ${(303 + jumpArc).toFixed(1)})`);
+                        actorChippy.setAttribute('transform', `translate(${chippyHugX.toFixed(1)}, ${(300 + jumpArc * 0.35).toFixed(1)})`);
 
-                        // Köpfchen schmiegen sich eng aneinander + sanftes Wiegen
-                        const cuddleSway = Math.sin(t * 4) * 3;
+                        const cuddleSway = Math.sin(t * 4.2) * 3.2;
                         actorChippetteHead.setAttribute('transform', `rotate(${(-14 + cuddleSway).toFixed(2)})`);
                         actorChippyHead.setAttribute('transform', `rotate(${(13 + cuddleSway).toFixed(2)})`);
 
@@ -2294,15 +2286,14 @@
                         chippySmileNormal.setAttribute('opacity', '0');
                         chippySmileBliss.setAttribute('opacity', '1');
 
-                        // Herzchen- und Sternchen-Regen über beiden!
-                        const heartFloat = Math.sin(t * 4) * -6;
-                        movieLoveBurst.setAttribute('opacity', clamp01((st - 3.4) / 0.6).toFixed(2));
+                        const heartFloat = Math.sin(t * 4.2) * -6;
+                        movieLoveBurst.setAttribute('opacity', clamp01((st - 2.9) / 0.5).toFixed(2));
                         movieLoveBurst.setAttribute('transform', `translate(0, ${heartFloat.toFixed(1)})`);
                     }
 
-                    // Magischer Eiskristall-Übergang am Ende von Szene 2 (14.2s – 15.0s)
-                    if (t > 14.2) {
-                        const flashP = (t - 14.2) / 0.8;
+                    // Sanfter Schneekristall-Lichtübergang ins Musical-Theater (12.2s – 13.0s)
+                    if (t > 12.2) {
+                        const flashP = (t - 12.2) / 0.8;
                         sceneTransitionFlash.setAttribute('opacity', clamp01(flashP).toFixed(2));
                     } else {
                         sceneTransitionFlash.setAttribute('opacity', '0');
@@ -2310,44 +2301,38 @@
                 }
 
                 // =============================================================
-                // SZENE 3 (15.0s – 22.5s): GEMEINSAM IM STAGE APOLLO THEATER
+                // SZENE 3 (13.0s – 20.0s): KUSCHELND IM MUSICAL-THEATER
                 // =============================================================
                 else {
-                    const st = t - 15.0;
+                    const st = t - 13.0;
                     movieCozyRoomGroup.setAttribute('opacity', '0');
                     movieTheaterGroup.setAttribute('opacity', '1');
                     document.body.classList.add('theme-ice');
 
-                    const flashOut = clamp01(1 - st / 0.9);
+                    const flashOut = clamp01(1 - st / 0.85);
                     sceneTransitionFlash.setAttribute('opacity', flashOut.toFixed(2));
 
-                    movieSceneChapter.textContent = 'Szene 3 • Stage Apollo Theater Stuttgart';
-                    const subCity = state.config.city || 'Stuttgart';
-                    movieSubtitleText.textContent = `Am 06.01.2027 wird dieser Traum wahr – nur du & ich in ${subCity} ❤️`;
+                    // Rote Samtvorhänge öffnen sich zur großen Eiskönigin-Bühne
+                    const curtainP = easeInOutQuad(st / 2.2);
+                    stageCurtainLeft.setAttribute('transform', `translate(${(-curtainP * 86).toFixed(1)}, 0)`);
+                    stageCurtainRight.setAttribute('transform', `translate(${(curtainP * 86).toFixed(1)}, 0)`);
 
-                    // Schwere rote Samtvorhänge öffnen sich majestätisch
-                    const curtainP = easeInOutQuad(st / 2.4);
-                    stageCurtainLeft.setAttribute('transform', `translate(${(-curtainP * 88).toFixed(1)}, 0)`);
-                    stageCurtainRight.setAttribute('transform', `translate(${(curtainP * 88).toFixed(1)}, 0)`);
+                    // Kristall-Eispalast erhebt sich funkelnd
+                    const palaceP = easeOutCubic((st - 0.4) / 2.4);
+                    stageIcePalace.setAttribute('transform', `translate(400, 276) scale(${lerp(0.35, 1.02, palaceP).toFixed(3)})`);
+                    stageIcePalace.setAttribute('opacity', clamp01(st / 1.1).toFixed(2));
 
-                    // Kristall-Eispalast wächst funkelnd auf der Bühne empor
-                    const palaceP = easeOutCubic((st - 0.5) / 2.6);
-                    stageIcePalace.setAttribute('transform', `translate(400, 305) scale(${lerp(0.35, 1.02, palaceP).toFixed(3)})`);
-                    stageIcePalace.setAttribute('opacity', clamp01(st / 1.2).toFixed(2));
-
-                    // Polarlichter wogen über der Bühne
                     const auroraShift = Math.sin(t * 1.8) * 18;
                     stageAuroraGroup.setAttribute('transform', `translate(${auroraShift.toFixed(1)}, 0)`);
 
-                    // Eiskristall-Wirbel schwebt von der Eiskönigin über die Köpfe der Eichhörnchen
-                    const swirlAlpha = clamp01((st - 1.4) / 1.5);
+                    const swirlAlpha = clamp01((st - 1.2) / 1.4);
                     const swirlWave = Math.sin(t * 2.6) * 8;
                     stageMagicSwirl.setAttribute('opacity', swirlAlpha.toFixed(2));
                     stageMagicSwirl.setAttribute('transform', `translate(0, ${swirlWave.toFixed(1)})`);
 
-                    // Chippy & Chippette wiegen sich glücklich aneinandergekuschelt in den roten Samtsesseln
+                    // Chippy & Chippette sitzen Kopf an Kopf Pfötchen haltend in den roten Samtsesseln
                     const coupleSway = Math.sin(t * 2.2) * 2.2;
-                    theaterCuddleCouple.setAttribute('transform', `rotate(${coupleSway.toFixed(2)} 0 35)`);
+                    theaterCuddleCouple.setAttribute('transform', `rotate(${coupleSway.toFixed(2)} 0 30)`);
                 }
             }
 
